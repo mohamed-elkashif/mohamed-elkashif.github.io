@@ -48,3 +48,4 @@ footer img{height:34px;margin-bottom:1rem}
 .hero .portrait{order:-1;width:min(200px,52vw)}.hero{min-height:auto;padding:4.5rem 1.4rem 5rem}@media(min-width:900px){.hero{min-height:88vh}.hero .portrait{width:240px}}
 .post{margin-bottom:1.4rem}
 .brand{font-size:0;line-height:0}.brand img{width:min(500px,84vw);height:auto;display:block;margin:0 auto}@media(min-width:900px){.hero.has-photo .brand img{margin:0 0 0 auto}}
+.nav{padding:.4rem 1.2rem}.nav .logo img{height:56px;width:auto}@media(max-width:640px){.nav{position:static;flex-direction:column;gap:0;padding:.6rem 1rem .2rem}.nav .logo img{height:60px}.nav nav{padding-bottom:.4rem}}
