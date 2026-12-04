@@ -14,10 +14,10 @@
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="amiri-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="corm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
 /* روابط التواصل: املأ الرابط بين القوسين وهيظهر لوحده. اللي فاضي مش بيظهر. */
-/* الكتابات: لإضافة بوست انسخ سطر {..} وحطه في أول القائمة. date نص حر، text النص (\n سطر جديد)، tags اختياري. */
+/* المنشورات: لإضافة بوست انسخ سطر {..} وحطه في أول القائمة. date نص حر، text النص (\n سطر جديد)، title عنوان اختياري، tags اختياري. */
 window.POSTS=[
 {date:"٢٣ نوفمبر ٢٠٢٦",text:"🎴 نوستالجيا\n\nتيجي نلعب كوتشينة (لعبة الشايب)\nواللي يكسب ...يحكم على التاني\nبحكم م العجايب\nوالفرار م القرار ميكونش مرجلة\n.\n.\nونسينا حتى مين ضربنا وليه انضربنا\nبنحكي ونتحسر على اللي فات",tags:"#نوستالجيا #محمدالكاشف #شعر_عامية #ذكريات_زمان"}
 ];
@@ -30,7 +30,7 @@ window.SOCIAL={facebook:"https://www.facebook.com/share/1ELKGCJEnB",tiktok:"http
   <nav>
     <a href="#about">عني</a>
     <a href="#poems">القصايد</a>
-    <a href="#writing">الكتابات</a>
+    <a href="#posts">المنشورات</a>
     <a href="#video">الفيديو</a>
     <a href="#contact">تواصل</a>
   </nav>
@@ -102,10 +102,10 @@ window.SOCIAL={facebook:"https://www.facebook.com/share/1ELKGCJEnB",tiktok:"http
   <p class="note small">وفي الديوان كمان: ناصرية، الصمت الانتخابي، شتا، مليون أحبك، وغيرها.</p>
 </section>
 
-<section id="writing" class="sec">
-  <span class="eyebrow">Writing</span><h2>الكتابات</h2>
-  <p class="note">من اللي بنشره على فيسبوك.</p>
-  <div id="posts"></div>
+<section id="posts" class="sec">
+  <span class="eyebrow">Posts</span><h2>المنشورات</h2>
+  <p class="note">من اللي بكتبه على فيسبوك.</p>
+  <div id="posts-list"></div>
   <a class="more" href="https://www.facebook.com/share/1ELKGCJEnB" target="_blank" rel="noopener">باقي كتاباتي على فيسبوك ←</a>
 </section>
 
@@ -134,7 +134,10 @@ window.SOCIAL={facebook:"https://www.facebook.com/share/1ELKGCJEnB",tiktok:"http
   <p class="small">جميع القصايد والكتابات محفوظة للكاتب. لا يجوز النقل دون إذن.</p>
 </footer>
 <script>
-(function(){var p=document.getElementById("posts");(window.POSTS||[]).forEach(function(x){var a=document.createElement("article");a.className="post";var m=document.createElement("p");m.className="meta";m.textContent="منشور على فيسبوك"+(x.date?" · "+x.date:"");var v=document.createElement("p");v.className="verse";x.text.split("\n").forEach(function(l,i){if(i)v.appendChild(document.createElement("br"));v.appendChild(document.createTextNode(l))});var g=document.createElement("p");g.className="sig";g.textContent="✒️ محمد الكاشف";a.appendChild(m);a.appendChild(v);a.appendChild(g);if(x.tags){var t=document.createElement("p");t.className="small";t.textContent=x.tags;a.appendChild(t)}p.appendChild(a)});
+(function(){var p=document.getElementById("posts-list"),all=window.POSTS||[],LIM=6;
+function build(x){var a=document.createElement("article");a.className="post";var m=document.createElement("p");m.className="meta";m.textContent="منشور على فيسبوك"+(x.date?" · "+x.date:"");a.appendChild(m);if(x.title){var h=document.createElement("h3");h.textContent=x.title;a.appendChild(h)}var v=document.createElement("p");v.className="verse";x.text.split("\n").forEach(function(l,i){if(i)v.appendChild(document.createElement("br"));v.appendChild(document.createTextNode(l))});a.appendChild(v);var g=document.createElement("p");g.className="sig";g.textContent="✒️ محمد الكاشف";a.appendChild(g);if(x.tags){var t=document.createElement("p");t.className="small";t.textContent=x.tags;a.appendChild(t)}return a}
+all.slice(0,LIM).forEach(function(x){p.appendChild(build(x))});
+if(all.length>LIM){var more=document.createElement("div");more.id="posts-more";more.hidden=true;all.slice(LIM).forEach(function(x){more.appendChild(build(x))});p.appendChild(more);var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="عرض منشورات أكتر";b.addEventListener("click",function(){more.hidden=false;b.remove()});p.appendChild(b)}
 var n={facebook:"فيسبوك",tiktok:"تيك توك",youtube:"يوتيوب",instagram:"إنستجرام"},u=document.getElementById("social");
 for(var k in n){var v=window.SOCIAL[k];if(!v)continue;var li=document.createElement("li"),a=document.createElement("a");a.href=v;a.textContent=n[k];a.target="_blank";a.rel="noopener";li.appendChild(a);u.appendChild(li)}})();
 </script>
