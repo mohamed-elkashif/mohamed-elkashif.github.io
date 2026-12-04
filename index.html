@@ -16,6 +16,10 @@
 <link rel="stylesheet" href="style.css">
 <script>
 /* روابط التواصل: املأ الرابط بين القوسين وهيظهر لوحده. اللي فاضي مش بيظهر. */
+/* الكتابات: لإضافة بوست انسخ سطر {..} وحطه في أول القائمة. date نص حر، text النص (\n سطر جديد)، tags اختياري. */
+window.POSTS=[
+{date:"٢٣ نوفمبر ٢٠٢٦",text:"🎴 نوستالجيا\n\nتيجي نلعب كوتشينة (لعبة الشايب)\nواللي يكسب ...يحكم على التاني\nبحكم م العجايب\nوالفرار م القرار ميكونش مرجلة\n.\n.\nونسينا حتى مين ضربنا وليه انضربنا\nبنحكي ونتحسر على اللي فات",tags:"#نوستالجيا #محمدالكاشف #شعر_عامية #ذكريات_زمان"}
+];
 window.SOCIAL={facebook:"https://www.facebook.com/share/1ELKGCJEnB",tiktok:"https://www.tiktok.com/@mohammed.elkashif73",youtube:"",instagram:""};
 </script>
 </head>
@@ -75,12 +79,8 @@ window.SOCIAL={facebook:"https://www.facebook.com/share/1ELKGCJEnB",tiktok:"http
 <section id="writing" class="sec">
   <span class="eyebrow">Writing</span><h2>الكتابات</h2>
   <p class="note">من اللي بنشره على فيسبوك.</p>
-  <article class="post">
-    <p class="meta">منشور على فيسبوك · ٢٣ نوفمبر ٢٠٢٦</p>
-    <p class="verse">🎴 نوستالجيا<br><br>تيجي نلعب كوتشينة (لعبة الشايب)<br>واللي يكسب ...يحكم على التاني<br>بحكم م العجايب<br>والفرار م القرار ميكونش مرجلة<br>.<br>.<br>ونسينا حتى مين ضربنا وليه انضربنا<br>بنحكي ونتحسر على اللي فات</p>
-    <p class="sig">✒️ محمد الكاشف</p>
-    <a class="more" href="https://www.facebook.com/share/1ELKGCJEnB" target="_blank" rel="noopener">باقي كتاباتي على فيسبوك ←</a>
-  </article>
+  <div id="posts"></div>
+  <a class="more" href="https://www.facebook.com/share/1ELKGCJEnB" target="_blank" rel="noopener">باقي كتاباتي على فيسبوك ←</a>
 </section>
 
 <section id="video" class="sec">
@@ -107,7 +107,8 @@ window.SOCIAL={facebook:"https://www.facebook.com/share/1ELKGCJEnB",tiktok:"http
   <p class="small">جميع القصايد والكتابات محفوظة للكاتب. لا يجوز النقل دون إذن.</p>
 </footer>
 <script>
-(function(){var n={facebook:"فيسبوك",tiktok:"تيك توك",youtube:"يوتيوب",instagram:"إنستجرام"},u=document.getElementById("social");
+(function(){var p=document.getElementById("posts");(window.POSTS||[]).forEach(function(x){var a=document.createElement("article");a.className="post";var m=document.createElement("p");m.className="meta";m.textContent="منشور على فيسبوك"+(x.date?" · "+x.date:"");var v=document.createElement("p");v.className="verse";x.text.split("\n").forEach(function(l,i){if(i)v.appendChild(document.createElement("br"));v.appendChild(document.createTextNode(l))});var g=document.createElement("p");g.className="sig";g.textContent="✒️ محمد الكاشف";a.appendChild(m);a.appendChild(v);a.appendChild(g);if(x.tags){var t=document.createElement("p");t.className="small";t.textContent=x.tags;a.appendChild(t)}p.appendChild(a)});
+var n={facebook:"فيسبوك",tiktok:"تيك توك",youtube:"يوتيوب",instagram:"إنستجرام"},u=document.getElementById("social");
 for(var k in n){var v=window.SOCIAL[k];if(!v)continue;var li=document.createElement("li"),a=document.createElement("a");a.href=v;a.textContent=n[k];a.target="_blank";a.rel="noopener";li.appendChild(a);u.appendChild(li)}})();
 </script>
 </body>

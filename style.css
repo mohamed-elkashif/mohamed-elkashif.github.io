@@ -46,3 +46,4 @@ footer img{height:34px;margin-bottom:1rem}
 @media(min-width:900px){.hero.has-photo{grid-template-columns:1fr 280px;text-align:right;align-items:center}.hero.has-photo .portrait{order:2}.hero.has-photo .rule{margin-inline:0}.hero.has-photo .tagline{margin-inline:0}}
 .social{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2rem;font-size:.9rem;color:var(--mist)}.social a{border-bottom:1px solid #c9a45c44;padding-bottom:2px}.social a:hover{color:var(--gold)}
 .hero .portrait{order:-1;width:min(200px,52vw)}.hero{min-height:auto;padding:4.5rem 1.4rem 5rem}@media(min-width:900px){.hero{min-height:88vh}.hero .portrait{width:240px}}
+.post{margin-bottom:1.4rem}
