@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لمة زمان</title>
+<meta name="description" content="لمة زمان: ماسبيرو زمان، أفلام مصرية قديمة، مسلسلات الزمن، فوازير رمضان، ونوادر إذاعية — كلها من مصادر رسمية. ومعاها كتابات محمد الكاشف.">
+<meta name="theme-color" content="#2A1208">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="لمة زمان">
+<meta name="apple-mobile-web-app-title" content="لمة زمان">
+<style>
+  @font-face{font-family:'Amiri';src:url('../amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'PlexAr';src:url('../plex-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
+  :root{
+    --ink:#160A05;
+    --brown:#2A1208;
+    --gold:#E8BE74;
+    --gold-2:#B8843A;
+    --cream:#F6E7C6;
+    --muted:#C9A98A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 60% at 50% 0%, #4A2110 0%, #2A1208 45%, #160A05 100%) fixed, #160A05;
+    color:var(--cream);
+    font-family:'PlexAr', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    line-height:1.8;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit;text-decoration:none}
+
+  .bar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;gap:10px;
+    padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;
+    background:linear-gradient(180deg, rgba(22,10,5,.97), rgba(22,10,5,.86));
+    border-bottom:1px solid rgba(232,190,116,.35);
+    backdrop-filter:blur(6px);
+  }
+  .bar img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+  .bar .who{display:flex;flex-direction:column;line-height:1.25}
+  .bar .app{font-family:'Amiri',serif;font-weight:700;font-size:20px;color:var(--gold)}
+  .bar .own{font-size:11.5px;color:var(--muted)}
+
+  .hero{position:relative;text-align:center;padding:24px 18px 8px;overflow:hidden}
+  .hero .halo{position:absolute;inset:-45% -20% auto;height:330px;
+    background:radial-gradient(closest-side, rgba(232,190,116,.20), transparent 70%);pointer-events:none}
+  .hero h1{
+    position:relative;font-family:'Amiri',serif;font-weight:700;
+    font-size:clamp(46px,16vw,66px);margin:6px 0 0;line-height:1.12;
+    color:var(--gold);
+    text-shadow:0 2px 0 #6B3A14, 0 0 30px rgba(232,190,116,.45);
+  }
+  .hero .kicker{position:relative;font-size:11.5px;letter-spacing:5px;color:var(--gold-2);margin:0}
+  .hero p.sub{position:relative;margin:12px auto 0;max-width:32ch;font-size:13.5px;color:#EADBC2;line-height:1.85}
+  .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;max-width:270px}
+  .orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
+  .orn span{color:var(--gold);font-size:12px}
+
+  main{padding:6px 14px 24px;max-width:560px;margin:0 auto}
+  .sec{margin-top:26px}
+  .sec-head{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+  .sec-head h2{font-family:'Amiri',serif;font-weight:700;font-size:26px;margin:0;color:var(--gold)}
+  .sec-head .hint{font-size:11.5px;color:var(--muted)}
+
+  .card{
+    display:flex;align-items:center;gap:12px;
+    background:linear-gradient(160deg,#3B1B0D 0%, #26110A 100%);
+    border:1px solid rgba(232,190,116,.30);
+    border-radius:16px;padding:13px 14px;margin-bottom:10px;
+    box-shadow:0 1px 0 rgba(232,190,116,.10) inset, 0 6px 18px rgba(0,0,0,.35);
+  }
+  .card .ic{
+    flex:0 0 48px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+    background:radial-gradient(circle at 30% 25%, #6B3A14, #2A1208);
+    border:1px solid rgba(232,190,116,.45);color:var(--gold);
+  }
+  .card .ic svg{width:23px;height:23px;display:block}
+  .card .tx{flex:1;min-width:0}
+  .card .t{display:block;font-family:'Amiri',serif;font-weight:700;font-size:19px;color:var(--cream);margin:0;line-height:1.35}
+  .card .d{display:block;font-size:12px;color:var(--muted);margin:1px 0 0;line-height:1.5}
+  .card .go{flex:0 0 auto;color:var(--gold);font-size:12px;border:1px solid rgba(232,190,116,.5);border-radius:999px;padding:6px 13px}
+  .badge{display:inline-block;font-size:10px;color:var(--gold);border:1px solid rgba(232,190,116,.55);
+    border-radius:999px;padding:0 7px;margin-inline-end:6px;font-weight:600}
+
+  .player{margin:0 0 12px;border:1px solid rgba(232,190,116,.30);border-radius:16px;overflow:hidden;background:#1B0C06}
+  .player .head{display:flex;align-items:center;gap:10px;padding:12px 14px}
+  .player .t{display:block;font-family:'Amiri',serif;font-weight:700;font-size:18px;color:var(--cream);line-height:1.35}
+  .player .d{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+  .player iframe{display:block;width:100%;height:205px;border:0;background:#000}
+  .live{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#E8563F;animation:p 1.8s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(232,86,63,.6)}70%{box-shadow:0 0 0 9px rgba(232,86,63,0)}100%{box-shadow:0 0 0 0 rgba(232,86,63,0)}}
+  .btn-play{margin-inline-start:auto;background:var(--gold);color:#1E0E06;border:0;border-radius:999px;
+    padding:8px 18px;font-family:inherit;font-size:13px;font-weight:600}
+  .fallback{font-size:11px;color:var(--muted);padding:0 14px 12px;margin:0;line-height:1.6}
+
+  .me{display:flex;gap:12px;align-items:center;background:linear-gradient(160deg,#3B1B0D,#26110A);
+    border:1px solid rgba(232,190,116,.30);border-radius:16px;padding:13px;margin-bottom:12px}
+  .me img{width:62px;height:78px;border-radius:10px;object-fit:cover;border:1px solid var(--gold-2)}
+  .me .n{font-family:'Amiri',serif;font-weight:700;font-size:22px;color:var(--gold);margin:0;line-height:1.3}
+  .me .r{font-size:12px;color:var(--muted);margin:2px 0 0;line-height:1.5}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+  .chip{font-size:12.5px;border:1px solid rgba(232,190,116,.45);border-radius:999px;padding:7px 14px;color:var(--cream)}
+
+  footer{text-align:center;padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:#9A7E64;font-size:11px;line-height:1.9}
+  footer .sig{font-family:'Amiri',serif;font-size:17px;color:var(--gold-2);margin:0 0 4px}
+  .install{display:block;width:100%;margin:16px 0 0;background:transparent;color:var(--gold);
+    border:1px dashed rgba(232,190,116,.6);border-radius:14px;padding:12px;font-family:inherit;font-size:14px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <img src="../portrait.jpg" alt="محمد الكاشف">
+  <div class="who">
+    <span class="app" data-app-name>لمة زمان</span>
+    <span class="own">محمد الكاشف · شاعر وكاتب</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="halo"></div>
+  <p class="kicker">زمن التترات</p>
+  <h1 data-app-name>لمة زمان</h1>
+  <div class="orn"><i></i><span>✦</span><i></i></div>
+  <p class="sub">لمة على ماسبيرو زمان، وأفلام ومسلسلات الزمن الجميل، وفوازير رمضان، ونوادر الإذاعة. كلها من مصادر رسمية.</p>
+</div>
+
+<main>
+
+  <section class="sec" id="maspero">
+    <div class="sec-head"><h2>ماسبيرو زمان</h2><span class="hint">القناة الرسمية</span></div>
+    <a class="card" href="https://www.maspero.eg/stream/6" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8 3.5 12 7l4-3.5"/><path d="M7 12.5h5"/></svg></span>
+      <span class="tx">
+        <span class="t">البث المباشر</span>
+        <span class="d"><span class="badge">رسمي</span>قناة ماسبيرو زمان على موقع الهيئة الوطنية للإعلام</span>
+      </span>
+      <span class="go">شاهد</span>
+    </a>
+    <a class="card" href="https://www.youtube.com/@MasperoZaman" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="tx">
+        <span class="t">ماسبيرو زمان على يوتيوب</span>
+        <span class="d"><span class="badge">رسمي</span>القناة الرسمية للتلفزيون المصري — الهيئة الوطنية للإعلام</span>
+      </span>
+      <span class="go">افتح</span>
+    </a>
+  </section>
+
+  <section class="sec" id="movies">
+    <div class="sec-head"><h2>أفلام مصرية قديمة</h2></div>
+    <a class="card" href="https://www.youtube.com/@RotanaClassicChannel" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></span>
+      <span class="tx">
+        <span class="t">روتانا كلاسيك</span>
+        <span class="d"><span class="badge">رسمي</span>كلاسيكيات السينما المصرية على قناة روتانا الرسمية</span>
+      </span>
+      <span class="go">افتح</span>
+    </a>
+    <a class="card" href="https://www.youtube.com/@MasperoZaman/search?query=%D8%A3%D9%81%D9%84%D8%A7%D9%85" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m16 11.5 5-3v11l-5-3z"/><path d="M6 4.5h9"/></svg></span>
+      <span class="tx">
+        <span class="t">أفلام من أرشيف ماسبيرو</span>
+        <span class="d">أفلام من أرشيف التلفزيون المصري على قناته الرسمية</span>
+      </span>
+      <span class="go">افتح</span>
+    </a>
+  </section>
+
+  <section class="sec" id="series">
+    <div class="sec-head"><h2>مسلسلات الزمن</h2></div>
+    <a class="card" href="https://www.youtube.com/@MasperoDrama" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11H4z"/><path d="M8 19.5h8"/><path d="M12 15.5v4"/><path d="M7.5 8.5h2.5M14 8.5h2.5M7.5 11.5h9"/></svg></span>
+      <span class="tx">
+        <span class="t">ماسبيرو دراما</span>
+        <span class="d"><span class="badge">رسمي</span>القناة الرسمية للتلفزيون المصري للدراما والمسلسلات</span>
+      </span>
+      <span class="go">افتح</span>
+    </a>
+  </section>
+
+  <section class="sec" id="fawazeer">
+    <div class="sec-head"><h2>فوازير رمضان</h2><span class="hint">ألف ليلة وليلة</span></div>
+    <a class="card" href="https://www.youtube.com/@MasperoZaman/search?query=%D9%81%D9%88%D8%A7%D8%B2%D9%8A%D8%B1" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M16.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+      <span class="tx">
+        <span class="t">فوازير نيللي وشريهان</span>
+        <span class="d"><span class="badge">رسمي</span>من أرشيف ماسبيرو زمان على يوتيوب</span>
+      </span>
+      <span class="go">افتح</span>
+    </a>
+  </section>
+
+  <section class="sec" id="radio-archive">
+    <div class="sec-head"><h2>نوادر إذاعية</h2><span class="hint">أرشيف الإذاعة</span></div>
+    <a class="card" href="https://www.youtube.com/@EgyRadio" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v3.5M8.5 21h7"/></svg></span>
+      <span class="tx">
+        <span class="t">الإذاعة المصرية</span>
+        <span class="d"><span class="badge">رسمي</span>التمثيليات والمسلسلات الإذاعية والبرامج القديمة</span>
+      </span>
+      <span class="go">افتح</span>
+    </a>
+  </section>
+
+  <section class="sec" id="radio">
+    <div class="sec-head"><h2>راديو مباشر</h2><span class="hint">بث الهيئة الوطنية للإعلام</span></div>
+    <a class="card" href="https://www.maspero.eg/stream/7" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 8-8"/><path d="M4 16a12 12 0 0 1 12-12"/><circle cx="5" cy="19" r="2"/></svg></span>
+      <span class="tx">
+        <span class="t">إذاعة القرآن الكريم</span>
+        <span class="d"><span class="badge">مباشر</span>بث مباشر من موقع الهيئة الوطنية للإعلام</span>
+      </span>
+      <span class="go">شغّل</span>
+    </a>
+    <a class="card" href="https://www.maspero.eg/stream/10" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 8-8"/><path d="M4 16a12 12 0 0 1 12-12"/><circle cx="5" cy="19" r="2"/></svg></span>
+      <span class="tx">
+        <span class="t">إذاعة البرنامج العام</span>
+        <span class="d"><span class="badge">مباشر</span>بث مباشر من موقع الهيئة الوطنية للإعلام</span>
+      </span>
+      <span class="go">شغّل</span>
+    </a>
+  </section>
+
+  <section class="sec" id="kashif">
+    <div class="sec-head"><h2>من الكاشف</h2></div>
+    <div class="me">
+      <img src="../portrait.jpg" alt="محمد الكاشف">
+      <div>
+        <p class="n">محمد الكاشف</p>
+        <p class="r">شاعر بالعامية المصرية · ديوان «نوستالجيا»</p>
+      </div>
+    </div>
+    <div class="chips">
+      <a class="chip" href="https://mohamed-elkashif.github.io/#poems" target="_blank" rel="noopener">القصايد</a>
+      <a class="chip" href="https://mohamed-elkashif.github.io/#posts" target="_blank" rel="noopener">المنشورات</a>
+      <a class="chip" href="https://mohamed-elkashif.github.io/" target="_blank" rel="noopener">الموقع</a>
+    </div>
+    <div class="chips" style="margin-top:8px">
+      <a class="chip" href="https://www.facebook.com/share/1ELKGCJEnB" target="_blank" rel="noopener">فيسبوك</a>
+      <a class="chip" href="https://www.youtube.com/@mohammedElkashifloai" target="_blank" rel="noopener">يوتيوب</a>
+      <a class="chip" href="https://www.tiktok.com/@mohammed.elkashif73" target="_blank" rel="noopener">تيك توك</a>
+      <a class="chip" href="https://www.instagram.com/mohammedelkashif79" target="_blank" rel="noopener">إنستجرام</a>
+    </div>
+    <button class="install" id="install" hidden>ثبّت «لمة زمان» على الشاشة</button>
+  </section>
+
+</main>
+
+<footer>
+  <p class="sig">محمد الكاشف</p>
+  <p>كل اللينكات في التطبيق من القنوات والمواقع الرسمية.<br>القصايد والكتابات محفوظة للكاتب.</p>
+</footer>
+
+<script>
+  /* ===== اسم التطبيق: اتغيّر من هنا (وكمان في manifest.json) ===== */
+  window.APP_NAME = 'لمة زمان';
+
+  document.title = window.APP_NAME;
+  document.querySelectorAll('[data-app-name]').forEach(function (el) { el.textContent = window.APP_NAME; });
+
+  /* زر التثبيت */
+  var installBtn = document.getElementById('install');
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e; installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; installBtn.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { installBtn.hidden = true; });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
