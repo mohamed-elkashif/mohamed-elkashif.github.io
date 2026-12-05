@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mohamedelkashif.lamatzaman",
+    "sha256_cert_fingerprints": ["4E:E2:3A:5E:8B:7D:4E:DC:A1:CB:46:C8:F2:88:6E:F9:E8:21:37:E6:84:90:1D:A7:16:6E:34:66:DB:05:51:DE"]
+  }
+}]
