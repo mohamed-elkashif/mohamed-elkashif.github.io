@@ -1,0 +1,70 @@
+{
+  "id": "/app/",
+  "name": "لمة زمان",
+  "short_name": "لمة زمان",
+  "description": "لمة زمان: ماسبيرو زمان، أفلام مصرية قديمة، مسلسلات الزمن، فوازير رمضان، ونوادر إذاعية — من مصادر رسمية، ومعاها كتابات محمد الكاشف.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "background_color": "#2A1208",
+  "theme_color": "#2A1208",
+  "categories": [
+    "entertainment",
+    "video",
+    "music"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ماسبيرو زمان",
+      "short_name": "ماسبيرو",
+      "url": "/app/#maspero",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "راديو مباشر",
+      "short_name": "راديو",
+      "url": "/app/#radio",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
