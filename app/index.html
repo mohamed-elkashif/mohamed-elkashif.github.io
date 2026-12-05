@@ -394,7 +394,7 @@
       </p>
     </div>
 
-    <div class="player radio-card" data-yt="1" data-offset="0" data-src="https://www.youtube.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA&autoplay=1&playsinline=1&rel=0">
+    <div class="player radio-card" data-yt="1" data-offset="0" data-src="https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&playsinline=1&rel=0">
       <div class="p-top">
         <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
         <span class="p-tx">
@@ -409,14 +409,14 @@
       </p>
     </div>
 
-    <div class="player radio-card" data-yt="1" data-offset="0" data-src="https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&playsinline=1&rel=0">
+    <div class="player radio-card" data-open="https://www.youtube.com/@SaudiSunnahTv/live">
       <div class="p-top">
         <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
         <span class="p-tx">
           <span class="t">قناة السنة النبوية</span>
           <span class="d"><span class="live"></span>بث مباشر من المدينة المنورة · هيئة الإذاعة والتلفزيون</span>
         </span>
-        <button class="btn-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>شغّل</button>
+        <a class="btn-play" href="https://www.youtube.com/@SaudiSunnahTv/live" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>شغّل</a>
       </div>
       <div class="rc-frame" hidden></div>
       <p class="rc-foot" hidden>
@@ -503,6 +503,7 @@
     var full = card.querySelector('.rc-full');
     var offset = parseInt(card.getAttribute('data-offset') || '480', 10);
 
+    if (!btn || !card.getAttribute('data-src')) return;
     btn.addEventListener('click', function () {
       var frame = document.createElement('iframe');
       frame.src = card.getAttribute('data-src');
