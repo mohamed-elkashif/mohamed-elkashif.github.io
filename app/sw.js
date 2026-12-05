@@ -1,15 +1,16 @@
 /* لمة زمان — service worker
    الصفحة بتتجاب من الشبكة الأول، فلو عدّلت في التطبيق التعديل يظهر على طول.
    الأيقونات والخطوط والصور بتتخدم من الكاش مع تحديث في الخلفية، والتطبيق يفتح من غير نت. */
-const CACHE = 'lemmat-zaman-v1';
+const CACHE = 'lemmat-zaman-v2';
 const CORE = [
   './',
   'index.html',
   'manifest.json',
-  'icon-192.png',
-  'icon-512.png',
-  'icon-maskable-512.png',
-  '../portrait.jpg',
+  '2-icon-192.png',
+  '3-icon-512.png',
+  '4-icon-maskable-512.png',
+  '1-portrait.jpg',
+  '5-lalezar.woff2',
   '../amiri-700.woff2',
   '../plex-400.woff2'
 ];
