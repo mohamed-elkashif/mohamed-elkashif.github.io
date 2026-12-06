@@ -538,7 +538,7 @@
       foot.hidden = false;
     });
 
-    full.addEventListener('click', function () {
+    if (full) full.addEventListener('click', function () {
       wrap.classList.toggle('full');
       full.textContent = wrap.classList.contains('full') ? 'رجّع للاعب' : 'شوف الصفحة كاملة';
     });
