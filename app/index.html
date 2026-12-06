@@ -190,6 +190,16 @@
   .dl .s{font-size:11px;color:#5A3A18;line-height:1.4}
   .install{display:block;width:100%;margin:8px 0 0;background:transparent;color:var(--acc);
     border:1px dashed rgba(185,138,62,.65);border-radius:15px;padding:11px;font-size:13px}
+
+  /* ===== ساوند كلاود ===== */
+  .sc{margin:11px 0 0;padding:12px;border-radius:18px;background:var(--surface);border:1px solid rgba(36,26,16,.06);box-shadow:var(--shadow)}
+  .sc .gt{font-family:'Amiri',serif;font-weight:700;font-size:16.5px;margin:0;color:#2C2116}
+  .sc .gs{margin:2px 0 10px;font-size:11.5px;color:#8A7A66}
+  .sc .sc-row{display:flex;gap:8px}
+  .sc .sc-play{flex:1;border:0;border-radius:15px;padding:11px;font-size:14px;color:#2A1B0A;
+    background:linear-gradient(160deg,#E9C07A 0%,#C2924A 100%);box-shadow:0 8px 18px -12px rgba(120,80,20,.9)}
+  .sc .sc-open{flex:0 0 auto;border-radius:15px;padding:11px 14px;font-size:13px;color:var(--ink-2);background:var(--paper-2);border:1px solid rgba(36,26,16,.08)}
+  .sc iframe{display:block;width:100%;height:380px;border:0;border-radius:14px;margin-top:10px;background:var(--paper-2)}
   [hidden]{display:none!important}
 
   footer{text-align:center;padding:26px 18px 8px;color:#9C8B74;font-size:11px;line-height:1.9}
@@ -443,10 +453,21 @@
       <a class="chip" href="https://mohamed-elkashif.github.io/#poems" target="_blank" rel="noopener">القصايد</a>
       <a class="chip" href="https://mohamed-elkashif.github.io/#posts" target="_blank" rel="noopener">المنشورات</a>
       <a class="chip" href="https://mohamed-elkashif.github.io/" target="_blank" rel="noopener">الموقع</a>
+      <a class="chip" href="https://mohamed-elkashif.github.io/news.html" target="_blank" rel="noopener">أخبار إسكندرية والطقس</a>
+      <a class="chip" href="https://soundcloud.com/mohammed-elkashif" target="_blank" rel="noopener">ساوند كلاود</a>
       <a class="chip" href="https://www.facebook.com/share/1ELKGCJEnB" target="_blank" rel="noopener">فيسبوك</a>
       <a class="chip" href="https://www.youtube.com/@mohammedElkashifloai" target="_blank" rel="noopener">يوتيوب</a>
       <a class="chip" href="https://www.tiktok.com/@mohammed.elkashif73" target="_blank" rel="noopener">تيك توك</a>
       <a class="chip" href="https://www.instagram.com/mohammedelkashif79" target="_blank" rel="noopener">إنستجرام</a>
+    </div>
+
+    <div class="sc" id="sc">
+      <p class="gt">صوتي على ساوند كلاود</p>
+      <p class="gs">قصايد وأغاني محمد الكاشف.</p>
+      <div class="sc-row">
+        <button class="sc-play" id="sc-play" type="button">▶ شغّل هنا</button>
+        <a class="sc-open" href="https://soundcloud.com/mohammed-elkashif" target="_blank" rel="noopener">افتح ساوند كلاود</a>
+      </div>
     </div>
 
     <div class="getapp">
@@ -521,6 +542,15 @@
       wrap.classList.toggle('full');
       full.textContent = wrap.classList.contains('full') ? 'رجّع للاعب' : 'شوف الصفحة كاملة';
     });
+  });
+
+  /* ساوند كلاود: المشغّل بيتحمّل وقت الضغط بس */
+  var scBtn = document.getElementById('sc-play');
+  if (scBtn) scBtn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com/mohammed-elkashif') + '&color=%23b98a3e&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&visual=false';
+    f.title = 'ساوند كلاود محمد الكاشف'; f.allow = 'autoplay';
+    document.getElementById('sc').appendChild(f); scBtn.hidden = true;
   });
 
   /* زر التثبيت */
