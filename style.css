@@ -73,3 +73,6 @@ footer{border-top:1px solid var(--line)}
 .brand img,.nav .logo img,footer img{filter:brightness(0) saturate(100%) invert(17%) sepia(22%) saturate(900%) hue-rotate(70deg) brightness(92%) contrast(96%)}
 .hero .portrait img{filter:saturate(.95)}
 ::selection{background:#a4d02359;color:#1E3A1B}
+
+/* خلفية الاسم بالأخضر (من المصمم) كأساس هوية الهيرو */
+.brand img{content:url("1-mohamed-elkashif-name-background-green-1080x1080-50f9abbb.png");width:min(330px,76vw);height:auto;aspect-ratio:1/1;filter:none;border-radius:2px}
