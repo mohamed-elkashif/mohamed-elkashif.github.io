@@ -127,6 +127,20 @@
     </div>
   </section>
 
+  <section class="card" id="engineCard">
+    <h2>محرك الصوت</h2>
+    <p id="engineMsg">صوت المتصفح شغال على طول. لو عايز صوت أنضف، نزّل موديل Piper — بيتحمّل مرة واحدة وبيفضل محفوظ على جهازك.</p>
+    <div class="row">
+      <select id="engine" aria-label="محرك الصوت">
+        <option value="browser">صوت المتصفح</option>
+        <option value="piper">موديل Piper (عربي فصحى)</option>
+      </select>
+      <button id="dlBtn" type="button">نزّل الموديل (٨١ م.ب)</button>
+    </div>
+    <div class="bar" id="dlBar" hidden style="margin-top:10px"><i></i></div>
+    <div class="hint" id="dlNote" style="margin-top:6px"></div>
+  </section>
+
   <section class="card warn" id="noVoiceCard" hidden>
     <h2>مفيش صوت عربي على الموبايل</h2>
     <p>المتصفح مش لاقي أي صوت عربي مثبّت، ولو قرأ بالصوت الافتراضي هيقرأ غلط.</p>
@@ -614,6 +628,7 @@ function looksGarbled(text){
     state.paused = false;
     state.chunks = []; state.chunkIdx = 0;
     clearInterval(state.watchdog);
+    if (window.PIPER_STOP) window.PIPER_STOP();
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     $('play').textContent = '▶';
     clearHighlight();
@@ -727,17 +742,18 @@ function looksGarbled(text){
     }
     state.errors = 0;
     unlockSpeech();
-    if (state.paused){ state.paused = false; state.playing = true; $('play').textContent = '⏸'; speechSynthesis.resume(); speakCurrent(); return; }
+    if (state.paused){ state.paused = false; state.playing = true; $('play').textContent = '⏸'; if (state.engine !== 'piper') speechSynthesis.resume(); speakCurrentAny(); return; }
     state.playing = true;
     state.errors = 0;
     $('play').textContent = '⏸';
-    speakCurrent();
+    speakCurrentAny();
   }
 
   function pause(){
     if (!state.playing) return;
     state.playing = false;
     state.paused = true;
+    if (window.PIPER_STOP) window.PIPER_STOP();
     speechSynthesis.cancel();
     clearInterval(state.watchdog);
     $('play').textContent = '▶';
@@ -751,7 +767,7 @@ function looksGarbled(text){
       highlight(state.idx); updateCounter();
       // وقفة قصيرة بين الجمل عشان الكلام ميبقاش متلزق
       clearTimeout(state.gapTimer);
-      state.gapTimer = setTimeout(function(){ if (state.playing) speakCurrent(); }, 420);
+      state.gapTimer = setTimeout(function(){ if (state.playing) speakCurrentAny(); }, state.engine === 'piper' ? 140 : 420);
     } else { highlight(state.idx); updateCounter(); }
   }
 
@@ -763,7 +779,7 @@ function looksGarbled(text){
     state.idx = idx;
     savePos(idx);
     highlight(idx); updateCounter();
-    if (autoplay || wasPlaying){ state.playing = true; state.paused = false; $('play').textContent = '⏸'; speakCurrent(); }
+    if (autoplay || wasPlaying){ state.playing = true; state.paused = false; $('play').textContent = '⏸'; speakCurrentAny(); }
   }
 
   $('play').addEventListener('click', function(){
@@ -913,6 +929,198 @@ function looksGarbled(text){
     btn.textContent = 'كمّل من جملة ' + toArabicDigits(saved.idx + 1);
     btn.onclick = function(){ jumpTo(saved.idx, false); btn.hidden = true; };
   }
+
+
+  /* ================= موديل Piper (ONNX/WASM) — صوت عربي فصحى ================= */
+  var PIPER = {
+    base: 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/',
+    modelUrl: 'https://huggingface.co/csukuangfj/vits-piper-ar_JO-kareem-medium/resolve/main/ar_JO-kareem-medium.onnx',
+    cfgUrl: 'https://huggingface.co/csukuangfj/vits-piper-ar_JO-kareem-medium/resolve/main/ar_JO-kareem-medium.onnx.json',
+    ortUrl: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js',
+    ortPath: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/',
+    ready: false, loading: false, mod: null, session: null, cfg: null,
+    ctx: null, src: null, cache: {}, sr: 22050
+  };
+  state.engine = 'browser';
+
+  function dlNote(t){ var el = $('dlNote'); if (el) el.textContent = t || ''; }
+  function dlProgress(p){
+    var b = $('dlBar'); if (!b) return;
+    b.hidden = p <= 0 || p >= 1;
+    b.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%';
+  }
+
+  function loadScript(src){
+    return new Promise(function(res, rej){
+      var sc = document.createElement('script');
+      sc.src = src; sc.async = true;
+      sc.onload = function(){ res(); };
+      sc.onerror = function(){ rej(new Error('مش قادر أحمّل ' + src)); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  async function fetchCached(url, onp){
+    try{
+      var c = await caches.open('qaree-piper-v1');
+      var hit = await c.match(url);
+      if (hit){ onp(1); return await hit.arrayBuffer(); }
+    }catch(e){}
+    var resp = await fetch(url);
+    if (!resp.ok) throw new Error('فشل تحميل الموديل (' + resp.status + ')');
+    var total = parseInt(resp.headers.get('content-length') || '0', 10);
+    var reader = resp.body.getReader(), chunks = [], got = 0;
+    for (;;){
+      var r = await reader.read();
+      if (r.done) break;
+      chunks.push(r.value); got += r.value.length;
+      if (total) onp(Math.min(1, got / total));
+    }
+    var blob = new Blob(chunks, { type: 'application/octet-stream' });
+    try{ var c2 = await caches.open('qaree-piper-v1'); await c2.put(url, new Response(blob)); }catch(e){}
+    onp(1);
+    return await blob.arrayBuffer();
+  }
+
+  async function piperInit(){
+    if (PIPER.ready) return true;
+    if (PIPER.loading) return false;
+    PIPER.loading = true;
+    try{
+      dlNote('بجهّز محرك الصوت…'); dlProgress(0.03);
+      if (!window.ort) await loadScript(PIPER.ortUrl);
+      ort.env.wasm.numThreads = 1;
+      ort.env.wasm.wasmPaths = PIPER.ortPath;
+      if (!window.createPiperPhonemize) await loadScript(PIPER.base + 'piper_phonemize.js');
+      dlNote('بنزّل إعدادات الموديل…'); dlProgress(0.05);
+      PIPER.cfg = await (await fetch(PIPER.cfgUrl)).json();
+      PIPER.sr = (PIPER.cfg.audio && PIPER.cfg.audio.sample_rate) || 22050;
+      dlNote('بنزّل الموديل (٦٣ م.ب) — مرة واحدة بس وبيفضل محفوظ…');
+      var buf = await fetchCached(PIPER.modelUrl, function(pr){ dlProgress(0.05 + 0.85 * pr); });
+      dlNote('بجهّز الموديل…'); dlProgress(0.93);
+      PIPER.session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
+      dlNote('بجهّز محرك النطق…'); dlProgress(0.97);
+      PIPER.mod = await createPiperPhonemize({
+        print: function(){}, printErr: function(){},
+        locateFile: function(f){ return PIPER.base + f; }
+      });
+      PIPER.ready = true;
+      dlProgress(1);
+      dlNote('الموديل جاهز — دوس ▶');
+      $('dlBtn').hidden = true;
+      toast('الموديل جاهز');
+      return true;
+    } catch(err){
+      console.error(err);
+      dlProgress(0);
+      dlNote('الموديل مش اتحمّل: ' + (err && err.message ? err.message : 'خطأ') + ' — صوت المتصفح شغال عادي.');
+      return false;
+    } finally {
+      PIPER.loading = false;
+    }
+  }
+
+  function piperPhonemize(text){
+    var m = PIPER.mod;
+    try{ m.FS.unlink('/in.txt'); }catch(e){}
+    try{ m.FS.unlink('/out.txt'); }catch(e){}
+    m.FS.writeFile('/in.txt', text);
+    m.callMain(['-l', 'ar', '--input', '/in.txt', '--output', '/out.txt', '--espeak_data', '/espeak-ng-data']);
+    var out = m.FS.readFile('/out.txt', { encoding: 'utf8' });
+    return out.trim().split('\n').filter(Boolean).map(function(l){
+      try{ return JSON.parse(l); }catch(e){ return null; }
+    }).filter(Boolean);
+  }
+
+  async function piperSynth(text){
+    var sents = piperPhonemize(text), parts = [], total = 0;
+    var inf = (PIPER.cfg && PIPER.cfg.inference) || {};
+    var scales = new ort.Tensor('float32', Float32Array.from([
+      inf.noise_scale == null ? 0.667 : inf.noise_scale,
+      inf.length_scale == null ? 1.0 : inf.length_scale,
+      inf.noise_w == null ? 0.8 : inf.noise_w
+    ]), [3]);
+    for (var i = 0; i < sents.length; i++){
+      var ids = sents[i].phoneme_ids;
+      if (!ids || ids.length < 3) continue;
+      var big = new BigInt64Array(ids.length);
+      for (var k = 0; k < ids.length; k++) big[k] = BigInt(ids[k]);
+      var input = new ort.Tensor('int64', big, [1, ids.length]);
+      var len = new ort.Tensor('int64', BigInt64Array.from([BigInt(ids.length)]), [1]);
+      var out = await PIPER.session.run({ input: input, input_lengths: len, scales: scales });
+      var key = Object.keys(out)[0];
+      var audio = out[key].data;
+      parts.push(audio); total += audio.length;
+    }
+    var all = new Float32Array(total), off = 0;
+    for (var j = 0; j < parts.length; j++){ all.set(parts[j], off); off += parts[j].length; }
+    return all;
+  }
+
+  function audioCtx(){
+    if (!PIPER.ctx) PIPER.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    return PIPER.ctx;
+  }
+
+  window.PIPER_STOP = function(){
+    if (PIPER.src){ try{ PIPER.src.onended = null; PIPER.src.stop(); }catch(e){} PIPER.src = null; }
+  };
+
+  async function piperPlayFrom(i){
+    if (!state.playing) return;
+    if (i >= state.sentences.length){ stop(); return; }
+    state.idx = i; highlight(i); updateCounter(); savePos(i);
+    var audio = PIPER.cache[i];
+    if (!audio){
+      try{ audio = await piperSynth(state.sentences[i].t); }
+      catch(e){ console.error(e); toast('تعذّر تجهيز الصوت للموديل'); stop(); return; }
+      PIPER.cache[i] = audio;
+      if (Object.keys(PIPER.cache).length > 60) PIPER.cache = {};
+    }
+    if (!state.playing || state.idx !== i) return;
+    var ctx = audioCtx();
+    if (ctx.state === 'suspended') { try{ await ctx.resume(); }catch(e){} }
+    var buf = ctx.createBuffer(1, audio.length, PIPER.sr);
+    if (buf.copyToChannel) buf.copyToChannel(audio, 0); else buf.getChannelData(0).set(audio);
+    var src = ctx.createBufferSource();
+    src.buffer = buf; src.playbackRate.value = state.rate;
+    src.connect(ctx.destination);
+    src.onended = function(){ if (state.playing && state.idx === i) piperPlayFrom(i + 1); };
+    PIPER.src = src;
+    src.start();
+    var nxt = i + 1;
+    if (state.sentences[nxt] && !PIPER.cache[nxt]){
+      piperSynth(state.sentences[nxt].t).then(function(a){ PIPER.cache[nxt] = a; }).catch(function(){});
+    }
+  }
+
+  function speakCurrentAny(){
+    if (state.engine === 'piper'){
+      if (!PIPER.ready){ toast('نزّل الموديل الأول'); return; }
+      piperPlayFrom(state.idx);
+      return;
+    }
+    speakCurrent();
+  }
+
+  $('engine').addEventListener('change', function(){
+    var v = this.value;
+    state.engine = v;
+    stop();
+    if (v === 'piper'){
+      if (PIPER.ready){ dlNote('الموديل جاهز — دوس ▶'); $('dlBtn').hidden = true; }
+      else { dlNote('الموديل مش متحمّل لسه. دوس «نزّل الموديل» — بيتحمّل مرة واحدة وبيفضل محفوظ على جهازك.'); $('dlBtn').hidden = false; }
+    } else {
+      dlNote(''); $('dlBtn').hidden = true;
+    }
+  });
+
+  $('dlBtn').addEventListener('click', async function(){
+    this.disabled = true;
+    var ok = await piperInit();
+    this.disabled = false;
+    if (ok){ $('engine').value = 'piper'; state.engine = 'piper'; }
+  });
 
   /* ---------- إيقاف عند مغادرة الصفحة ---------- */
   document.addEventListener('visibilitychange', function(){
