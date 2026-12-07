@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لمة زمان</title>
+<meta name="description" content="لمة زمان: ماسبيرو زمان، أفلام مصرية قديمة، مسلسلات الزمن، فوازير رمضان، ونوادر إذاعية — كلها من مصادر رسمية. ومعاها كتابات محمد الكاشف.">
+<meta name="theme-color" content="#F7F2E8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="2-icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="2-icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="لمة زمان">
+<style>
+  @font-face{font-family:'Lalezar';src:url('5-lalezar.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Amiri';src:url('../amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'PlexAr';src:url('../plex-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
+  :root{
+    --paper:#F7F2E8;
+    --paper-2:#EFE7D7;
+    --surface:#FFFCF6;
+    --ink:#241A10;
+    --ink-2:#4A3A28;
+    --muted:#8B7A64;
+    --gold:#B98A3E;
+    --line:rgba(36,26,16,.09);
+    --shadow:0 1px 2px rgba(36,26,16,.05), 0 10px 26px -16px rgba(36,26,16,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 42% at 50% 0%, #FFF9EC 0%, rgba(255,249,236,0) 62%),
+      linear-gradient(180deg,#F9F4EA 0%, var(--paper) 34%, #F4EEE2 100%);
+    background-attachment:scroll;
+    color:var(--ink);
+    font-family:'PlexAr', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    -webkit-text-size-adjust:100%;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  button{font-family:inherit}
+
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+
+  /* ===== شريط علوي ===== */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;gap:11px;
+    padding:calc(env(safe-area-inset-top) + 9px) 16px 9px;
+    background:rgba(249,244,234,.82);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid rgba(36,26,16,.07);
+  }
+  .topbar .av{width:38px;height:38px;border-radius:50%;object-fit:cover;
+    box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px rgba(185,138,62,.55)}
+  .topbar .who{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .topbar .nm{font-family:'Lalezar',system-ui,sans-serif;font-weight:400;font-size:23px;line-height:1;color:var(--ink);letter-spacing:0}
+  .topbar .sb{font-size:11px;color:var(--muted)}
+  .topbar .tb{margin-inline-start:auto;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+
+  /* ===== الهيرو ===== */
+  .hero{position:relative;padding:14px 0 6px;text-align:center;overflow:hidden}
+  .heroCard{position:relative;width:222px;height:272px;margin:4px auto 0;border-radius:26px;overflow:hidden;
+    box-shadow:0 18px 34px -20px rgba(60,35,10,.9)}
+  .heroCard img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
+  .heroCard .shade{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,10,4,0) 42%,rgba(20,10,4,.86) 100%)}
+  .heroCard .wm{position:absolute;inset-inline:0;bottom:26px;margin:0;
+    font-family:'Lalezar',system-ui,sans-serif;font-weight:400;font-size:39px;line-height:1;color:#FFF7E6;
+    text-shadow:0 6px 18px rgba(0,0,0,.55)}
+  .heroCard .bar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:96px;height:3px;
+    border-radius:3px;background:var(--gold)}
+  .hero .kicker{margin:12px 0 0;font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:400}
+  .hero .lead{margin:12px auto 0;max-width:330px;color:var(--ink-2);font-size:13.5px;line-height:1.85}
+
+  /* ===== بلاطات الأقسام ===== */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 6px}
+  .tile{
+    display:flex;align-items:center;gap:10px;
+    padding:11px 12px;border-radius:18px;
+    background:var(--tint);border:1px solid rgba(36,26,16,.06);
+    box-shadow:0 1px 2px rgba(36,26,16,.04);
+    transition:transform .16s ease;
+  }
+  .tile:active{transform:scale(.975)}
+  .tile .tl{flex:0 0 38px;width:38px;height:38px;border-radius:12px;overflow:hidden;background:#fff;
+    display:grid;place-items:center;box-shadow:0 1px 3px rgba(36,26,16,.12)}
+  .tile .tl img{width:100%;height:100%;object-fit:cover}
+  .tile .tl svg{width:20px;height:20px;color:var(--acc)}
+  .tile .tx{min-width:0}
+  .tile .tt{display:block;font-family:'Amiri',serif;font-weight:700;font-size:15.5px;color:#2C2116;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .ts{display:block;font-size:10.5px;color:#8A7A66;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ===== مجموعات الأقسام ===== */
+  .group{
+    margin:26px 0 0;padding:16px 14px 14px;border-radius:24px;
+    background:linear-gradient(180deg, var(--tint) 0%, rgba(255,252,246,.55) 100%);
+    border:1px solid rgba(36,26,16,.06);
+    scroll-margin-top:74px;
+  }
+  .gh{display:flex;align-items:center;gap:11px;margin:0 0 12px}
+  .gh .gl{flex:0 0 40px;width:40px;height:40px;border-radius:13px;overflow:hidden;background:#fff;
+    display:grid;place-items:center;box-shadow:0 2px 6px rgba(36,26,16,.13)}
+  .gh .gl img{width:100%;height:100%;object-fit:cover}
+  .gh .gl svg{width:21px;height:21px;color:var(--acc)}
+  .gh h2{font-family:'Amiri',serif;font-weight:700;font-size:21px;margin:0;color:var(--acc);line-height:1.25}
+  .gh p{margin:2px 0 0;font-size:11.5px;color:#8A7A66;line-height:1.4}
+
+  .cards{display:flex;flex-direction:column;gap:8px}
+  .row{
+    display:flex;align-items:center;gap:11px;
+    padding:11px 12px;border-radius:16px;background:var(--surface);
+    border:1px solid rgba(36,26,16,.055);
+    box-shadow:0 1px 2px rgba(36,26,16,.04);
+    transition:transform .16s ease;
+  }
+  .row:active{transform:scale(.985)}
+  .row .ri{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:var(--tint);color:var(--acc)}
+  .row .ri svg{width:18px;height:18px}
+  .row .rt{min-width:0;flex:1}
+  .row .rt b{font-size:14px;font-weight:400;color:#2C2116;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .row .rt i{display:block;font-style:normal;font-size:11.5px;color:#8A7A66;line-height:1.45;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .chev{flex:0 0 auto;color:#C3B49E;font-size:18px;line-height:1}
+  .badge{display:inline-block;margin-inline-end:5px;padding:1px 6px;border-radius:999px;
+    font-size:9.5px;line-height:1.6;color:#5C7A57;background:rgba(110,143,107,.16);vertical-align:1px}
+
+  /* ===== الراديو ===== */
+  .player{background:var(--surface);border:1px solid rgba(36,26,16,.055);border-radius:18px;
+    padding:12px;box-shadow:0 1px 2px rgba(36,26,16,.04)}
+  .player + .player{margin-top:9px}
+  .p-top{display:flex;align-items:center;gap:11px}
+  .p-ico{flex:0 0 40px;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+    background:var(--tint);color:var(--acc)}
+  .p-ico svg{width:20px;height:20px}
+  .p-tx{flex:1;min-width:0}
+  .p-tx .t{display:block;font-size:14.5px;color:#2C2116;line-height:1.3}
+  .p-tx .d{display:flex;align-items:center;gap:5px;font-size:11px;color:#8A7A66;margin-top:2px}
+  .live{width:6px;height:6px;border-radius:50%;background:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.15);
+    display:inline-block;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .btn-play{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:0;cursor:pointer;
+    padding:9px 14px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px;
+    box-shadow:0 6px 16px -8px rgba(36,26,16,.7)}
+  .btn-play svg{width:13px;height:13px}
+  .rc-frame{position:relative;margin-top:11px;border-radius:14px;overflow:hidden;background:#0E0B08;
+    height:210px}
+  .rc-frame.yt{height:auto;aspect-ratio:16/9}
+  .rc-frame.yt iframe{height:100%;margin-top:0}
+  .rc-frame.full{height:520px}
+  .rc-frame iframe{width:100%;height:700px;border:0;display:block}
+  .rc-foot{display:flex;align-items:center;gap:7px;margin:9px 2px 0;font-size:11.5px;color:#8A7A66}
+  .rc-foot a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+  .rc-foot .rc-full{background:none;border:0;padding:0;color:#8A7A66;text-decoration:underline;
+    text-underline-offset:3px;font-size:11.5px;cursor:pointer}
+
+  /* ===== من الكاشف ===== */
+  .me{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--surface);
+    border:1px solid rgba(36,26,16,.055);box-shadow:0 1px 2px rgba(36,26,16,.04)}
+  .me img{width:56px;height:70px;border-radius:13px;object-fit:cover;
+    box-shadow:0 3px 10px -4px rgba(36,26,16,.6)}
+  .me .n{font-family:'Amiri',serif;font-weight:700;font-size:19px;margin:0;color:#2C2116;line-height:1.3}
+  .me .r{margin:2px 0 0;font-size:11.5px;color:#8A7A66;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0}
+  .chip{font-size:12px;padding:7px 13px;border-radius:999px;background:var(--surface);
+    border:1px solid rgba(36,26,16,.08);color:var(--ink-2);box-shadow:0 1px 2px rgba(36,26,16,.03)}
+  .chip:active{background:var(--tint)}
+
+  .getapp{margin:14px 0 0;padding:13px;border-radius:18px;background:var(--surface);
+    border:1px solid rgba(36,26,16,.06);box-shadow:var(--shadow)}
+  .getapp .gt{font-family:'Amiri',serif;font-weight:700;font-size:16.5px;margin:0 0 2px;color:#2C2116}
+  .getapp .gs{margin:0 0 10px;font-size:11.5px;color:#8A7A66}
+  .dl{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;
+    background:linear-gradient(160deg,#E9C07A 0%,#C2924A 100%);color:#2A1B0A;
+    border:1px solid rgba(255,255,255,.35);border-radius:15px;padding:12px;
+    box-shadow:0 10px 22px -12px rgba(120,80,20,.9)}
+  .dl:active{transform:scale(.985)}
+  .dl .t{font-family:'Amiri',serif;font-weight:700;font-size:17px;line-height:1.3}
+  .dl .s{font-size:11px;color:#5A3A18;line-height:1.4}
+  .install{display:block;width:100%;margin:8px 0 0;background:transparent;color:var(--acc);
+    border:1px dashed rgba(185,138,62,.65);border-radius:15px;padding:11px;font-size:13px}
+
+  /* ===== ساوند كلاود ===== */
+  .sc{margin:11px 0 0;padding:12px;border-radius:18px;background:var(--surface);border:1px solid rgba(36,26,16,.06);box-shadow:var(--shadow)}
+  .sc .gt{font-family:'Amiri',serif;font-weight:700;font-size:16.5px;margin:0;color:#2C2116}
+  .sc .gs{margin:2px 0 10px;font-size:11.5px;color:#8A7A66}
+  .sc .sc-row{display:flex;gap:8px}
+  .sc .sc-play{flex:1;border:0;border-radius:15px;padding:11px;font-size:14px;color:#2A1B0A;
+    background:linear-gradient(160deg,#E9C07A 0%,#C2924A 100%);box-shadow:0 8px 18px -12px rgba(120,80,20,.9)}
+  .sc .sc-open{flex:0 0 auto;border-radius:15px;padding:11px 14px;font-size:13px;color:var(--ink-2);background:var(--paper-2);border:1px solid rgba(36,26,16,.08)}
+  .sc iframe{display:block;width:100%;height:380px;border:0;border-radius:14px;margin-top:10px;background:var(--paper-2)}
+  [hidden]{display:none!important}
+
+  footer{text-align:center;padding:26px 18px 8px;color:#9C8B74;font-size:11px;line-height:1.9}
+  footer .sig{font-family:'Amiri',serif;font-size:17px;color:var(--gold);margin:0 0 3px}
+
+  /* ===== شريط سفلي ===== */
+  .tabbar{
+    position:fixed;inset-inline:0;bottom:0;z-index:40;
+    display:flex;justify-content:space-around;align-items:center;
+    max-width:480px;margin:0 auto;
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(252,248,240,.9);
+    backdrop-filter:saturate(180%) blur(16px);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);
+    border-top:1px solid rgba(36,26,16,.08);
+  }
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:10px;color:#9C8B74;padding:2px 8px;border-radius:12px;min-width:56px}
+  .tabbar a svg{width:21px;height:21px}
+  .tabbar a.on{color:var(--gold)}
+
+  /* ألوان الأقسام */
+  .t-maspero,.g-maspero{--acc:#4E6B4F;--tint:#EDF2E7}
+  .t-movies,.g-movies{--acc:#9A6B22;--tint:#F8EFDD}
+  .t-series,.g-series{--acc:#6B4B7A;--tint:#F2EBF3}
+  .t-fawazeer,.g-fawazeer{--acc:#9C4A38;--tint:#F9EAE3}
+  .t-archive,.g-archive{--acc:#2F6B6B;--tint:#E8F1EF}
+  .t-radio,.g-radio{--acc:#7A2230;--tint:#F8E7E7}
+  .t-kashif,.g-kashif{--acc:#6B4A24;--tint:#F7EEDE}
+  .t-live,.g-live{--acc:#8C2F39;--tint:#F7E6E5}
+  .t-good,.g-good{--acc:#2E6B4F;--tint:#E7F1E8}
+  .t-sport,.g-sport{--acc:#3A5A8C;--tint:#E8EEF7}
+  .tile.wide{grid-column:1/-1}
+
+  /* ===== ملاحظات التغذية ===== */
+  .note{margin:10px 2px 0;font-size:11px;color:#8A7A66;line-height:1.65}
+  .note a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+  .feed-note{margin:10px 2px 0;font-size:11px;color:#9C8B74;line-height:1.6}
+  .feed-empty{padding:13px;border-radius:16px;background:var(--surface);
+    border:1px dashed rgba(36,26,16,.16);font-size:12px;color:#8A7A66;text-align:center;line-height:1.7}
+  .skel{height:58px;border-radius:16px;
+    background:linear-gradient(90deg,var(--paper-2) 25%,#FFFCF6 50%,var(--paper-2) 75%);
+    background-size:200% 100%;animation:sk 1.3s linear infinite}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img class="av" src="1-portrait.jpg" alt="محمد الكاشف">
+  <div class="who">
+    <span class="nm" data-app-name>لمة زمان</span>
+    <span class="sb">محمد الكاشف · شاعر وكاتب</span>
+  </div>
+  <a class="tb" href="#kashif" aria-label="من الكاشف">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg>
+  </a>
+</header>
+
+<div class="wrap" id="top">
+
+  <section class="hero">
+    <div class="heroCard">
+      <img src="1-portrait.jpg" alt="محمد الكاشف">
+      <div class="shade"></div>
+      <h1 class="wm" data-app-name>لمة زمان</h1>
+      <div class="bar"></div>
+    </div>
+    <p class="kicker">زمن التترات</p>
+    <p class="lead">لمة على ماسبيرو زمان، وأفلام ومسلسلات الزمن الجميل، وفوازير رمضان، ونوادر الإذاعة — كلها من مصادر رسمية.</p>
+
+    <div class="tiles">
+      <a class="tile t-maspero" href="#maspero">
+        <span class="tl"><img src="https://yt3.googleusercontent.com/vWv-jaE5wWP7jVCbmrP_VKiSrLIsS9GmWlcqibWInIUT3d6Tj3abGBo_OGoOdlAYo56mwboE=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+        <span class="tx"><span class="tt">ماسبيرو زمان</span><span class="ts">القناة الرسمية</span></span>
+      </a>
+      <a class="tile t-movies" href="#movies">
+        <span class="tl"><img src="https://yt3.googleusercontent.com/Oo_J5K6RYi5ef0GmlYapmsMjvQQtPeMkRsimWOg-NRRFgDQ4hhCH-v0Q_pWQSHpXe6P3KC_Hnw=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+        <span class="tx"><span class="tt">أفلام</span><span class="ts">كلاسيكيات السينما</span></span>
+      </a>
+      <a class="tile t-series" href="#series">
+        <span class="tl"><img src="https://yt3.googleusercontent.com/Vw5jp9OOJsVmzT5gV1zLOiAatVDTkrd5ver87-vuErb7h5m2VYPbIu2g8LRx1JKCWTa26AA568U=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+        <span class="tx"><span class="tt">مسلسلات</span><span class="ts">دراما الزمن الجميل</span></span>
+      </a>
+      <a class="tile t-fawazeer" href="#fawazeer">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M16.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+        <span class="tx"><span class="tt">فوازير</span><span class="ts">ألف ليلة وليلة</span></span>
+      </a>
+      <a class="tile t-archive" href="#archive">
+        <span class="tl"><img src="https://yt3.googleusercontent.com/3nWqQYqupKEpS7HJHVtdsq6nvSSKfgBOqvqCzw0xHETbUJEevSTMAhcjTO5C5V3ayN4VV1PNZGA=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+        <span class="tx"><span class="tt">نوادر إذاعية</span><span class="ts">أرشيف الإذاعة</span></span>
+      </a>
+      <a class="tile t-radio" href="#radio">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
+        <span class="tx"><span class="tt">راديو مباشر</span><span class="ts">ماسبيرو والسعودية</span></span>
+      </a>
+      <a class="tile t-live" href="#live">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2"/></svg></span>
+        <span class="tx"><span class="tt">بث مباشر</span><span class="ts">قنوات إخبارية</span></span>
+      </a>
+      <a class="tile t-good" href="#good">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span>
+        <span class="tx"><span class="tt">أخبار حلوة</span><span class="ts">دنيا من غير وجع</span></span>
+      </a>
+      <a class="tile t-sport wide" href="#sport">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.5 2.5-1.3 4.1H9.8L8.5 9.7z"/><path d="M12 3v4.2M3.7 9.7l4.8.1M6.4 19.3l3.4-5.5M17.6 19.3l-3.4-5.5M20.3 9.7l-4.8.1"/></svg></span>
+        <span class="tx"><span class="tt">الرياضة</span><span class="ts">نتايج الدوريات العربية والأوروبية</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group g-maspero" id="maspero">
+    <div class="gh">
+      <span class="gl"><img src="https://yt3.googleusercontent.com/vWv-jaE5wWP7jVCbmrP_VKiSrLIsS9GmWlcqibWInIUT3d6Tj3abGBo_OGoOdlAYo56mwboE=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+      <div><h2>ماسبيرو زمان</h2><p>القناة الرسمية للتلفزيون المصري</p></div>
+    </div>
+    <div class="cards">
+      <a class="row" href="https://www.maspero.eg/stream/6" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8 3.5 12 7l4-3.5"/><path d="M7 12.5h5"/></svg></span>
+        <span class="rt"><b>البث المباشر</b><i><span class="badge">رسمي</span>قناة ماسبيرو زمان على موقع الهيئة الوطنية للإعلام</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@MasperoZaman" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>ماسبيرو زمان على يوتيوب</b><i><span class="badge">رسمي</span>القناة الرسمية للتلفزيون المصري</i></span>
+        <span class="chev">‹</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group g-movies" id="movies">
+    <div class="gh">
+      <span class="gl"><img src="https://yt3.googleusercontent.com/Oo_J5K6RYi5ef0GmlYapmsMjvQQtPeMkRsimWOg-NRRFgDQ4hhCH-v0Q_pWQSHpXe6P3KC_Hnw=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+      <div><h2>أفلام مصرية قديمة</h2><p>كلاسيكيات السينما المصرية</p></div>
+    </div>
+    <div class="cards">
+      <a class="row" href="https://www.youtube.com/channel/UCJY3eGNWSFRi5YnQiUyIgRA" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></span>
+        <span class="rt"><b>روتانا كلاسيك</b><i><span class="badge">رسمي</span>كلاسيكيات السينما المصرية على قناة روتانا الرسمية</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@MasperoZaman/search?query=%D8%A3%D9%81%D9%84%D8%A7%D9%85" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m16 11.5 5-3v11l-5-3z"/><path d="M6 4.5h9"/></svg></span>
+        <span class="rt"><b>أفلام من أرشيف ماسبيرو</b><i>أفلام من أرشيف التلفزيون المصري على قناته الرسمية</i></span>
+        <span class="chev">‹</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group g-series" id="series">
+    <div class="gh">
+      <span class="gl"><img src="https://yt3.googleusercontent.com/Vw5jp9OOJsVmzT5gV1zLOiAatVDTkrd5ver87-vuErb7h5m2VYPbIu2g8LRx1JKCWTa26AA568U=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+      <div><h2>مسلسلات الزمن</h2><p>دراما التلفزيون المصري</p></div>
+    </div>
+    <div class="cards">
+      <a class="row" href="https://www.youtube.com/@MasperoDrama" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11H4z"/><path d="M8 19.5h8"/><path d="M12 15.5v4"/><path d="M7.5 8.5h2.5M14 8.5h2.5M7.5 11.5h9"/></svg></span>
+        <span class="rt"><b>ماسبيرو دراما</b><i><span class="badge">رسمي</span>القناة الرسمية للدراما والمسلسلات</i></span>
+        <span class="chev">‹</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group g-fawazeer" id="fawazeer">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M16.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+      <div><h2>فوازير رمضان</h2><p>ألف ليلة وليلة</p></div>
+    </div>
+    <div class="cards">
+      <a class="row" href="https://www.youtube.com/@MasperoZaman/search?query=%D9%81%D9%88%D8%A7%D8%B2%D9%8A%D8%B1" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M16.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+        <span class="rt"><b>فوازير نيللي وشريهان</b><i><span class="badge">رسمي</span>من أرشيف ماسبيرو زمان على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group g-archive" id="archive">
+    <div class="gh">
+      <span class="gl"><img src="https://yt3.googleusercontent.com/3nWqQYqupKEpS7HJHVtdsq6nvSSKfgBOqvqCzw0xHETbUJEevSTMAhcjTO5C5V3ayN4VV1PNZGA=s176-c-k-c0x00ffffff-no-rj" alt=""></span>
+      <div><h2>نوادر إذاعية</h2><p>أرشيف الإذاعة المصرية</p></div>
+    </div>
+    <div class="cards">
+      <a class="row" href="https://www.youtube.com/@EgyRadio" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v3.5M8.5 21h7"/></svg></span>
+        <span class="rt"><b>الإذاعة المصرية</b><i><span class="badge">رسمي</span>التمثيليات والمسلسلات الإذاعية والبرامج القديمة</i></span>
+        <span class="chev">‹</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group g-radio" id="radio">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
+      <div><h2>راديو مباشر</h2><p>بث مباشر من مصادر رسمية</p></div>
+    </div>
+
+    <div class="player radio-card" data-src="https://www.maspero.eg/stream/7" data-offset="480">
+      <div class="p-top">
+        <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
+        <span class="p-tx">
+          <span class="t">إذاعة القرآن الكريم</span>
+          <span class="d"><span class="live"></span>بث مباشر · الهيئة الوطنية للإعلام</span>
+        </span>
+        <button class="btn-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>شغّل</button>
+      </div>
+      <div class="rc-frame" hidden></div>
+      <p class="rc-foot" hidden>
+        <a href="https://www.maspero.eg/stream/7" target="_blank" rel="noopener">افتحها على ماسبيرو</a>
+        <span>·</span>
+        <button class="rc-full" type="button">شوف الصفحة كاملة</button>
+      </p>
+    </div>
+
+    <div class="player radio-card" data-src="https://www.maspero.eg/stream/10" data-offset="480">
+      <div class="p-top">
+        <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
+        <span class="p-tx">
+          <span class="t">إذاعة البرنامج العام</span>
+          <span class="d"><span class="live"></span>بث مباشر · الهيئة الوطنية للإعلام</span>
+        </span>
+        <button class="btn-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>شغّل</button>
+      </div>
+      <div class="rc-frame" hidden></div>
+      <p class="rc-foot" hidden>
+        <a href="https://www.maspero.eg/stream/10" target="_blank" rel="noopener">افتحها على ماسبيرو</a>
+        <span>·</span>
+        <button class="rc-full" type="button">شوف الصفحة كاملة</button>
+      </p>
+    </div>
+
+    <div class="player radio-card" data-yt="1" data-offset="0" data-src="https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&playsinline=1&rel=0">
+      <div class="p-top">
+        <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
+        <span class="p-tx">
+          <span class="t">قناة القرآن الكريم</span>
+          <span class="d"><span class="live"></span>بث مباشر من مكة المكرمة · هيئة الإذاعة والتلفزيون</span>
+        </span>
+        <button class="btn-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>شغّل</button>
+      </div>
+      <div class="rc-frame" hidden></div>
+      <p class="rc-foot" hidden>
+        <a href="https://www.youtube.com/@SaudiQuranTv/live" target="_blank" rel="noopener">القناة على يوتيوب</a>
+      </p>
+    </div>
+
+    <div class="player radio-card" data-open="https://www.youtube.com/@SaudiSunnahTv/live">
+      <div class="p-top">
+        <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
+        <span class="p-tx">
+          <span class="t">قناة السنة النبوية</span>
+          <span class="d"><span class="live"></span>بث مباشر من المدينة المنورة · يفتح على يوتيوب</span>
+        </span>
+        <a class="btn-play" href="https://www.youtube.com/@SaudiSunnahTv/live" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>شغّل</a>
+      </div>
+      <div class="rc-frame" hidden></div>
+      <p class="rc-foot" hidden>
+        <a href="https://www.youtube.com/@SaudiSunnahTv/live" target="_blank" rel="noopener">بث مباشر على يوتيوب</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="group g-live" id="live">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2"/></svg></span>
+      <div><h2>بث مباشر</h2><p>قنوات بتبث لايف على النت بشكل رسمي</p></div>
+    </div>
+    <div class="cards">
+      <a class="row" href="https://www.youtube.com/@aljazeera/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>قناة الجزيرة</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@AlArabiya/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>العربية</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@SkyNewsArabia/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>سكاي نيوز عربية</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@AlHadath/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>الحدث</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@bbcnewsarabic/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>BBC عربي</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+    </div>
+    <p class="note">كل قناة بتفتح على البث الرسمي بتاعها على يوتيوب، من غير أي حاجة مدفوعة.<br>MBC: بثها ٢٤ ساعة على «شاهد» باشتراك، فمش هنا. <a href="https://www.youtube.com/@MBC1TV" target="_blank" rel="noopener">قناة MBC1 الرسمية على يوتيوب</a> فيها الحلقات.</p>
+  </section>
+
+  <section class="group g-good" id="good">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span>
+      <div><h2>أخبار حلوة</h2><p>قصص ناس حقيقية · من غير حروب ولا سياسة ولا جرايم</p></div>
+    </div>
+    <div class="cards" id="good-list">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+    <p class="feed-note" id="good-note">بيتحدّث لوحده كل ساعة.</p>
+  </section>
+
+  <section class="group g-sport" id="sport">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.5 2.5-1.3 4.1H9.8L8.5 9.7z"/><path d="M12 3v4.2M3.7 9.7l4.8.1M6.4 19.3l3.4-5.5M17.6 19.3l-3.4-5.5M20.3 9.7l-4.8.1"/></svg></span>
+      <div><h2>الرياضة</h2><p>نتايج الدوريات المصرية والعربية والأوروبية</p></div>
+    </div>
+    <div class="cards" id="sport-list">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+    <p class="feed-note" id="sport-note">بيتحدّث لوحده كل ساعة.</p>
+  </section>
+
+  <section class="group g-kashif" id="kashif">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg></span>
+      <div><h2>من الكاشف</h2><p>شاعر بالعامية المصرية</p></div>
+    </div>
+
+    <div class="me">
+      <img src="1-portrait.jpg" alt="محمد الكاشف">
+      <div>
+        <p class="n">محمد الكاشف</p>
+        <p class="r">شاعر بالعامية المصرية · ديوان «نوستالجيا»</p>
+      </div>
+    </div>
+
+    <div class="chips">
+      <a class="chip" href="https://mohamed-elkashif.github.io/#poems" target="_blank" rel="noopener">القصايد</a>
+      <a class="chip" href="https://mohamed-elkashif.github.io/#posts" target="_blank" rel="noopener">المنشورات</a>
+      <a class="chip" href="https://mohamed-elkashif.github.io/" target="_blank" rel="noopener">الموقع</a>
+      <a class="chip" href="https://mohamed-elkashif.github.io/news.html" target="_blank" rel="noopener">أخبار إسكندرية والطقس</a>
+      <a class="chip" href="https://soundcloud.com/mohammed-elkashif" target="_blank" rel="noopener">ساوند كلاود</a>
+      <a class="chip" href="https://www.facebook.com/share/1ELKGCJEnB" target="_blank" rel="noopener">فيسبوك</a>
+      <a class="chip" href="https://www.youtube.com/@mohammedElkashifloai" target="_blank" rel="noopener">يوتيوب</a>
+      <a class="chip" href="https://www.tiktok.com/@mohammed.elkashif73" target="_blank" rel="noopener">تيك توك</a>
+      <a class="chip" href="https://www.instagram.com/mohammedelkashif79" target="_blank" rel="noopener">إنستجرام</a>
+    </div>
+
+    <div class="sc" id="sc">
+      <p class="gt">صوتي على ساوند كلاود</p>
+      <p class="gs">قصايد وأغاني محمد الكاشف.</p>
+      <div class="sc-row">
+        <button class="sc-play" id="sc-play" type="button">▶ شغّل هنا</button>
+        <a class="sc-open" href="https://soundcloud.com/mohammed-elkashif" target="_blank" rel="noopener">افتح ساوند كلاود</a>
+      </div>
+    </div>
+
+    <div class="getapp">
+      <p class="gt">خُد «لمة زمان» معاك</p>
+      <p class="gs">تطبيق أندرويد بحجم صغير، ويفتح على طول من غير شريط عنوان.</p>
+      <a class="dl" href="6-lemma-zaman-1.1.0.apk" download="lemma-zaman.apk" type="application/vnd.android.package-archive" rel="noopener">
+        <span class="t">حمّل التطبيق على الأندرويد</span>
+        <span class="s">ملف APK · ٢.٨ ميجابايت · مجاني</span>
+      </a>
+      <button class="install" id="install" hidden>ثبّت «لمة زمان» على الشاشة</button>
+    </div>
+  </section>
+
+  <footer>
+    <p class="sig">محمد الكاشف</p>
+    <p>كل اللينكات في التطبيق من القنوات والمواقع الرسمية.<br>القصايد والكتابات محفوظة للكاتب.</p>
+  </footer>
+</div>
+
+<nav class="tabbar">
+  <a href="#top" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 10v9h12v-9"/></svg>
+    الرئيسية
+  </a>
+  <a href="#maspero">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 3.5 12 6l4-2.5"/></svg>
+    ماسبيرو
+  </a>
+  <a href="#movies">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14"/></svg>
+    أفلام
+  </a>
+  <a href="#radio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg>
+    راديو
+  </a>
+  <a href="#kashif">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg>
+    الكاشف
+  </a>
+</nav>
+
+<script>
+  /* ===== اسم التطبيق: اتغيّر من هنا (وكمان في manifest.json) ===== */
+  window.APP_NAME = 'لمة زمان';
+  document.title = window.APP_NAME;
+  document.querySelectorAll('[data-app-name]').forEach(function (el) { el.textContent = window.APP_NAME; });
+
+  /* الراديو: بيحمّل صفحة البث الرسمية جوه التطبيق وقت الضغط */
+  document.querySelectorAll('.radio-card').forEach(function (card) {
+    var btn = card.querySelector('.btn-play');
+    var wrap = card.querySelector('.rc-frame');
+    var foot = card.querySelector('.rc-foot');
+    var full = card.querySelector('.rc-full');
+    var offset = parseInt(card.getAttribute('data-offset') || '480', 10);
+
+    if (!btn || !card.getAttribute('data-src')) return;
+    btn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = card.getAttribute('data-src');
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.setAttribute('allowfullscreen', '');
+      frame.title = card.querySelector('.t').textContent;
+      if (card.getAttribute('data-yt')) { wrap.classList.add('yt'); } else { frame.style.marginTop = '-' + offset + 'px'; }
+      wrap.appendChild(frame);
+      wrap.hidden = false;
+      btn.hidden = true;
+      foot.hidden = false;
+    });
+
+    if (full) full.addEventListener('click', function () {
+      wrap.classList.toggle('full');
+      full.textContent = wrap.classList.contains('full') ? 'رجّع للاعب' : 'شوف الصفحة كاملة';
+    });
+  });
+
+  /* ساوند كلاود: المشغّل بيتحمّل وقت الضغط بس */
+  var scBtn = document.getElementById('sc-play');
+  if (scBtn) scBtn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com/mohammed-elkashif') + '&color=%23b98a3e&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&visual=false';
+    f.title = 'ساوند كلاود محمد الكاشف'; f.allow = 'autoplay';
+    document.getElementById('sc').appendChild(f); scBtn.hidden = true;
+  });
+
+  /* زر التثبيت */
+  var installBtn = document.getElementById('install');
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e; installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; installBtn.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { installBtn.hidden = true; });
+
+  /* الشريط السفلي: يعلّم القسم اللي إنت فيه */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbar a'));
+  var ids = tabs.map(function (a) { return a.getAttribute('href').slice(1); });
+  function markTab() {
+    var y = window.scrollY + 120, best = 0;
+    ids.forEach(function (id, i) {
+      var el = document.getElementById(id);
+      if (el && el.offsetTop <= y) best = i;
+    });
+    tabs.forEach(function (a, i) { a.classList.toggle('on', i === best); });
+  }
+  window.addEventListener('scroll', markTab, { passive: true });
+  markTab();
+
+  /* ===== أخبار حلوة والرياضة: بيقروا الملفين اللي الـ workflow بيحدّثهم كل ساعة ===== */
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function arNum(n){
+    return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+  function timeAgo(iso){
+    if(!iso) return '';
+    var t = Date.parse(iso);
+    if(isNaN(t)) return '';
+    var mins = Math.round((Date.now() - t) / 60000);
+    if(mins < 60) return 'دلوقتي';
+    var h = Math.round(mins / 60);
+    if(h === 1) return 'من ساعة';
+    if(h === 2) return 'من ساعتين';
+    if(h < 24) return 'من ' + arNum(h) + (h <= 10 ? ' ساعات' : ' ساعة');
+    var d = Math.round(h / 24);
+    if(d === 1) return 'امبارح';
+    if(d === 2) return 'من يومين';
+    if(d <= 10) return 'من ' + arNum(d) + ' أيام';
+    return 'من ' + arNum(d) + ' يوم';
+  }
+  var FEED_ICONS = {
+    good: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
+    sport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.5 2.5-1.3 4.1H9.8L8.5 9.7z"/><path d="M12 3v4.2M3.7 9.7l4.8.1M6.4 19.3l3.4-5.5M17.6 19.3l-3.4-5.5M20.3 9.7l-4.8.1"/></svg>'
+  };
+  function loadFeed(listId, noteId, file, icon, emptyText){
+    var list = document.getElementById(listId);
+    if(!list) return;
+    var note = document.getElementById(noteId);
+    fetch(file + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(data){
+        var items = (data && data.items) || [];
+        if(!items.length) throw new Error('empty');
+        list.innerHTML = items.map(function(it){
+          var link = /^https?:/i.test(it.link || '') ? it.link : '#';
+          return '<a class="row" href="' + escHtml(link) + '" target="_blank" rel="noopener">'
+            + '<span class="ri">' + icon + '</span>'
+            + '<span class="rt"><b>' + escHtml(it.title) + '</b><i>'
+            + escHtml(it.source || '') + (it.date ? ' · ' + timeAgo(it.date) : '') + '</i></span>'
+            + '<span class="chev">‹</span></a>';
+        }).join('');
+        if(note) note.textContent = 'آخر تحديث ' + timeAgo(data.updated) + ' · بيتحدّث لوحده كل ساعة.';
+      })
+      .catch(function(){
+        list.innerHTML = '<div class="feed-empty">' + emptyText + '</div>';
+        if(note) note.textContent = 'مفيش اتصال بالنت دلوقتي، جرّب تفتح الصفحة تاني بعد شوية.';
+      });
+  }
+  loadFeed('good-list', 'good-note', 'good-news.json', FEED_ICONS.good, 'مفيش أخبار جديدة دلوقتي.');
+  loadFeed('sport-list', 'sport-note', 'sports.json', FEED_ICONS.sport, 'مفيش نتايج جديدة دلوقتي.');
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
