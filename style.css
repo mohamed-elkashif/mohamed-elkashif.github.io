@@ -2,19 +2,19 @@
 @font-face{font-family:"Amiri";src:url(amiri-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Amiri";src:url(amiri-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Cormorant";src:url(corm.woff2) format("woff2");font-weight:300 700;font-display:swap}
-:root{--ink:#070b16;--navy:#0e1730;--gold:#c9a45c;--gold-l:#e8d3a0;--ivory:#efe8d8;--mist:#8e97ab;
+:root{--ink:#F4F1E8;--navy:#EFEBDE;--gold:#32551F;--gold-l:#1E3A1B;--ivory:#1E3A1B;--mist:#6C7561;
 --sans:"Plex","IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif;--display:"Amiri","Noto Naskh Arabic",serif;--latin:"Cormorant","Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:1.05rem;line-height:2;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0,#13204a55,transparent);pointer-events:none;z-index:-1}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0,#a4d0232e,transparent);pointer-events:none;z-index:-1}
 a{color:inherit;text-decoration:none}
-.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.5rem 1.2rem;background:#070b16e6;backdrop-filter:blur(10px);border-bottom:1px solid #c9a45c22}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.5rem 1.2rem;background:#f4f1e8ee;backdrop-filter:blur(10px);border-bottom:1px solid #d7d1c5}
 .nav .logo img{height:28px;width:auto;display:block}
 .nav nav{display:flex;gap:1.1rem;font-size:.9rem;color:var(--mist)}
 .nav nav a:hover{color:var(--gold)}
 .hero{min-height:92vh;display:grid;align-content:center;gap:2.5rem;max-width:1000px;margin:0 auto;padding:4rem 1.4rem;text-align:center}
-.hero .portrait{width:min(240px,60vw);aspect-ratio:3/4;margin:0 auto;border:1px solid #c9a45c55;padding:8px;border-radius:2px}
+.hero .portrait{width:min(240px,60vw);aspect-ratio:3/4;margin:0 auto;border:1px solid #d7d1c5;padding:8px;border-radius:2px}
 .hero .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
 .kicker{font-family:var(--latin);letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:.95rem;line-height:1.4}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(3.6rem,17vw,8.5rem);line-height:1.25;color:var(--gold-l);letter-spacing:0}
@@ -23,31 +23,53 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(3.6rem,17vw,8.5rem
 .tagline{font-family:var(--display);font-size:clamp(1.4rem,5vw,2.1rem);line-height:1.9;max-width:26ch;margin:0 auto;color:var(--ivory)}
 .btn{display:inline-block;margin-top:2rem;padding:.35rem 2rem;border:1px solid var(--gold);color:var(--gold);font-size:.95rem;transition:.25s}
 .btn:hover{background:var(--gold);color:var(--ink)}
-.sec{max-width:760px;margin:0 auto;padding:6rem 1.4rem;border-top:1px solid #c9a45c1f}
+.sec{max-width:760px;margin:0 auto;padding:6rem 1.4rem;border-top:1px solid #d7d1c5}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,9vw,3.4rem);color:var(--gold-l);line-height:1.4;margin-bottom:.4rem}
 .eyebrow{font-family:var(--latin);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-size:.8rem;display:block;direction:ltr;text-align:right}
-.prose p{margin-bottom:1.3rem;font-size:1.12rem;color:#dcd5c4}
+.prose p{margin-bottom:1.3rem;font-size:1.12rem;color:#2F4028}
 .note{color:var(--mist);margin:.6rem 0 2.4rem;font-size:.95rem}
 .small{font-size:.85rem;color:var(--mist)}
 .cards{display:grid;gap:1.6rem}
 @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
-.poem,.post,.video-box{border:1px solid #c9a45c33;padding:2rem 1.7rem;position:relative;background:linear-gradient(170deg,#0e1730aa,#070b16)}
-.tag{position:absolute;top:1rem;left:1.2rem;font-size:.75rem;color:var(--gold);border:1px solid #c9a45c66;padding:0 .8rem;line-height:1.7}
+.poem,.post,.video-box{border:1px solid #d7d1c5;padding:2rem 1.7rem;position:relative;background:linear-gradient(170deg,#fbfaf3,#f4f1e8)}
+.tag{position:absolute;top:1rem;left:1.2rem;font-size:.75rem;color:var(--gold);border:1px solid #c3bdae;padding:0 .8rem;line-height:1.7}
 .poem h3{font-family:var(--display);font-weight:700;font-size:2.1rem;color:var(--gold-l);margin:.8rem 0 .4rem;line-height:1.5}
 .verse{font-family:var(--display);font-weight:400;font-size:1.4rem;line-height:2.2;color:var(--ivory)}
 .post .meta{font-size:.8rem;color:var(--mist);margin-bottom:1rem}
 .post h3{font-family:var(--display);font-weight:700;font-size:1.7rem;color:var(--gold-l);margin:.2rem 0 .8rem;line-height:1.6}
 #posts-list>.btn{display:block;margin:2rem auto 0;background:none;cursor:pointer;font-family:inherit}
 .sig{margin-top:1.2rem;color:var(--gold);font-family:var(--display);font-size:1.2rem}
-.more{display:inline-block;margin-top:1.4rem;color:var(--gold);font-size:.95rem;border-bottom:1px solid #c9a45c66}
+.more{display:inline-block;margin-top:1.4rem;color:var(--gold);font-size:.95rem;border-bottom:1px solid #c3bdae}
 .video-box{text-align:center;padding:3rem 1.5rem}
 .play{width:68px;height:68px;margin:0 auto 1.2rem;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
 #contact{text-align:center}
-footer{text-align:center;padding:4rem 1rem;border-top:1px solid #c9a45c1f}
+footer{text-align:center;padding:4rem 1rem;border-top:1px solid #d7d1c5}
 footer img{height:34px;margin-bottom:1rem}
 @media(min-width:900px){.hero.has-photo{grid-template-columns:1fr 280px;text-align:right;align-items:center}.hero.has-photo .portrait{order:2}.hero.has-photo .rule{margin-inline:0}.hero.has-photo .tagline{margin-inline:0}}
-.social{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2rem;font-size:.9rem;color:var(--mist)}.social a{border-bottom:1px solid #c9a45c44;padding-bottom:2px}.social a:hover{color:var(--gold)}
+.social{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2rem;font-size:.9rem;color:var(--mist)}.social a{border-bottom:1px solid #b9b3a4;padding-bottom:2px}.social a:hover{color:var(--gold)}
 .hero .portrait{order:-1;width:min(200px,52vw)}.hero{min-height:auto;padding:4.5rem 1.4rem 5rem}@media(min-width:900px){.hero{min-height:88vh}.hero .portrait{width:240px}}
 .post{margin-bottom:1.4rem}
 .brand{font-size:0;line-height:0}.brand img{width:min(500px,84vw);height:auto;display:block;margin:0 auto}@media(min-width:900px){.hero.has-photo .brand img{margin:0 0 0 auto}}
 .nav{padding:.4rem 1.2rem}.nav .logo img{height:56px;width:auto}@media(max-width:640px){.nav{position:static;flex-direction:column;gap:0;padding:.6rem 1rem .2rem}.nav .logo img{height:60px}.nav nav{padding-bottom:.4rem}}
+
+/* ===== الهوية الخضراء — توحيد الموقع مع التطبيق (ديسمبر ٢٠٢٦) ===== */
+:root{--lemon:#A4D023;--line:#D7D1C5;--surface:#FBFAF3}
+body{background:var(--ink);color:var(--ivory)}
+body::before{background:radial-gradient(ellipse 80% 50% at 50% 0,#a4d0232e,transparent)}
+.nav{background:#f4f1e8ee;border-bottom:1px solid var(--line)}
+.nav nav{color:#4A5A44}
+.nav nav a:hover{color:var(--gold)}
+.btn{border:1px solid var(--gold);color:var(--gold);background:transparent}
+.btn:hover{background:var(--lemon);border-color:var(--lemon);color:#1E3A1B}
+.tag{color:#32551F;border:1px solid #b7cf7a;background:#a4d02326}
+.poem,.post,.video-box{background:var(--surface);border:1px solid var(--line)}
+.hero .portrait{border:1px solid var(--line);background:var(--surface);padding:8px}
+.rule{background:var(--lemon);height:2px}
+.play{border:1px solid var(--gold);color:var(--gold)}
+.more{border-bottom:1px solid #b7cf7a}
+.social a{border-bottom:1px solid #b9b3a4}
+footer{border-top:1px solid var(--line)}
+.sec{border-top:1px solid var(--line)}
+.brand img,.nav .logo img,footer img{filter:brightness(0) saturate(100%) invert(17%) sepia(22%) saturate(900%) hue-rotate(70deg) brightness(92%) contrast(96%)}
+.hero .portrait img{filter:saturate(.95)}
+::selection{background:#a4d02359;color:#1E3A1B}
