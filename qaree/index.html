@@ -940,7 +940,7 @@ function looksGarbled(text){
     ortUrl: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js',
     ortPath: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/',
     ready: false, loading: false, mod: null, session: null, cfg: null,
-    ctx: null, src: null, cache: {}, sr: 22050
+    ctx: null, src: null, cache: {}, order: [], sr: 22050, prints: [], errs: [], lang: 'ar'
   };
   state.engine = 'browser';
 
@@ -1002,9 +1002,11 @@ function looksGarbled(text){
       PIPER.session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
       dlNote('بجهّز محرك النطق…'); dlProgress(0.97);
       PIPER.mod = await createPiperPhonemize({
-        print: function(){}, printErr: function(){},
+        print: function(l){ PIPER.prints.push(l); },
+        printErr: function(l){ PIPER.errs.push(l); },
         locateFile: function(f){ return PIPER.base + f; }
       });
+      PIPER.lang = (PIPER.cfg && PIPER.cfg.espeak && PIPER.cfg.espeak.voice) || 'ar';
       PIPER.ready = true;
       dlProgress(1);
       dlNote('الموديل جاهز — دوس ▶');
@@ -1023,26 +1025,33 @@ function looksGarbled(text){
 
   function piperPhonemize(text){
     var m = PIPER.mod;
-    try{ m.FS.unlink('/in.txt'); }catch(e){}
-    try{ m.FS.unlink('/out.txt'); }catch(e){}
-    m.FS.writeFile('/in.txt', text);
-    m.callMain(['-l', 'ar', '--input', '/in.txt', '--output', '/out.txt', '--espeak_data', '/espeak-ng-data']);
-    var out = m.FS.readFile('/out.txt', { encoding: 'utf8' });
-    return out.trim().split('\n').filter(Boolean).map(function(l){
-      try{ return JSON.parse(l); }catch(e){ return null; }
-    }).filter(Boolean);
+    PIPER.prints = [];
+    PIPER.errs = [];
+    try{
+      m.callMain(['-l', PIPER.lang || 'ar', '--input', JSON.stringify([{ text: String(text).trim() }]), '--espeak_data', '/espeak-ng-data']);
+    }catch(e){ /* الموديل بيقفل بـ exit code بعد ما يخلص */ }
+    var ids = [];
+    for (var i = 0; i < PIPER.prints.length; i++){
+      try{
+        var o = JSON.parse(PIPER.prints[i]);
+        if (o && o.phoneme_ids && o.phoneme_ids.length) ids.push(o.phoneme_ids);
+      }catch(e){}
+    }
+    return ids;
   }
 
-  async function piperSynth(text){
+  async function piperSynth(text, rate){
     var sents = piperPhonemize(text), parts = [], total = 0;
+    if (!sents.length) throw new Error('النطق مش اتجهّز: ' + (PIPER.errs || []).join(' ').slice(0, 80));
     var inf = (PIPER.cfg && PIPER.cfg.inference) || {};
+    var ls = (inf.length_scale == null ? 1.0 : inf.length_scale) / (rate || 1);
     var scales = new ort.Tensor('float32', Float32Array.from([
       inf.noise_scale == null ? 0.667 : inf.noise_scale,
-      inf.length_scale == null ? 1.0 : inf.length_scale,
+      ls,
       inf.noise_w == null ? 0.8 : inf.noise_w
     ]), [3]);
     for (var i = 0; i < sents.length; i++){
-      var ids = sents[i].phoneme_ids;
+      var ids = sents[i];
       if (!ids || ids.length < 3) continue;
       var big = new BigInt64Array(ids.length);
       for (var k = 0; k < ids.length; k++) big[k] = BigInt(ids[k]);
@@ -1067,16 +1076,25 @@ function looksGarbled(text){
     if (PIPER.src){ try{ PIPER.src.onended = null; PIPER.src.stop(); }catch(e){} PIPER.src = null; }
   };
 
+  function piperKey(i){ return state.rate + '|' + i; }
+
+  function piperStore(i, audio){
+    var k = piperKey(i);
+    PIPER.cache[k] = audio;
+    PIPER.order.push(k);
+    while (PIPER.order.length > 6){ delete PIPER.cache[PIPER.order.shift()]; }
+  }
+
   async function piperPlayFrom(i){
     if (!state.playing) return;
     if (i >= state.sentences.length){ stop(); return; }
     state.idx = i; highlight(i); updateCounter(); savePos(i);
-    var audio = PIPER.cache[i];
+    var audio = PIPER.cache[piperKey(i)];
     if (!audio){
-      try{ audio = await piperSynth(state.sentences[i].t); }
-      catch(e){ console.error(e); toast('تعذّر تجهيز الصوت للموديل'); stop(); return; }
-      PIPER.cache[i] = audio;
-      if (Object.keys(PIPER.cache).length > 60) PIPER.cache = {};
+      $('play').textContent = '⏳';
+      try{ audio = await piperSynth(state.sentences[i].t, state.rate); }
+      catch(e){ console.error(e); $('play').textContent = '▶'; toast('تعذّر تجهيز الصوت للموديل'); stop(); return; }
+      piperStore(i, audio);
     }
     if (!state.playing || state.idx !== i) return;
     var ctx = audioCtx();
@@ -1084,14 +1102,15 @@ function looksGarbled(text){
     var buf = ctx.createBuffer(1, audio.length, PIPER.sr);
     if (buf.copyToChannel) buf.copyToChannel(audio, 0); else buf.getChannelData(0).set(audio);
     var src = ctx.createBufferSource();
-    src.buffer = buf; src.playbackRate.value = state.rate;
+    src.buffer = buf;
     src.connect(ctx.destination);
     src.onended = function(){ if (state.playing && state.idx === i) piperPlayFrom(i + 1); };
     PIPER.src = src;
     src.start();
+    $('play').textContent = '⏸';
     var nxt = i + 1;
-    if (state.sentences[nxt] && !PIPER.cache[nxt]){
-      piperSynth(state.sentences[nxt].t).then(function(a){ PIPER.cache[nxt] = a; }).catch(function(){});
+    if (state.sentences[nxt] && !PIPER.cache[piperKey(nxt)]){
+      piperSynth(state.sentences[nxt].t, state.rate).then(function(a){ piperStore(nxt, a); }).catch(function(){});
     }
   }
 
