@@ -147,6 +147,7 @@
     <p><strong>أندرويد:</strong> الإعدادات ← اللغة والإدخال ← تحويل النص لكلام ← اختار محرك Google ← ثبّت حزمة الصوت العربي.</p>
     <p><strong>آيفون:</strong> الإعدادات ← إمكانية الوصول ← المحتوى المنطوق ← الأصوات ← العربي ← نزّل صوت.</p>
     <p>بعد التثبيت اقفل الصفحة وافتحها تاني.</p>
+    <p><strong>أو من غير أي تثبيت:</strong> من كارت «محرك الصوت» فوق اختار «موديل Piper» ودوس «نزّل الموديل» — الصوت بيتشغّل جوه الصفحة نفسها.</p>
   </section>
 
   <section id="reader" hidden>
@@ -733,9 +734,9 @@ function looksGarbled(text){
 
   function play(){
     if (!state.sentences.length){ toast('مفيش نص للقراءة'); return; }
-    if (!('speechSynthesis' in window)){ toast('المتصفح مش بيدعم الصوت'); return; }
-    if (!state.voice){
-      toast('مفيش صوت عربي على الجهاز — ثبّت صوت عربي الأول');
+    if (state.engine !== 'piper' && !('speechSynthesis' in window)){ toast('المتصفح مش بيدعم الصوت'); return; }
+    if (state.engine !== 'piper' && !state.voice){
+      toast('مفيش صوت عربي على الجهاز — ثبّت صوت عربي الأول أو نزّل موديل Piper');
       $('noVoiceCard').hidden = false;
       $('noVoiceCard').scrollIntoView({ block:'center', behavior:'smooth' });
       return;
