@@ -644,7 +644,14 @@ function looksGarbled(text){
     u.onerror = function(ev){
       if (!state.playing) return;
       if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-      // نعدّي ونكمّل بدل ما نقف
+      state.errors = (state.errors || 0) + 1;
+      if (state.errors >= 2){
+        stop();
+        toast('الصوت مش راضي يشتغل على الجهاز ده — شوف إعدادات الصوت العربي.');
+        $('noVoiceCard').hidden = false;
+        return;
+      }
+      // غلطة واحدة: نعدّي ونكمّل
       state.chunkIdx++;
       if (state.chunkIdx < state.chunks.length) speakChunk(); else nextSentence(true);
     };
@@ -676,9 +683,17 @@ function looksGarbled(text){
   function play(){
     if (!state.sentences.length){ toast('مفيش نص للقراءة'); return; }
     if (!('speechSynthesis' in window)){ toast('المتصفح مش بيدعم الصوت'); return; }
+    if (!state.voice){
+      toast('مفيش صوت عربي على الجهاز — ثبّت صوت عربي الأول');
+      $('noVoiceCard').hidden = false;
+      $('noVoiceCard').scrollIntoView({ block:'center', behavior:'smooth' });
+      return;
+    }
+    state.errors = 0;
     unlockSpeech();
     if (state.paused){ state.paused = false; state.playing = true; $('play').textContent = '⏸'; speechSynthesis.resume(); speakCurrent(); return; }
     state.playing = true;
+    state.errors = 0;
     $('play').textContent = '⏸';
     speakCurrent();
   }
