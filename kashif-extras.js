@@ -16,39 +16,39 @@
   }
 
   var css = '' +
-  '.kx-sec{max-width:760px;margin:0 auto;padding:4rem 1.2rem;border-top:1px solid #c9a45c1f}' +
-  '.kx-sec h2{font-family:var(--display,Amiri,serif);font-weight:700;font-size:2rem;color:var(--gold-l,#e8d3a0);margin:.2rem 0 .6rem;line-height:1.5}' +
-  '.kx-eyebrow{display:block;font-family:var(--latin,Georgia,serif);letter-spacing:.3em;text-transform:uppercase;color:var(--gold,#c9a45c);font-size:.85rem}' +
-  '.kx-card{border:1px solid #c9a45c33;background:linear-gradient(170deg,#0e1730aa,#070b16);padding:1.3rem 1.1rem;margin-top:1rem}' +
+  '.kx-sec{max-width:760px;margin:0 auto;padding:4rem 1.2rem;border-top:1px solid #D7D1C5}' +
+  '.kx-sec h2{font-family:var(--display,Amiri,serif);font-weight:700;font-size:2rem;color:var(--gold-l,#1E3A1B);margin:.2rem 0 .6rem;line-height:1.5}' +
+  '.kx-eyebrow{display:block;font-family:var(--latin,Georgia,serif);letter-spacing:.3em;text-transform:uppercase;color:var(--gold,#32551F);font-size:.85rem}' +
+  '.kx-card{border:1px solid #D7D1C5;background:linear-gradient(170deg,#EFEBDE,#F4F1E8);padding:1.3rem 1.1rem;margin-top:1rem}' +
   '.kx-date{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}' +
-  '.kx-day{font-family:var(--display,Amiri,serif);font-weight:700;font-size:1.9rem;color:var(--gold-l,#e8d3a0);line-height:1.4}' +
-  '.kx-sub{font-size:.9rem;color:var(--mist,#8e97ab);line-height:1.7}' +
-  '.kx-big{font-family:var(--display,Amiri,serif);font-weight:700;font-size:3.4rem;line-height:1;color:var(--gold,#c9a45c);border:1px solid #c9a45c55;padding:.6rem .9rem}' +
+  '.kx-day{font-family:var(--display,Amiri,serif);font-weight:700;font-size:1.9rem;color:var(--gold-l,#1E3A1B);line-height:1.4}' +
+  '.kx-sub{font-size:.9rem;color:var(--mist,#6C7561);line-height:1.7}' +
+  '.kx-big{font-family:var(--display,Amiri,serif);font-weight:700;font-size:3.4rem;line-height:1;color:var(--gold,#32551F);border:1px solid #D7D1C5;padding:.6rem .9rem}' +
   '.kx-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:1.1rem;text-align:center;font-size:.95rem}' +
-  '.kx-grid b{font-weight:400;color:var(--mist,#8e97ab);font-size:.78rem;padding:.2rem 0}' +
-  '.kx-grid span{padding:.35rem 0;border-radius:3px;color:var(--ivory,#efe8d8)}' +
-  '.kx-grid span.on{background:var(--gold,#c9a45c);color:#070b16;font-weight:700}' +
-  '.kx-grid span.fri{color:var(--gold-l,#e8d3a0)}' +
+  '.kx-grid b{font-weight:400;color:var(--mist,#6C7561);font-size:.78rem;padding:.2rem 0}' +
+  '.kx-grid span{padding:.35rem 0;border-radius:3px;color:var(--ivory,#1E3A1B)}' +
+  '.kx-grid span.on{background:var(--gold,#32551F);color:#F4F1E8;font-weight:700}' +
+  '.kx-grid span.fri{color:var(--gold-l,#1E3A1B)}' +
   '.kx-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}' +
-  '.kx-btn{display:inline-block;border:1px solid var(--gold,#c9a45c);color:var(--gold-l,#e8d3a0);padding:.55rem 1.1rem;font-size:.95rem;background:transparent;font-family:inherit;cursor:pointer;line-height:1.6}' +
+  '.kx-btn{display:inline-block;border:1px solid var(--gold,#32551F);color:var(--gold-l,#1E3A1B);padding:.55rem 1.1rem;font-size:.95rem;background:transparent;font-family:inherit;cursor:pointer;line-height:1.6}' +
   '.kx-btn[hidden]{display:none}' +
-  '.kx-btn.solid{background:var(--gold,#c9a45c);color:#070b16}' +
-  '.kx-sc iframe{width:100%;height:380px;border:0;display:block;margin-top:1rem;background:#0e1730}' +
-  '.kx-news a.it{display:block;padding:.9rem 0;border-bottom:1px solid #c9a45c1f;line-height:1.8}' +
+  '.kx-btn.solid{background:var(--gold,#32551F);color:#F4F1E8}' +
+  '.kx-sc iframe{width:100%;height:380px;border:0;display:block;margin-top:1rem;background:#EFEBDE}' +
+  '.kx-news a.it{display:block;padding:.9rem 0;border-bottom:1px solid #D7D1C5;line-height:1.8}' +
   '.kx-news a.it:last-child{border-bottom:0}' +
-  '.kx-news a.it .t{display:block;color:var(--ivory,#efe8d8);font-size:1.02rem}' +
-  '.kx-news a.it .m{display:block;color:var(--mist,#8e97ab);font-size:.8rem}' +
-  '.kx-msg{color:var(--mist,#8e97ab);font-size:.95rem;padding:.8rem 0;line-height:1.9}' +
+  '.kx-news a.it .t{display:block;color:var(--ivory,#1E3A1B);font-size:1.02rem}' +
+  '.kx-news a.it .m{display:block;color:var(--mist,#6C7561);font-size:.8rem}' +
+  '.kx-msg{color:var(--mist,#6C7561);font-size:.95rem;padding:.8rem 0;line-height:1.9}' +
   '.kx-wx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1rem}' +
-  '.kx-wx .c{border:1px solid #c9a45c2e;padding:.65rem .7rem;background:#0b1226;line-height:1.5;min-width:0}' +
-  '.kx-wx .n{font-size:.95rem;color:var(--ivory,#efe8d8)}' +
-  '.kx-wx .d{font-size:.75rem;color:var(--mist,#8e97ab)}' +
-  '.kx-wx .t{direction:rtl;font-family:var(--display,Amiri,serif);font-weight:700;font-size:1.7rem;color:var(--gold-l,#e8d3a0);line-height:1.3}' +
-  '.kx-wx .r{font-size:.78rem;color:var(--gold,#c9a45c)}' +
-  '.kx-wx .c.hot .t{color:#f0b46a}.kx-wx .c.cold .t{color:#9fc3e8}' +
+  '.kx-wx .c{border:1px solid #D7D1C5;padding:.65rem .7rem;background:#EFEBDE;line-height:1.5;min-width:0}' +
+  '.kx-wx .n{font-size:.95rem;color:var(--ivory,#1E3A1B)}' +
+  '.kx-wx .d{font-size:.75rem;color:var(--mist,#6C7561)}' +
+  '.kx-wx .t{direction:rtl;font-family:var(--display,Amiri,serif);font-weight:700;font-size:1.7rem;color:var(--gold-l,#1E3A1B);line-height:1.3}' +
+  '.kx-wx .r{font-size:.78rem;color:var(--gold,#32551F)}' +
+  '.kx-wx .c.hot .t{color:#A4D023}.kx-wx .c.cold .t{color:#32551F}' +
   '.kx-tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}' +
-  '.kx-sel{background:#0b1226;color:var(--ivory,#efe8d8);border:1px solid #c9a45c55;padding:.45rem .7rem;font-family:inherit;font-size:.9rem}' +
-  '.kx-top{max-width:760px;margin:0 auto;padding:.9rem 1.2rem 0;display:flex;justify-content:space-between;font-size:.9rem;color:var(--gold-l,#e8d3a0)}';
+  '.kx-sel{background:#EFEBDE;color:var(--ivory,#1E3A1B);border:1px solid #D7D1C5;padding:.45rem .7rem;font-family:inherit;font-size:.9rem}' +
+  '.kx-top{max-width:760px;margin:0 auto;padding:.9rem 1.2rem 0;display:flex;justify-content:space-between;font-size:.9rem;color:var(--gold-l,#1E3A1B)}';
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ===== التقويم ===== */
