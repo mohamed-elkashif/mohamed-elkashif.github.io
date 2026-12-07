@@ -507,7 +507,7 @@
     <div class="cards" id="good-list">
       <div class="skel"></div><div class="skel"></div><div class="skel"></div>
     </div>
-    <p class="feed-note" id="good-note">بيتحدّث لوحده كل ساعة.</p>
+    <p class="feed-note" id="good-note">بيحمّل…</p>
   </section>
 
   <section class="group g-sport" id="sport">
@@ -518,7 +518,7 @@
     <div class="cards" id="sport-list">
       <div class="skel"></div><div class="skel"></div><div class="skel"></div>
     </div>
-    <p class="feed-note" id="sport-note">بيتحدّث لوحده كل ساعة.</p>
+    <p class="feed-note" id="sport-note">بيحمّل…</p>
   </section>
 
   <section class="group g-kashif" id="kashif">
@@ -695,15 +695,20 @@
     good: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
     sport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.5 2.5-1.3 4.1H9.8L8.5 9.7z"/><path d="M12 3v4.2M3.7 9.7l4.8.1M6.4 19.3l3.4-5.5M17.6 19.3l-3.4-5.5M20.3 9.7l-4.8.1"/></svg>'
   };
-  function loadFeed(listId, noteId, file, icon, emptyText){
+  function loadFeed(listId, noteId, file, icon, emptyText, failText){
     var list = document.getElementById(listId);
     if(!list) return;
     var note = document.getElementById(noteId);
+    if(note) note.textContent = 'بيحمّل…';
     fetch(file + '?v=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
       .then(function(data){
         var items = (data && data.items) || [];
-        if(!items.length) throw new Error('empty');
+        if(!items.length){
+          list.innerHTML = '<div class="feed-empty">' + emptyText + '</div>';
+          if(note) note.textContent = 'بيتحدّث لوحده كل ساعة.';
+          return;
+        }
         list.innerHTML = items.map(function(it){
           var link = /^https?:/i.test(it.link || '') ? it.link : '#';
           return '<a class="row" href="' + escHtml(link) + '" target="_blank" rel="noopener">'
@@ -715,12 +720,16 @@
         if(note) note.textContent = 'آخر تحديث ' + timeAgo(data.updated) + ' · بيتحدّث لوحده كل ساعة.';
       })
       .catch(function(){
-        list.innerHTML = '<div class="feed-empty">' + emptyText + '</div>';
-        if(note) note.textContent = 'مفيش اتصال بالنت دلوقتي، جرّب تفتح الصفحة تاني بعد شوية.';
+        list.innerHTML = '<div class="feed-empty">' + failText + '</div>';
+        if(note) note.textContent = '';
       });
   }
-  loadFeed('good-list', 'good-note', 'good-news.json', FEED_ICONS.good, 'مفيش أخبار جديدة دلوقتي.');
-  loadFeed('sport-list', 'sport-note', 'sports.json', FEED_ICONS.sport, 'مفيش نتايج جديدة دلوقتي.');
+  loadFeed('good-list', 'good-note', 'good-news.json', FEED_ICONS.good,
+    'مفيش أخبار جديدة دلوقتي.',
+    'مش قادر يجيب الأخبار دلوقتي. اتأكد من النت وجرّب تفتح الصفحة تاني.');
+  loadFeed('sport-list', 'sport-note', 'sports.json', FEED_ICONS.sport,
+    'مفيش نتايج جديدة دلوقتي.',
+    'مش قادر يجيب النتايج دلوقتي. اتأكد من النت وجرّب تفتح الصفحة تاني.');
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
