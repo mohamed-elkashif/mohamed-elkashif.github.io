@@ -1,9 +1,7 @@
-@font-face{font-family:"Plex";src:url(plex-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Amiri";src:url(amiri-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Amiri";src:url(amiri-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Cormorant";src:url(corm.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(plex-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"PlexAr";src:url(1-plex-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 :root{--ink:#F4F1E8;--navy:#EFEBDE;--gold:#32551F;--gold-l:#1E3A1B;--ivory:#1E3A1B;--mist:#6C7561;
---sans:"Plex","IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif;--display:"Amiri","Noto Naskh Arabic",serif;--latin:"Cormorant","Cormorant Garamond",Georgia,serif}
+--sans:"PlexAr",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:var(--sans);--latin:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:1.05rem;line-height:2;-webkit-font-smoothing:antialiased}
@@ -74,5 +72,19 @@ footer{border-top:1px solid var(--line)}
 .hero .portrait img{filter:saturate(.95)}
 ::selection{background:#a4d02359;color:#1E3A1B}
 
-/* خلفية الاسم بالأخضر (من المصمم) كأساس هوية الهيرو */
-.brand img{content:url("1-mohamed-elkashif-name-background-green-1080x1080-50f9abbb.png");width:min(330px,76vw);height:auto;aspect-ratio:1/1;filter:none;border-radius:2px}
+/* ===== تعديل ٧ ديسمبر ٦:٢١م: خط سانس مودرن + بلوكات الأقسام أخضر/زيتي ===== */
+:root{--deep:#1E3A1B;--olive:#3F5B22;--on-green:#F6F3E8}
+.nav nav a{display:inline-block;padding:.05rem .8rem;border-radius:999px;background:var(--deep);color:var(--on-green);line-height:1.9;transition:background .2s,color .2s}
+.nav nav a:hover{background:var(--lemon);color:var(--deep)}
+.poem,.post,.video-box{background:var(--deep);border:1px solid var(--deep);color:var(--on-green);box-shadow:0 14px 28px -22px rgba(30,58,27,.85)}
+.post{background:var(--olive);border-color:var(--olive)}
+.video-box{background:#32551F;border-color:#32551F}
+.poem h3,.post h3{color:var(--on-green)}
+.verse,.post p,.video-box p{color:var(--on-green)}
+.poem .tag,.post .tag{color:var(--lemon);border-color:#A4D02366;background:#a4d0231a}
+.post .meta{color:rgba(246,243,232,.72)}
+.video-box .small{color:rgba(246,243,232,.72)}
+.video-box .btn{border-color:var(--lemon);color:var(--lemon);background:transparent}
+.video-box .btn:hover{background:var(--lemon);border-color:var(--lemon);color:var(--deep)}
+.play{border-color:var(--lemon);color:var(--lemon)}
+.more{color:var(--lemon);border-bottom-color:#A4D02366}
