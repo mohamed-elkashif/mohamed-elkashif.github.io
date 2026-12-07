@@ -186,6 +186,13 @@ var COMMON_WORDS = ['من','في','على','عن','إلى','الى','أن','ان
 
 function isArabicChar(ch){ return ARABIC_RE.test(ch); }
 
+// أسماء اللغات بتختلف بين الأجهزة: ar-EG على بعضها، ar_eg على أندرويد، ara-US على فايرفوكس
+function normLang(l){ return String(l || '').toLowerCase().replace(/_/g, '-'); }
+function isArabicLang(l){
+  var x = normLang(l);
+  return /^ar(-|$)/.test(x) || /^ara(-|$)/.test(x);
+}
+
 function arabicRatio(s){
   if(!s) return 0;
   var letters = 0, ar = 0;
@@ -382,7 +389,7 @@ function looksGarbled(text){
 
   /* ---------- أصوات ---------- */
   function pickVoice(list){
-    var ar = list.filter(function(v){ return /^ar\b|^ar-/i.test(v.lang); });
+    var ar = list.filter(function(v){ return isArabicLang(v.lang); });
     if (!ar.length) return null;
     var saved = localStorage.getItem('qaree.voice');
     if (saved){
@@ -391,10 +398,11 @@ function looksGarbled(text){
     }
     function score(v){
       var s = 0;
-      if (/ar-EG/i.test(v.lang)) s += 60;        // مصري أولاً
-      else if (/ar-XA|ar-001/i.test(v.lang)) s += 50; // عربي عام
-      else if (/ar-SA/i.test(v.lang)) s += 40;   // سعودي
-      else if (/^ar/i.test(v.lang)) s += 20;
+      var lg = normLang(v.lang);
+      if (/^ar(a)?-eg/.test(lg)) s += 60;            // مصري أولاً
+      else if (/^ar(a)?-(xa|001)/.test(lg)) s += 50; // عربي عام
+      else if (/^ar(a)?-sa/.test(lg)) s += 40;       // سعودي
+      else if (/^ar/.test(lg)) s += 20;
       if (/Google/i.test(v.name)) s += 25;       // صوت جوجل أحسن الافتراضيات
       if (/Microsoft/i.test(v.name)) s += 15;
       if (/natural|neural|enhanced|premium|siri/i.test(v.name)) s += 20;
@@ -414,13 +422,13 @@ function looksGarbled(text){
       return;
     }
     var all = speechSynthesis.getVoices() || [];
-    var ar = all.filter(function(v){ return /^ar\b|^ar-/i.test(v.lang); });
+    var ar = all.filter(function(v){ return isArabicLang(v.lang); });
     var sel = $('voice');
     sel.innerHTML = '';
     ar.forEach(function(v){
       var o = document.createElement('option');
       o.value = v.voiceURI;
-      o.textContent = v.name + ' — ' + v.lang;
+      o.textContent = (v.name || 'صوت') + ' — ' + normLang(v.lang);
       sel.appendChild(o);
     });
     if (!ar.length){
@@ -632,9 +640,9 @@ function looksGarbled(text){
 
   // مفيش أي احتمال يتشغّل صوت مش عربي على نص عربي
   function ensureArabicVoice(){
-    if (state.voice && /^ar/i.test(state.voice.lang)) return state.voice;
+    if (state.voice && isArabicLang(state.voice.lang)) return state.voice;
     var all = ('speechSynthesis' in window) ? (speechSynthesis.getVoices() || []) : [];
-    var ar = all.filter(function(v){ return /^ar/i.test(v.lang); });
+    var ar = all.filter(function(v){ return isArabicLang(v.lang); });
     state.voice = ar.length ? pickVoice(ar) : null;
     if (state.voice){
       var sel = $('voice');
