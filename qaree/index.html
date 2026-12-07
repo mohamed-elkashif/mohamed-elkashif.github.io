@@ -162,8 +162,8 @@
     <div class="row" style="justify-content:space-between">
       <div class="speed">
         <span>السرعة</span>
-        <input id="rate" type="range" min="0.6" max="1.5" step="0.05" value="1">
-        <span id="rateVal">×1.00</span>
+        <input id="rate" type="range" min="0.6" max="1.5" step="0.05" value="0.85">
+        <span id="rateVal">×0.85</span>
       </div>
       <div class="mini" id="pageLabel"></div>
     </div>
@@ -391,12 +391,15 @@ function looksGarbled(text){
     }
     function score(v){
       var s = 0;
-      if (/ar-EG/i.test(v.lang)) s += 60;
-      if (/ar-SA/i.test(v.lang)) s += 40;
-      if (/ar-/i.test(v.lang)) s += 20;
-      if (/Google/i.test(v.name)) s += 12;
-      if (/Microsoft/i.test(v.name)) s += 8;
-      if (/network|online/i.test(v.name)) s += 2;
+      if (/ar-EG/i.test(v.lang)) s += 60;        // مصري أولاً
+      else if (/ar-XA|ar-001/i.test(v.lang)) s += 50; // عربي عام
+      else if (/ar-SA/i.test(v.lang)) s += 40;   // سعودي
+      else if (/^ar/i.test(v.lang)) s += 20;
+      if (/Google/i.test(v.name)) s += 25;       // صوت جوجل أحسن الافتراضيات
+      if (/Microsoft/i.test(v.name)) s += 15;
+      if (/natural|neural|enhanced|premium|siri/i.test(v.name)) s += 20;
+      if (/espeak|pico|compact|eloquence/i.test(v.name)) s -= 40; // أصوات قديمة وحشة
+      if (/network|online/i.test(v.name)) s += 4;
       if (v.localService) s += 3;
       return s;
     }
@@ -421,11 +424,17 @@ function looksGarbled(text){
       sel.appendChild(o);
     });
     if (!ar.length){
-      $('voiceMsg').textContent = 'مفيش صوت عربي متاح على الجهاز دلوقتي.';
+      var o2 = document.createElement('option');
+      o2.value = '';
+      o2.textContent = 'مفيش صوت عربي على الجهاز';
+      sel.appendChild(o2);
+      sel.disabled = true;
+      $('voiceMsg').textContent = 'مفيش صوت عربي متاح على الجهاز دلوقتي — والقارئ مش هيشتغل غير بصوت عربي.';
       $('noVoiceCard').hidden = false;
       state.voice = null;
       return;
     }
+    sel.disabled = false;
     $('noVoiceCard').hidden = true;
     var chosen = pickVoice(ar);
     state.voice = chosen;
@@ -621,8 +630,27 @@ function looksGarbled(text){
     $('seek').value = state.idx;
   }
 
+  // مفيش أي احتمال يتشغّل صوت مش عربي على نص عربي
+  function ensureArabicVoice(){
+    if (state.voice && /^ar/i.test(state.voice.lang)) return state.voice;
+    var all = ('speechSynthesis' in window) ? (speechSynthesis.getVoices() || []) : [];
+    var ar = all.filter(function(v){ return /^ar/i.test(v.lang); });
+    state.voice = ar.length ? pickVoice(ar) : null;
+    if (state.voice){
+      var sel = $('voice');
+      if (sel) sel.value = state.voice.voiceURI;
+    }
+    return state.voice;
+  }
+
   function speakChunk(){
     if (!state.playing) return;
+    if (!ensureArabicVoice()){
+      stop();
+      $('noVoiceCard').hidden = false;
+      toast('مفيش صوت عربي على الجهاز — القارئ واقف لحد ما تركّب صوت عربي');
+      return;
+    }
     var s = state.sentences[state.idx];
     if (!s) { stop(); return; }
     var chunk = state.chunks[state.chunkIdx];
@@ -711,7 +739,12 @@ function looksGarbled(text){
     if (state.idx + 1 >= state.sentences.length){ stop(); return; }
     state.idx++;
     savePos(state.idx);
-    if (state.playing) speakCurrent(); else { highlight(state.idx); updateCounter(); }
+    if (state.playing){
+      highlight(state.idx); updateCounter();
+      // وقفة قصيرة بين الجمل عشان الكلام ميبقاش متلزق
+      clearTimeout(state.gapTimer);
+      state.gapTimer = setTimeout(function(){ if (state.playing) speakCurrent(); }, 420);
+    } else { highlight(state.idx); updateCounter(); }
   }
 
   function jumpTo(idx, autoplay){
@@ -737,13 +770,12 @@ function looksGarbled(text){
   $('rate').addEventListener('input', function(){
     state.rate = parseFloat(this.value);
     $('rateVal').textContent = '×' + state.rate.toFixed(2);
-    localStorage.setItem('qaree.rate', String(state.rate));
+    localStorage.setItem('qaree.rate.v2', String(state.rate));
     if (state.playing){ speechSynthesis.cancel(); speakCurrent(); }
   });
-  var savedRate = parseFloat(localStorage.getItem('qaree.rate') || '1');
-  if (savedRate >= 0.6 && savedRate <= 1.5){
-    state.rate = savedRate; $('rate').value = String(savedRate); $('rateVal').textContent = '×' + savedRate.toFixed(2);
-  }
+  var savedRate = parseFloat(localStorage.getItem('qaree.rate.v2') || '0.85');
+  if (!(savedRate >= 0.6 && savedRate <= 1.5)) savedRate = 0.85;
+  state.rate = savedRate; $('rate').value = String(savedRate); $('rateVal').textContent = '×' + savedRate.toFixed(2);
 
   /* ---------- الصوت ---------- */
   $('voice').addEventListener('change', function(){
@@ -752,6 +784,13 @@ function looksGarbled(text){
     if (v){
       state.voice = v;
       localStorage.setItem('qaree.voice', uri);
+      // نسمّعه عيّنة قصيرة على طول
+      try{
+        speechSynthesis.cancel();
+        var t = new SpeechSynthesisUtterance('ده صوت ' + v.name + '. النص العربي بيتقرا كده.');
+        t.voice = v; t.lang = v.lang; t.rate = state.rate;
+        speechSynthesis.speak(t);
+      }catch(e){}
       $('voiceMsg').textContent = 'الصوت اللي هيتقرأ بيه: ' + v.name + ' (' + v.lang + ')';
       if (state.playing){ speechSynthesis.cancel(); speakCurrent(); }
     }
@@ -759,6 +798,12 @@ function looksGarbled(text){
 
   $('testVoice').addEventListener('click', function(){
     if (!('speechSynthesis' in window)) return;
+    if (!ensureArabicVoice()){
+      toast('مفيش صوت عربي على الجهاز');
+      $('noVoiceCard').hidden = false;
+      $('noVoiceCard').scrollIntoView({ block:'center', behavior:'smooth' });
+      return;
+    }
     unlockSpeech();
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance('ده شكل الصوت. النص العربي من غير تشكيل بيتقرا غلط ساعات، وده اللي بنحاول نظبطه.');
