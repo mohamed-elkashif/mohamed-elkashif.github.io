@@ -130,8 +130,10 @@
     background:var(--tint);color:var(--acc)}
   .row .ri svg{width:18px;height:18px}
   .row .rt{min-width:0;flex:1}
-  .row .rt b{display:block;font-size:14px;font-weight:400;color:#2C2116;line-height:1.35}
-  .row .rt i{display:block;font-style:normal;font-size:11.5px;color:#8A7A66;line-height:1.45;margin-top:1px}
+  .row .rt b{font-size:14px;font-weight:400;color:#2C2116;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .row .rt i{display:block;font-style:normal;font-size:11.5px;color:#8A7A66;line-height:1.45;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .row .chev{flex:0 0 auto;color:#C3B49E;font-size:18px;line-height:1}
   .badge{display:inline-block;margin-inline-end:5px;padding:1px 6px;border-radius:999px;
     font-size:9.5px;line-height:1.6;color:#5C7A57;background:rgba(110,143,107,.16);vertical-align:1px}
@@ -229,6 +231,21 @@
   .t-archive,.g-archive{--acc:#2F6B6B;--tint:#E8F1EF}
   .t-radio,.g-radio{--acc:#7A2230;--tint:#F8E7E7}
   .t-kashif,.g-kashif{--acc:#6B4A24;--tint:#F7EEDE}
+  .t-live,.g-live{--acc:#8C2F39;--tint:#F7E6E5}
+  .t-good,.g-good{--acc:#2E6B4F;--tint:#E7F1E8}
+  .t-sport,.g-sport{--acc:#3A5A8C;--tint:#E8EEF7}
+  .tile.wide{grid-column:1/-1}
+
+  /* ===== ملاحظات التغذية ===== */
+  .note{margin:10px 2px 0;font-size:11px;color:#8A7A66;line-height:1.65}
+  .note a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+  .feed-note{margin:10px 2px 0;font-size:11px;color:#9C8B74;line-height:1.6}
+  .feed-empty{padding:13px;border-radius:16px;background:var(--surface);
+    border:1px dashed rgba(36,26,16,.16);font-size:12px;color:#8A7A66;text-align:center;line-height:1.7}
+  .skel{height:58px;border-radius:16px;
+    background:linear-gradient(90deg,var(--paper-2) 25%,#FFFCF6 50%,var(--paper-2) 75%);
+    background-size:200% 100%;animation:sk 1.3s linear infinite}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 </style>
 </head>
 <body>
@@ -280,6 +297,18 @@
       <a class="tile t-radio" href="#radio">
         <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M7 12.5h4M7 16h3"/><path d="m6 8 9-4"/></svg></span>
         <span class="tx"><span class="tt">راديو مباشر</span><span class="ts">ماسبيرو والسعودية</span></span>
+      </a>
+      <a class="tile t-live" href="#live">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2"/></svg></span>
+        <span class="tx"><span class="tt">بث مباشر</span><span class="ts">قنوات إخبارية</span></span>
+      </a>
+      <a class="tile t-good" href="#good">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span>
+        <span class="tx"><span class="tt">أخبار حلوة</span><span class="ts">دنيا من غير وجع</span></span>
+      </a>
+      <a class="tile t-sport wide" href="#sport">
+        <span class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.5 2.5-1.3 4.1H9.8L8.5 9.7z"/><path d="M12 3v4.2M3.7 9.7l4.8.1M6.4 19.3l3.4-5.5M17.6 19.3l-3.4-5.5M20.3 9.7l-4.8.1"/></svg></span>
+        <span class="tx"><span class="tt">الرياضة</span><span class="ts">نتايج الدوريات العربية والأوروبية</span></span>
       </a>
     </div>
   </section>
@@ -435,6 +464,63 @@
     </div>
   </section>
 
+  <section class="group g-live" id="live">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2"/></svg></span>
+      <div><h2>بث مباشر</h2><p>قنوات بتبث لايف على النت بشكل رسمي</p></div>
+    </div>
+    <div class="cards">
+      <a class="row" href="https://www.youtube.com/@aljazeera/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>قناة الجزيرة</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@AlArabiya/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>العربية</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@SkyNewsArabia/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>سكاي نيوز عربية</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@AlHadath/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>الحدث</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@bbcnewsarabic/live" target="_blank" rel="noopener">
+        <span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="rt"><b>BBC عربي</b><i><span class="badge">رسمي</span>بث حي · بيفتح على يوتيوب</i></span>
+        <span class="chev">‹</span>
+      </a>
+    </div>
+    <p class="note">كل قناة بتفتح على البث الرسمي بتاعها على يوتيوب، من غير أي حاجة مدفوعة.<br>MBC: بثها ٢٤ ساعة على «شاهد» باشتراك، فمش هنا. <a href="https://www.youtube.com/@MBC1TV" target="_blank" rel="noopener">قناة MBC1 الرسمية على يوتيوب</a> فيها الحلقات.</p>
+  </section>
+
+  <section class="group g-good" id="good">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span>
+      <div><h2>أخبار حلوة</h2><p>قصص ناس حقيقية · من غير حروب ولا سياسة ولا جرايم</p></div>
+    </div>
+    <div class="cards" id="good-list">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+    <p class="feed-note" id="good-note">بيتحدّث لوحده كل ساعة.</p>
+  </section>
+
+  <section class="group g-sport" id="sport">
+    <div class="gh">
+      <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.5 2.5-1.3 4.1H9.8L8.5 9.7z"/><path d="M12 3v4.2M3.7 9.7l4.8.1M6.4 19.3l3.4-5.5M17.6 19.3l-3.4-5.5M20.3 9.7l-4.8.1"/></svg></span>
+      <div><h2>الرياضة</h2><p>نتايج الدوريات المصرية والعربية والأوروبية</p></div>
+    </div>
+    <div class="cards" id="sport-list">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+    <p class="feed-note" id="sport-note">بيتحدّث لوحده كل ساعة.</p>
+  </section>
+
   <section class="group g-kashif" id="kashif">
     <div class="gh">
       <span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg></span>
@@ -579,6 +665,62 @@
   }
   window.addEventListener('scroll', markTab, { passive: true });
   markTab();
+
+  /* ===== أخبار حلوة والرياضة: بيقروا الملفين اللي الـ workflow بيحدّثهم كل ساعة ===== */
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function arNum(n){
+    return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+  function timeAgo(iso){
+    if(!iso) return '';
+    var t = Date.parse(iso);
+    if(isNaN(t)) return '';
+    var mins = Math.round((Date.now() - t) / 60000);
+    if(mins < 60) return 'دلوقتي';
+    var h = Math.round(mins / 60);
+    if(h === 1) return 'من ساعة';
+    if(h === 2) return 'من ساعتين';
+    if(h < 24) return 'من ' + arNum(h) + (h <= 10 ? ' ساعات' : ' ساعة');
+    var d = Math.round(h / 24);
+    if(d === 1) return 'امبارح';
+    if(d === 2) return 'من يومين';
+    if(d <= 10) return 'من ' + arNum(d) + ' أيام';
+    return 'من ' + arNum(d) + ' يوم';
+  }
+  var FEED_ICONS = {
+    good: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
+    sport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.5 2.5-1.3 4.1H9.8L8.5 9.7z"/><path d="M12 3v4.2M3.7 9.7l4.8.1M6.4 19.3l3.4-5.5M17.6 19.3l-3.4-5.5M20.3 9.7l-4.8.1"/></svg>'
+  };
+  function loadFeed(listId, noteId, file, icon, emptyText){
+    var list = document.getElementById(listId);
+    if(!list) return;
+    var note = document.getElementById(noteId);
+    fetch(file + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(data){
+        var items = (data && data.items) || [];
+        if(!items.length) throw new Error('empty');
+        list.innerHTML = items.map(function(it){
+          var link = /^https?:/i.test(it.link || '') ? it.link : '#';
+          return '<a class="row" href="' + escHtml(link) + '" target="_blank" rel="noopener">'
+            + '<span class="ri">' + icon + '</span>'
+            + '<span class="rt"><b>' + escHtml(it.title) + '</b><i>'
+            + escHtml(it.source || '') + (it.date ? ' · ' + timeAgo(it.date) : '') + '</i></span>'
+            + '<span class="chev">‹</span></a>';
+        }).join('');
+        if(note) note.textContent = 'آخر تحديث ' + timeAgo(data.updated) + ' · بيتحدّث لوحده كل ساعة.';
+      })
+      .catch(function(){
+        list.innerHTML = '<div class="feed-empty">' + emptyText + '</div>';
+        if(note) note.textContent = 'مفيش اتصال بالنت دلوقتي، جرّب تفتح الصفحة تاني بعد شوية.';
+      });
+  }
+  loadFeed('good-list', 'good-note', 'good-news.json', FEED_ICONS.good, 'مفيش أخبار جديدة دلوقتي.');
+  loadFeed('sport-list', 'sport-note', 'sports.json', FEED_ICONS.sport, 'مفيش نتايج جديدة دلوقتي.');
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
