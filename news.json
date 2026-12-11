@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-11T15:34:25Z",
+ "updated": "2026-12-11T17:00:48Z",
  "items": [
-  {
-   "title": "الإسكندرية.. ضبط مواد غذائية فاسدة وإغلاق منشآت مخالفة",
-   "source": "صدى البلد",
-   "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE8wTEtLMDR5ZnlJeU5iZW1nbzVxTGFfMkpEVVBiSUQ0S1VMVTQ0WS04N1NrRE9GQXJsZTZ3d1JjUC04ZjhjLUVF?oc=5",
-   "date": "2026-12-11T14:08:00Z"
-  },
   {
    "title": "الريال السعودى يرتفع فى 8 بنوك.. الإسكندرية الأكبر وأبو ظبى الأقل زيادة",
    "source": "اليوم السابع",
@@ -42,6 +36,12 @@
    "source": "المصري اليوم",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE95SXlxXzFFUGNEQ3BEVE9ha2hzYW1NV0xGMHFfejRTdW9EQVBzS3o1NV9XaHpzZmFhZE1SdUo0Q0dYN1lGNHFsMTlWYUFKV3lCTDdPN29EdF9NbGJJX3VF?oc=5",
    "date": "2026-12-11T12:03:00Z"
+  },
+  {
+   "title": "ميناء الإسكندرية يبحث تعزيز التعاون البحري والتجاري مع ميناء بيروت",
+   "source": "Howl.Link",
+   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE02ZVZHSFc5dHlFcU1tTlRfdHB1b21yWkRHNS1iQ212MTZfN1g3cThOazI0dEl5OGszdEI0?oc=5",
+   "date": "2026-12-11T11:05:53Z"
   },
   {
    "title": "مواعيد وتفاصيل 12 نوة ممطرة تضرب السواحل الشمالية خلال الشتاء | مصراوي",
@@ -86,16 +86,16 @@
    "date": "2026-12-11T02:20:42Z"
   },
   {
-   "title": "مواعيد قطارات القاهرة - الإسكندرية والعكس اليوم الجمعة 11/ 12/ 2026",
-   "source": "اليوم السابع",
-   "link": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxNTEpkbW9LNXp4aEZRRkNZOS1FUVo3UEF5RkduY2x0Sy1aT3pRUG5teWU3dEhUb2s1R2R4dUtMMTJNUFVWMlpTVnlMdktMU29QNjR0cTl6WXJBR3VWUFkwQUxuN2Z2dG1YdW5LajVkR3cwN192SEpfTEZmNzNCSUo3VlphMEpkYWVfckJUQ29sa0drbTdrRUh0Q2dkU1BvMUpScVpON1RxMVZKb0h6RWNRNF9XRFF5R2pkejJXOFFqUmVzM18wMk5FUmhJSW1jRjRXcGxrRy1MWHA1WWMxaGx4QXpSSVdRYjZBMmpOd3Q0VjhnNWUyZi1DT1dvcldwSUxLeWU4Z0g2SDNMMFhhRmNIUTRjQldrT0JtcFRKMFpsdHh5VUZ1QlhoOU5vMEQ2QnZQc1Byd0ZqZnJ2QXpwcWdiNHc2YnZkSFBwR2RSS294SHJOTzRFVmloZGhTUVhFTXJDYjBRdFRHbmhoVWctbVFQbWlyRG5leURsMjdTelNTaU5NYlJKZS0ya2RtMndTLW5scmVocEJTbEZXWnhaekc3VDRDSTdpTWd2UDM0cTdlN1BtZVZNcGJsdUVwNlBIV1lCQkZCaE9jQ0stUHp0VVE2bkllQlBDLXJ4V3Q1Z0RSOEg5Z9IB3ANBVV95cUxPOTM4cVVjZmZuYmNGVjBtbWFVZU9KcTRRUHE0NnpaamR1RDBSbzFuUGVQbzhtTDAzV0pKXzBBWnJOMk5Rb1BJOEYxSXQ2RU1mb21vd2lteklPR3Z0M1ZkQWRtc0dJQ1B1aG1mNGlLWm5UcE9TNk81cndnQlhGSlFTYU1HN012Y2pSOVNJNlVUUDRiX1YxM1JaMFJ0QlRaM1kyaWZFQVlLMFF3WXo4b19aYTBrOHl6Xy1NcU10QUlVWXFINURJc0hqWURMZ2FSVnc5NHZCNkctVUtocHNUNzFhWjZTdkJmYlBvSWhHdElMbGhlMW5xYllRcXIyazRzcmdlWlNpbDFBaGctV2xsLVpKTEdsQ2tnbzNVajlaU01zUnFyRUl6UTl4bzQ2bElXVl9XbktSSU80MGVjcjN3dHlOYXVEZW8tdFZHYndoUHlYZ3gtSzdSZjZubTBSaFBVNEFfbVJJZzNnaS1MVTNXdUZTTm9lVTNxNkNpWFU4d3FnbUtBal9xa1ZlczlidXFDbEQ2RGhIbndfZ3RMZkstSkRFSFA2eU96SFdDQkpYRjZtc0NER2prcTFzSGM5YTd1bnFGdy1yOVVodkRjenFPeUhxNWZwZ1FkQ3hPMzJZUw?oc=5",
-   "date": "2026-12-11T00:00:00Z"
-  },
-  {
    "title": "مواعيد قطارات الإسكندرية والقاهرة اليوم الجمعة 11 ديسمبر 2026",
    "source": "جريدة المال",
    "link": "https://news.google.com/rss/articles/CBMimANBVV95cUxPN2kxbExocThuWElSLThvTFdXQ0ZiRnZhV3h0ZzFiTlVxYVd2OHl3eU03Y2VIQzh2NzZ5RW9hM2tSZjk0YmI2WklBQ1pjU1ZCYUFueVdjMkZaYzNUM0dEOW5LRmMyX0xkV25GVThuU29IRHo1MkZQWVB0U3RuaDZGYU90aW1jN19DTkdEMVBmMVZtQnU1a20zV3RDLXhNUnZjbG5OTTB1UVVxRjJraUs1dTF4TnRsLXMzd2N6enJJeGg0RFZwZVdUUU45c3BIR05QMWhuUHJ1cHVDa3FJOFNidFBTOFZIQ0RhcEQtUW9ZTEpFTVNzM0tER3lRUW5laE9IOUx0WWN3dGdaV0VwTFBMZ0RrR2tzTTcwckllQzk2YXZ3LXRqRHQtWnhxaGhZT1ZlbTVJWGtvZUVNZng4bmpFcDhTcHQ3S19QSW9KRDR6ZU1ka3RJSERRUzJvM1VwWjhxZ0VWUWlLR1kybTFpNnVQeFJkNmJPNmVESWFqRTh3OUh3bXNkN3c3MUYtaC0tMl84Ry1zM0EzUnA?oc=5",
    "date": "2026-12-10T22:30:00Z"
+  },
+  {
+   "title": "مواعيد القطارات من الاسكندرية إلى القاهرة وأسعار التذاكر اليوم الجمعة 11/11/2026",
+   "source": "أموال الغد",
+   "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxPNnN6VHJRS2dsVk5YXy1ncWxtNElTRVZaQ1JpVzFyOW5jZ200NndxS1ZCbnVEQU9PNjBNazdKdTNIZDA1bTlYdXk0aUQ4M25VR0xsZ2VWdXZvbERSdnVXVUtoaDBvdC1XV0wyZVhNNzUtY1A3bWVVYm1BWUFXOGJHb01MVVgzQVFWVk15QjZGd0VZUlQtWFJwTU1kc19INkFERjBtU2ZpMEFTa1A0RDM4SzhBUlcxR3dldmpvX2lSal9XQnJJY2JwVVF0VkFFNVBycGlDZDkwWjVrSVJGdDRhWlQweU5nMW1YZTBCUlJteGJINWhlZ0RaQXctNGVWRkl2bVVQYW02Q3pUNFQyWVZFRld5dzRSMmZtSzlhejlId3l0MWlkTG4wUE1ValRiV1p6TkdNYWs5X2NEYlI1T3p2QXM2bHhNU3JHd1dEc1RhSHU2ano1a29N?oc=5",
+   "date": "2026-12-10T22:16:17Z"
   },
   {
    "title": "ندوة توعوية حول السمنة والنحافة لطالبات معهد الصادق عرجون الإسكندرية الأزهرية",
@@ -116,10 +116,10 @@
    "date": "2026-12-10T20:18:23Z"
   },
   {
-   "title": "رغم تحريك أسعار الوقود.. محافظ الإسكندرية يقرر تثبيت تعريفة النقل العام",
-   "source": "مباشر",
-   "link": "https://news.google.com/rss/articles/CBMitwRBVV95cUxOeThzLUxvLWRuQXpuOVFnZnBlNFJqYW5WeDFXcUZ0ejNENFB1ZmV3SVJTWTlnVWFiTU5RNkRYNlp1cjFPMWhvM1pxaWw3V2JyaW1oNUFFNFdKb2phekZzbFZRckxtU0QzenR5X2NhaWtuVXp2VFJhRjJZZkFtVGFWMVZzOEhWMDh4LUN0SG1XeWFXMTJsNVh3OFZITTBXUmxjTmx0RGlDeEk2aHNrWFFCaHJPblJBWWh3dk5hbTVmc3AxTnV2ZkRTdkhOY3B4bEZNdVgyM3pYZFlvdWlYSUVuSEdPSmtLLURteWRLbV9fanA5M0pzNndEUjA3dU1hbnUwVFhmal9NbG1hRTc2bEh0OVpsSWtyMTZvRV9pTFFHakNwaERiZk54eHlFckNLNUgyQTlfMnhjSnZkR2lGM3QyOGlmOTNiMkxmYm4tRmhxa1pqWHVXb293TmJHcWxhR3JQR3ZYMVB1Si1xeG1jaDBKM1U3ekI5cnp4NU9DTHU3VUlHRlVSWWlETFJvR0NZalI3bWI5RFcybEFwQlFra0lCNG84QndlM3VTZmV2UzRNYnZURklQNU9Rb3oxWFJ0LTlYeW4zNFdhS04yWjQ4aHJrOGpmZWtLNHltalNvSFFjTmZ1LVlCUjloS0V0LWdiaDJnUjluV080REFETlhxUmlycFdqQ3JqbmRtSkNwVERheVV5WWpNelhqS2dwUTdPQW5qUHloa1BtNjRiSmhGODVyUjIybVhyMWs?oc=5",
-   "date": "2026-12-10T18:00:24Z"
+   "title": "محافظ الإسكندرية يوجه بتثبيت تعريفة النقل العام دون زيادة رغم تحريك أسعار الوقود",
+   "source": "بوابة أخبار اليوم الإلكترونية",
+   "link": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxON1BYcFlMT0NQbzREeE5JLTJDcHMyZG9QdGd2am9GOW9taDYycUNWQ3dYTExzazUya19TVWZGZGMtazdRdU5WTmRsLTVlV3BFalJJcW40ZGowaHdlN3RRSldLRWZGc1JCQ3hXTnN5SjVoUXN0NVBMUy1pUzBoNWxBU2pCTDBTUXFtU3BKRS05cG1UOV9aakhBUG5OVGl5akN3a0NqaFM1ZDlKVTBYZnZnYktVZHMxNWlucGVfbFluc0U0ODJDeFpSZko3RW93WkFfZjVzNDhjTWNkVUhMeXI4YW83cFN6X25CbFVOd0owMllUV2R3OGNJMGo4a3g1b3lWNy1xUzFfTnBRZEgydWg5eTFIZmphQVpNM1hidWEyc1hzamFVUWZmNGJxdEpDdWNKVjIxdHVua0RvY18tVmNIcW9lLWxMdHJXZlVfOE54cHhzRVc5TXhqZ2FURGpBVmRzbjhKUXA0dmhWcVY1VVhmTjFVcTIyXzhyRGhNdWp3?oc=5",
+   "date": "2026-12-10T18:05:25Z"
   }
  ]
 }
