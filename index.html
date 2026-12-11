@@ -168,7 +168,7 @@ window.SOCIAL={facebook:"https://www.facebook.com/share/1ELKGCJEnB",tiktok:"http
 
 <footer>
   <img src="mark-gold.svg" alt="" width="34" height="34"><p class="small">محمد الكاشف · Mohamed El-Kashif</p>
-  <p class="small"><a href="identity.html">الهوية البصرية</a></p>
+  <p class="small"><a href="privacy.html">سياسة الخصوصية</a> · <a href="#" data-cc-open="1">إعدادات الكوكيز</a> · <a href="identity.html">الهوية البصرية</a></p>
   <p class="small">جميع القصايد والكتابات محفوظة للكاتب. لا يجوز النقل دون إذن.</p>
 </footer>
 <script>
@@ -179,6 +179,7 @@ if(all.length>LIM){var more=document.createElement("div");more.id="posts-more";m
 var n={facebook:"فيسبوك",tiktok:"تيك توك",youtube:"يوتيوب",instagram:"إنستجرام"},u=document.getElementById("social");
 for(var k in n){var v=window.SOCIAL[k];if(!v)continue;var li=document.createElement("li"),a=document.createElement("a");a.href=v;a.textContent=n[k];a.target="_blank";a.rel="noopener";li.appendChild(a);u.appendChild(li)}})();
 </script>
-<script defer src="kashif-extras.js?v=2"></script>
+<script defer src="kashif-extras.js?v=3"></script>
+<script src="cookie-consent.js" data-policy="privacy.html" data-theme="cream" defer></script>
 </body>
 </html>
