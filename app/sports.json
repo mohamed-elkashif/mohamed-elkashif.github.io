@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T22:19:32Z",
+ "updated": "2026-12-11T22:47:52Z",
  "items": [
   {
    "title": "منافس الزمالك.. يانج أفريكانز يكتسح سينجيدا بسباعية قبل مواجهة دوري الأبطال",
@@ -20,6 +20,12 @@
    "date": "2026-12-11T13:18:58Z"
   },
   {
+   "title": "تعادل سلبي يحرم إشبيلية من تضييق الخناق على المربع الذهبي في الدوري الإسباني",
+   "source": "جريدة القدس",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9DeWRMUUZXckJnNG5rbUhtbUtrVWpqOUhJZHlVM2NIbDE4eHhKUEh3VGVWOXpWdElzZERhSkFUM20xTlp5NmV2dkxmcElWMVdoUlcyNU10VEpLZ09aV0RxdzBCN3B0Nl9HZEFyX244dy1ZT3ZQZjBuc213?oc=5",
+   "date": "2026-12-11T22:42:29Z"
+  },
+  {
    "title": "التعادل السلبي يحسم مواجهة إلتشي وإشبيلية بالدوري الإسباني",
    "source": "صدى البلد",
    "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1TSVcxTjZUY3ZqOUlLejV5b1NVRmhNbnBnVWtReUlZQlBJYzdEYWNQNHZBcUoxS1l3U0k4RUJ0TUVVTUF0eFFN?oc=5",
@@ -38,16 +44,10 @@
    "date": "2026-12-11T21:52:00Z"
   },
   {
-   "title": "بعد تعادل الاتحاد والأهلي.. تعرف على شكل صراع القمة بالدوري السعودي",
-   "source": "بوابة روز اليوسف",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1NeVMwemZaYmU4TElQOFZKbmZMZHJ2SzdnYmZQRTFEMEdwNzJqYllXQ0dGaVhCTThJOGtDaUsxckIzcGVDRjZKTTd4eTViQQ?oc=5",
-   "date": "2026-12-11T21:40:32Z"
-  },
-  {
-   "title": "الدوري السعودي: لدغة إيكر تحرم الهلال من الانتصار",
+   "title": "الدوري السعودي: ركلتا جزاء تحسمان ديربي الاتحاد والأهلي بالتعادل",
    "source": "الشرق الأوسط",
-   "link": "https://news.google.com/rss/articles/CBMipgRBVV95cUxQa29WazVZaTNhaGNNb21BQ2NicGxxbzNFbkU2Z3lLMDF6OUtkcnV1NTVrZm50UEw2eElPaWFMZ1FfbjFiLTluMVV2SVh6WHVHOUN3NTA2ZHRLaF8za2Z6TDdIbGI1NGQ4Mk1aUVVpYmxSQUdQaWtMcVlOdjlTUjB1ZVBaLTUzaWMzY3R4UWtkU1BHdXdSOThwTS12VTkwVExYOHNucEJYSUVtWV9rLWtBV0psbnZMVGMwV243SVFmVklDdktIZXRYOTRDb25yNThSVXltVGgxU0J3bmdYSWhjd1YzZG9OVHJzZ1J0TzVVRlZJMEZjSldkLTItZ1FhVUE4M3ZNTkdrOGJvN2Vtd0RZNmMtVlhoaDUyY1lYR21EdnpWOWhpcU9xQlBRdjRIMndkY05ycjctUTVBSUlIWXk3MVlLR1lYT0hyaWdQWEN1MnVYYV9WWlNHR3JFVFlkbGl4OGltZGNfdlBUYlVCVXJZREFwZjhLT0hvd2RpMGZPVXFxenlPLVE1bzdoOGp6dGlvVG5BVWs1Sk9XUWVSNk1UWU9nWUYxNm5uT1Y2R1JiS1Y4SktKWFM0TWk0VkNrMnpkSEZ3UTUwU1YtUm9QUDMzMERBaWNjb3V0X3VrVmFEcmhNUW56VDYzNUxPRm43X0gyMG9LZHNaekJReW9iZGk1QnBYS1NncWRULXpZVlRDTV9lUnE4RWJoUzBxUk5mVVJ1NDdKUWVB?oc=5",
-   "date": "2026-12-11T21:20:09Z"
+   "link": "https://news.google.com/rss/articles/CBMilwVBVV95cUxOREMxcjBTNy0wbVpZZVNpR0paUDF3SjNTbElSdWZhb1lvMnZzdVBRc0VOZTNZUzhFMm5scllMa2RGMDNPbDIwMEQ2TVlHa1hCdGxmSmhfb3BsMmFuY2t6OFdrdy1sRExIRmRERHZ0TVpZclZ4ZnNIS0ZfU0JXZUhkMkRETG9BUlpwTG1mSGpTQ2FiVU5kX1NubU9GdVdhZGdDSE5xZUJ1b0xCNl9YZnhYYUc2OG1lcXQ1YmoxWkFhZ3NucFp5VWp2eGFOQXFtMVp6WXk2S3JHd29OY1JiNENSR21TNGRXNGxYTDRNOF9XWW53MkdYVFU3Ul9SMW5jeFNGRkliUFBYNUY4RXhDRno2Uld0Y1kzQ1lVbTl4TmxfQjBSOGZXaURwd2lubjFyaXZGU25QaFNmNDNMUFo2aVJwaTAyZUp0V3RKeTEwNHlMRGM5R3A5cmNDajhsbnVRaEYzaVBzUlUyMWdOWU9jdk8xdFVoMlFNczRmSmNDT1YyWExWMjdldG90eVhhSTdKblQxOVpCV2NhNzhXNkpKVTJMcjdlWHg2SHRDdFY5dGdRSU1ja1JlY1R2Sl9hRHVnZXR6SFRKSDgxczk3eTdRMk1wRFdCTVVsQmJKbUx2bjhBNXdZQzRZSndJMUdsMXdGQXpmVURLQnF1Q2dscTRWNGxiZm1TS3pIZFZzSWVLd3o1eFVzcVA3cnRvNUxxUmJBT3gtR2ZXb2stblFLVW5feUVNenc4TUlXQkp1OXA1NFBNTkh0YlNFVGxzUXJNR3lNZmZFNExKaFIwaERhMVdUalhYYzRjSklnSmcxRW9RTzBsRTIyb21CcHZiQ0dsTFM4OGE4c2Qtb1dJZXpVTTVFcEFaT3QwaHR6aDg?oc=5",
+   "date": "2026-12-11T21:20:21Z"
   }
  ]
 }
