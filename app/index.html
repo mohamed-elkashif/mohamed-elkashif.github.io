@@ -579,6 +579,7 @@
   <footer>
     <p class="sig">محمد الكاشف</p>
     <p>كل اللينكات في التطبيق من القنوات والمواقع الرسمية.<br>القصايد والكتابات محفوظة للكاتب.</p>
+    <p><a href="privacy.html" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line)">سياسة الخصوصية</a> · <a href="#" data-cc-open="1" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line)">إعدادات الكوكيز</a></p>
   </footer>
 </div>
 
@@ -621,6 +622,7 @@
 
     if (!btn || !card.getAttribute('data-src')) return;
     btn.addEventListener('click', function () {
+      var go = function () {
       var frame = document.createElement('iframe');
       frame.src = card.getAttribute('data-src');
       frame.allow = 'autoplay; fullscreen; picture-in-picture';
@@ -631,6 +633,8 @@
       wrap.hidden = false;
       btn.hidden = true;
       foot.hidden = false;
+      };
+      if (window.MKConsent) window.MKConsent.requireExternal(go); else go();
     });
 
     if (full) full.addEventListener('click', function () {
@@ -642,10 +646,13 @@
   /* ساوند كلاود: المشغّل بيتحمّل وقت الضغط بس */
   var scBtn = document.getElementById('sc-play');
   if (scBtn) scBtn.addEventListener('click', function () {
+    var go = function () {
     var f = document.createElement('iframe');
     f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com/mohammed-elkashif') + '&color=%23b98a3e&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&visual=false';
     f.title = 'ساوند كلاود محمد الكاشف'; f.allow = 'autoplay';
     document.getElementById('sc').appendChild(f); scBtn.hidden = true;
+    };
+    if (window.MKConsent) window.MKConsent.requireExternal(go); else go();
   });
 
   /* زر التثبيت */
@@ -746,5 +753,6 @@
     });
   }
 </script>
+<script src="../cookie-consent.js" data-policy="privacy.html" data-theme="cream" defer></script>
 </body>
 </html>
