@@ -101,8 +101,11 @@
     var box = el('div');
     var play = el('button', 'kx-btn solid', '▶ شغّل هنا'); play.type = 'button';
     play.onclick = function () {
-      var f = document.createElement('iframe'); f.src = SC_EMBED; f.title = 'ساوند كلاود محمد الكاشف';
-      f.allow = 'autoplay'; f.loading = 'lazy'; box.appendChild(f); play.hidden = true;
+      var go = function () {
+        var f = document.createElement('iframe'); f.src = SC_EMBED; f.title = 'ساوند كلاود محمد الكاشف';
+        f.allow = 'autoplay'; f.loading = 'lazy'; box.appendChild(f); play.hidden = true;
+      };
+      if (window.MKConsent) window.MKConsent.requireExternal(go); else go();
     };
     var a = el('a', 'kx-btn', 'افتح حسابي على ساوند كلاود'); a.href = SC_PROFILE; a.target = '_blank'; a.rel = 'noopener';
     var l = el('div', 'kx-links'); l.appendChild(play); l.appendChild(a);
@@ -248,6 +251,18 @@
     wst.textContent = 'بحمّل درجات الحرارة…';
     sel.onchange = function () { wbox._mode = sel.value; wbox._rerender && wbox._rerender(); };
     loadWeather(wbox, wst);
+
+    var f = el('footer', 'kx-foot');
+    f.appendChild(el('p', '', 'محمد الكاشف'));
+    var fr = el('p');
+    var home = el('a', '', 'الموقع'); home.href = './';
+    var pa = el('a', '', 'سياسة الخصوصية'); pa.href = 'privacy.html';
+    var ca = el('a', '', 'إعدادات الكوكيز'); ca.href = '#'; ca.setAttribute('data-cc-open', '1');
+    fr.appendChild(home); fr.appendChild(el('span', '', ' · '));
+    fr.appendChild(pa); fr.appendChild(el('span', '', ' · '));
+    fr.appendChild(ca);
+    f.appendChild(fr);
+    document.body.appendChild(f);
   }
 
   /* ===== الصفحة الرئيسية ===== */
@@ -270,6 +285,12 @@
   }
 
   function init() {
+    var st = document.createElement('style');
+    st.textContent = '.kx-foot{max-width:760px;margin:0 auto;padding:1.6rem 1.2rem 2.4rem;border-top:1px solid #D7D1C5;' +
+      'color:var(--mist,#6C7561);font-size:.85rem;line-height:2;text-align:center}' +
+      '.kx-foot a{color:var(--gold,#32551F);text-decoration:none;border-bottom:1px solid #D7D1C5}' +
+      '.kx-foot p{margin:.2rem 0}';
+    document.head.appendChild(st);
     var nr = document.getElementById('news-root');
     if (nr) newsPage(nr); else homePage();
   }
