@@ -1,0 +1,18 @@
+{
+  "name": "رواق الكاشف — القرآن الكريم",
+  "short_name": "رواق الكاشف",
+  "description": "رواق الكاشف: القرآن الكريم بنص عثماني موثّق، تلاوات، تفسير ميسّر، وبحث في الآيات. POWERED BY محمد الكاشف.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1E8",
+  "theme_color": "#1E3A1B",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
