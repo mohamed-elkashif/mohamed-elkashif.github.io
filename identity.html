@@ -18,7 +18,16 @@
 .card{padding:2rem;text-align:center}.card .verse{font-size:1.5rem}
 ul{padding-inline-start:1.2rem;color:#3F5B22}
 .wm-dark{filter:brightness(0) saturate(100%) invert(17%) sepia(22%) saturate(900%) hue-rotate(70deg) brightness(92%) contrast(96%)}
-</style></head><body><div class="id">
+</style><style>
+.compact-footer{box-sizing:border-box;max-width:46rem;margin:22px auto 14px;padding:10px 9px 9px;text-align:center;border:1px solid var(--line,#d7d1c5);border-radius:16px;background:transparent;box-shadow:none}
+.compact-footer .compact-footer-mark{display:flex;justify-content:center;margin:0 0 3px;padding:0;background:transparent}
+.compact-footer .compact-footer-mark img{height:auto;max-width:100%;display:block;margin:0;padding:0;background:transparent;filter:none}
+.compact-footer-links{display:flex;justify-content:center;align-items:center;gap:clamp(1.5px,.55vw,3px);white-space:nowrap;font-size:clamp(8px,2.8vw,12px);line-height:1.2}
+.compact-footer-links a{display:inline-flex;align-items:center;gap:2px;min-height:30px}
+.compact-footer-links img{width:12px;height:12px;max-width:none;border-radius:4px;margin:0;filter:none}
+.compact-footer-note{border-top:1px solid var(--line,#d7d1c5);padding-top:6px;margin:2px 0 0;line-height:1.65;font-size:10.5px}
+</style>
+</head><body><div class="id">
 <img class="wm-dark" src="kashif-lettering.webp?v=3" alt="محمد الكاشف" style="height:70px">
 <p class="note">الهوية البصرية. شعار، ألوان، خطوط، وقواعد الاستخدام.</p>
 
@@ -60,8 +69,9 @@ ul{padding-inline-start:1.2rem;color:#3F5B22}
 <h2>قواعد</h2>
 <ul><li>مساحة فاضية حوالين الشعار تساوي ارتفاع حرف الكاف على الأقل.</li><li>الأخضر الغامق على الكريمي، والكريمي على الأخضر. الليموني لمسة صغيرة، مش مساحة.</li><li>القصايد تتنشر مقتطفات بس، ومعلّمة «مقتطف».</li><li>التوقيع تحت أي نص: ✒️ محمد الكاشف.</li></ul>
 </div>
-<footer style="max-width:960px;margin:0 auto;padding:0 1.4rem 3rem;color:#6C7561;font-size:.85rem;line-height:2">
-<p><img src="powered-by.webp" alt="POWERED BY محمد الكاشف" width="200" height="100" style="width:190px;max-width:66%;height:auto;filter:none;display:block;margin:0 auto 12px"> <a href="./" style="color:#32551F">الموقع</a> · <a href="privacy.html" style="color:#32551F">سياسة الخصوصية</a> · <a href="#" data-cc-open="1" style="color:#32551F">إعدادات الكوكيز</a></p>
+<footer class="compact-footer">
+  <div class="compact-footer-mark"><img src="powered-by.webp" alt="POWERED BY محمد الكاشف" width="190" height="95"></div>
+  <div class="compact-footer-links"><a href="./" style="color:#32551F">الموقع</a><span aria-hidden="true">·</span><a href="privacy.html" style="color:#32551F">سياسة الخصوصية</a><span aria-hidden="true">·</span><a href="#" data-cc-open="1" style="color:#32551F">إعدادات الكوكيز</a></div>
 </footer>
 <script src="cookie-consent.js" data-policy="privacy.html" data-theme="cream" defer></script>
 </body></html>
