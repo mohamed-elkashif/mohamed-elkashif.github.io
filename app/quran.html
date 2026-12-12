@@ -297,6 +297,15 @@ html[data-theme=dark] .apkcard{background:linear-gradient(150deg,#252B1A,#1B2113
 .pbmark img{width:200px;max-width:66%;height:auto;display:block}
 html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:10px 12px}
 </style>
+<style>
+.compact-footer{box-sizing:border-box;max-width:46rem;margin:22px auto 14px;padding:10px 9px 9px;text-align:center;border:1px solid var(--line,#d7d1c5);border-radius:16px;background:transparent;box-shadow:none}
+.compact-footer .compact-footer-mark{display:flex;justify-content:center;margin:0 0 3px;padding:0;background:transparent}
+.compact-footer .compact-footer-mark img{height:auto;max-width:100%;display:block;margin:0;padding:0;background:transparent;filter:none}
+.compact-footer-links{display:flex;justify-content:center;align-items:center;gap:clamp(1.5px,.55vw,3px);white-space:nowrap;font-size:clamp(8px,2.8vw,12px);line-height:1.2}
+.compact-footer-links a{display:inline-flex;align-items:center;gap:2px;min-height:30px}
+.compact-footer-links img{width:12px;height:12px;max-width:none;border-radius:4px;margin:0;filter:none}
+.compact-footer-note{border-top:1px solid var(--line,#d7d1c5);padding-top:6px;margin:2px 0 0;line-height:1.65;font-size:10.5px}
+</style>
 </head>
 <body>
 
@@ -346,12 +355,11 @@ html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:
     <div class="sechead"><h2>السور</h2><small id="surah-count">١١٤ سورة</small></div>
     <div class="list" id="surah-list"></div>
 
-    <div class="foot">
-      <div>النص: المصحف العثماني عبر <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a> (نص تنزيل) · التلاوات: <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a> · التفسير: التفسير الميسّر.</div>
-      <div class="pbmark"><img src="../powered-by.webp" alt="POWERED BY محمد الكاشف" width="200" height="100"></div>
-      <div class="legal"><a href="privacy.html">سياسة الخصوصية</a> · <a href="#" data-cc-open="1">إعدادات الكوكيز</a> · <a href="../quran/">موقع رواق الكاشف</a></div>
-      <div class="brandline"><img src="../quran/icon-192.png" alt=""> <a href="../app/">لمة زمان</a> · <a href="../">الموقع</a></div>
-    </div>
+<footer class="foot compact-footer">
+  <div class="compact-footer-mark"><img src="../powered-by.webp" alt="POWERED BY محمد الكاشف" width="200" height="100"></div>
+  <div class="compact-footer-links"><a href="privacy.html">سياسة الخصوصية</a><span aria-hidden="true">·</span><a href="#" data-cc-open="1">إعدادات الكوكيز</a><span aria-hidden="true">·</span><a href="../quran/">موقع رواق الكاشف</a><span aria-hidden="true">·</span><a href="../app/"><img src="../quran/icon-192.png" alt=""> لمة زمان</a><span aria-hidden="true">·</span><a href="../">الموقع</a></div>
+  <p class="compact-footer-note">النص: المصحف العثماني عبر <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a> (نص تنزيل) · التلاوات: <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a> · التفسير: التفسير الميسّر.</p>
+</footer>
   </section>
 
   <section id="view-kuttab" class="hidden">
@@ -1062,6 +1070,6 @@ html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:
 
 })();
 </script>
-<script src="../cookie-consent.js" data-policy="privacy.html" data-theme="cream" data-footer="chip" defer></script>
+<script src="../cookie-consent.js" data-policy="privacy.html" data-theme="cream" defer></script>
 </body>
 </html>
