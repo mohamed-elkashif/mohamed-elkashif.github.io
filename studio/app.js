@@ -791,12 +791,29 @@ function makeDemo() {
   toast('نغمة تجريبية على مسار ١ — دوس تشغيل');
 }
 
+
+/* ---------------- واجهة الاستضافة (غلاف نبض) ----------------
+   الغلاف يوفّر window.AndroidBridge.saveAndShare(base64, filename, mime)
+   و window.AndroidBridge.platform()، والاستوديو بيستخدمها لو موجودة. */
+window.KashifStudio = {
+  version: '1.0.0',
+  exportWav: function () { return exportWav(); },
+  exportMp3: function (kbps) {
+    if (kbps) { var el = $('kbps'); if (el) el.value = String(kbps); }
+    return exportMp3();
+  },
+  isRecording: function () { return S.recording; },
+  hasBridge: function () { return !!(window.AndroidBridge && window.AndroidBridge.saveAndShare); },
+  platform: function () {
+    try {
+      if (window.AndroidBridge && window.AndroidBridge.platform) return window.AndroidBridge.platform();
+    } catch (e) { }
+    return 'web';
+  }
+};
+
 /* ---------------- wiring ---------------- */
 function boot() {
-  if (window.AndroidBridge) {
-    var apkRow = document.getElementById('apkRow');
-    if (apkRow) apkRow.style.display = 'none';
-  }
   for (var i = 0; i < TRACK_COUNT; i++) S.tracks.push(newTrack(i));
   renderTracks(); buildEq(); syncFx(); paintBeat(-1); listProjects();
 
@@ -851,6 +868,9 @@ function boot() {
     toast('مشروع جديد');
   };
 
+  try {
+    window.dispatchEvent(new CustomEvent('kashifstudio:ready', { detail: { version: '1.0.0' } }));
+  } catch (e) { }
   window.addEventListener('resize', function () { S.tracks.forEach(drawWave); });
   window.addEventListener('beforeunload', function () { stopPlayback(true); });
 }
