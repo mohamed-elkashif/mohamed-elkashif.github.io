@@ -1,0 +1,52 @@
+{
+  "apps": {
+    "mklinv": {
+      "versionCode": 20,
+      "versionName": "1.19",
+      "url": "https://mohamed-elkashif.github.io/apps/3-MKL.inv-v1.19.apk",
+      "sha256": "511c769894ba24ae26405d087aab6d2ff16070a16566ae2287059b214701d9fa",
+      "package": "com.mkashif.pdf2word",
+      "notes": "تحقق أمني قبل التثبيت: الحزمة والتوقيع ورقم النسخة والبصمة. لينك المتصفح خطة بديلة."
+    },
+    "mklwifi": {
+      "versionCode": 19,
+      "versionName": "0.4.4",
+      "url": "https://mohamed-elkashif.github.io/apps/5-mklwifi-0.4.4.apk",
+      "sha256": "a4a4c207cf32130d0940bddd78e023fbcf99b0ae3f41ef3d9f11e82c7833cd2d",
+      "package": "net.kashif.kashifnet",
+      "notes": "تطبيق MKL WiFi."
+    },
+    "ghars": {
+      "versionCode": 5,
+      "versionName": "1.2.2",
+      "url": "https://mohamed-elkashif.github.io/apps/6-ghars-1.2.2.apk",
+      "sha256": "9a7e39d757e729e4aab3b66434f30fe95ffb2b3c91e4699f7c157c20356a8161",
+      "package": "com.mohamedelkashif.ghars",
+      "notes": "تطبيق غرس."
+    },
+    "lemma": {
+      "versionCode": 2,
+      "versionName": "1.1.0",
+      "url": "https://mohamed-elkashif.github.io/app/6-lemma-zaman-1.1.0.apk",
+      "sha256": "91a60d08521da07a382f6203cf0df249ec86711264f5f4ac42dff11f94df46bf",
+      "package": "com.mohamedelkashif.lamatzaman",
+      "notes": "تطبيق لمة زمان."
+    },
+    "mishkat": {
+      "versionCode": 3,
+      "versionName": "1.0.2",
+      "url": "https://mohamed-elkashif.github.io/apps/2-mishkat.apk",
+      "sha256": "2647b58d80a73e0c2ea5067b5a59a3981be8698b36ff08cb500a541fc5944d27",
+      "package": "com.mohamedelkashif.mishkat",
+      "notes": "تطبيق مشكاة (رواق الكاشف)."
+    },
+    "nabd": {
+       "versionCode": 10,
+       "versionName": "0.7.1",
+       "url": "https://mohamed-elkashif.github.io/apps/1-Nabd-v0.7.1.apk",
+       "sha256": "ee1d02dcb72e029b1257cf0d7118c2d628407b1478ffe0a3b95e2886e5dc3ca8",
+       "package": "com.sawt.local",
+       "notes": "تطبيق نبض — مشغل موسيقى (نسخة تجريبية)."
+      }
+  }
+}
