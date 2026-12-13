@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تحميل فيديو — محمد الكاشف</title>
-<meta name="description" content="الصق لينك فيديو من ثريدز أو إكس (تويتر) أو انستجرام أو فيسبوك، ونزّله على تليفونك. للاستعمال الشخصي.">
+<meta name="description" content="الصق لينك فيديو من ثريدز أو انستجرام أو فيسبوك، ونزّله فيديو أو صوت. للاستعمال الشخصي.">
 <meta name="theme-color" content="#F4F1E8">
 <meta name="robots" content="noindex">
 <style>
@@ -179,7 +179,7 @@
     <label class="lbl" for="url">لينك الفيديو</label>
     <div class="field">
       <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-             placeholder="https://www.threads.com/@…/post/… أو https://x.com/…/status/…">
+             placeholder="https://www.threads.com/@…/post/…">
       <button class="paste" id="paste" type="button" title="الصق من الحافظة">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
         الصق
@@ -237,10 +237,7 @@
       <div class="plat yes" data-p="threads"><span class="nm">ثريدز</span><span class="st">شغال</span></div>
       <div class="plat yes" data-p="instagram"><span class="nm">انستجرام</span><span class="st">شغال</span></div>
       <div class="plat yes" data-p="facebook"><span class="nm">فيسبوك</span><span class="st">شغال</span></div>
-      <div class="plat yes" data-p="twitter"><span class="nm">إكس (تويتر)</span><span class="st">شغال</span></div>
-      <div class="plat no" data-p="youtube"><span class="nm">يوتيوب</span><span class="st">غير مدعوم</span></div>
     </div>
-    <p class="mini-note">إكس (تويتر): لازم التغريدة تكون عامة وفيها فيديو. يوتيوب غير مدعوم حاليًا: تنزيله محتاج سيرفر بيفكّ تشفير روابط الفيديو، وده أكبر من حدود الخطة المجانية.</p>
   </section>
 
   <div class="notice">
@@ -279,8 +276,7 @@ const PLATFORMS = {
   threads:  { name: 'ثريدز',    ok: true  },
   youtube:  { name: 'يوتيوب',   ok: true  },
   instagram:{ name: 'انستجرام', ok: true  },
-  facebook: { name: 'فيسبوك',   ok: true  },
-  twitter:  { name: 'إكس (تويتر)', ok: true }
+  facebook: { name: 'فيسبوك',   ok: true  }
 };
 
 function detect(raw) {
@@ -291,7 +287,6 @@ function detect(raw) {
   if (h === 'youtu.be' || h.endsWith('youtube.com')) return 'youtube';
   if (h === 'instagram.com' || h.endsWith('.instagram.com')) return 'instagram';
   if (h === 'fb.watch' || h.endsWith('facebook.com') || h === 'fb.com') return 'facebook';
-  if (h === 'x.com' || h === 'twitter.com' || h === 'mobile.x.com' || h === 'mobile.twitter.com') return 'twitter';
   return null;
 }
 
@@ -313,7 +308,7 @@ function syncPlatform() {
   go.disabled = false;
   if (p === 'youtube') {
     go.disabled = true;
-    setStatus('يوتيوب غير مدعوم حاليًا — شوف السبب تحت قائمة المنصات.', 'err');
+    setStatus('يوتيوب مش مدعوم حاليًا.', 'err');
   }
   return p;
 }

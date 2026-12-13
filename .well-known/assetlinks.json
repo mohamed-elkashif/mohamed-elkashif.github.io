@@ -1,8 +1,15 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.mohamedelkashif.lamatzaman",
-    "sha256_cert_fingerprints": ["4E:E2:3A:5E:8B:7D:4E:DC:A1:CB:46:C8:F2:88:6E:F9:E8:21:37:E6:84:90:1D:A7:16:6E:34:66:DB:05:51:DE"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mohamedelkashif.lamatzaman",
+      "sha256_cert_fingerprints": [
+        "00:20:01:E6:AA:AD:76:09:BA:4B:62:65:F3:13:41:B6:91:60:48:57:E4:E5:D6:D6:D5:90:84:15:D7:7D:24:C9",
+        "4E:E2:3A:5E:8B:7D:4E:DC:A1:CB:46:C8:F2:88:6E:F9:E8:21:37:E6:84:90:1D:A7:16:6E:34:66:DB:05:51:DE"
+      ]
+    }
   }
-}]
+]
