@@ -1,6 +1,6 @@
 'use strict';
 
-/* ================= AlBe Sound Lab — المرحلة ١ =================
+/* ================= استوديو الكاشف — المرحلة ١ =================
    محرك صوت على Web Audio API، كل المعالجة على الجهاز.
    لا سيرفر، لا تتبع، لا إعلانات.
    ============================================================ */
@@ -629,7 +629,7 @@ async function exportWav() {
     st.textContent = 'جاري التحضير...';
     var buf = await renderMix();
     var blob = encodeWav(buf);
-    download(blob, (S.projectName || 'albe') + '.wav');
+    download(blob, (S.projectName || 'kashif-studio') + '.wav');
     st.textContent = 'تم: ' + (blob.size / 1048576).toFixed(1) + ' ميجا WAV · ' + fmt(buf.duration);
   } catch (e) { st.textContent = 'مشكلة: ' + e.message; }
 }
@@ -641,7 +641,7 @@ async function exportMp3() {
     var buf = await renderMix();
     await new Promise(function (r) { setTimeout(r, 30); });
     var blob = encodeMp3(buf, parseInt($('kbps').value, 10));
-    download(blob, (S.projectName || 'albe') + '.mp3');
+    download(blob, (S.projectName || 'kashif-studio') + '.mp3');
     st.textContent = 'تم: ' + (blob.size / 1048576).toFixed(1) + ' ميجا MP3 · ' + fmt(buf.duration);
   } catch (e) { st.textContent = 'مشكلة: ' + e.message; }
 }
@@ -649,7 +649,7 @@ async function exportMp3() {
 /* ---------------- projects (IndexedDB) ---------------- */
 function idb() {
   return new Promise(function (res, rej) {
-    var r = indexedDB.open('albe-soundlab', 1);
+    var r = indexedDB.open('kashif-studio', 1);
     r.onupgradeneeded = function () {
       var db = r.result;
       if (!db.objectStoreNames.contains('projects')) db.createObjectStore('projects', { keyPath: 'id' });
