@@ -616,6 +616,17 @@ function encodeMp3(buffer, kbps) {
 }
 
 function download(blob, name) {
+  if (window.AndroidBridge && window.AndroidBridge.saveAndShare) {
+    try {
+      var rd = new FileReader();
+      rd.onloadend = function () {
+        var b64 = String(rd.result).split(',')[1] || '';
+        window.AndroidBridge.saveAndShare(b64, name, blob.type || 'application/octet-stream');
+      };
+      rd.readAsDataURL(blob);
+      return;
+    } catch (e) { /* fall back to browser download */ }
+  }
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url; a.download = name;
@@ -782,6 +793,10 @@ function makeDemo() {
 
 /* ---------------- wiring ---------------- */
 function boot() {
+  if (window.AndroidBridge) {
+    var apkRow = document.getElementById('apkRow');
+    if (apkRow) apkRow.style.display = 'none';
+  }
   for (var i = 0; i < TRACK_COUNT; i++) S.tracks.push(newTrack(i));
   renderTracks(); buildEq(); syncFx(); paintBeat(-1); listProjects();
 
