@@ -1,0 +1,8 @@
+ترميز MP3 في هذا التطبيق يستخدم lamejs (منفذ JavaScript لمكتبة LAME).
+
+lamejs — https://github.com/zhuker/lamejs — رخصة LGPL-3.0
+LAME — https://lame.sourceforge.io/ — رخصة LGPL-2.0
+
+الملف lame.min.js مستخدم كما هو، غير معدّل، وكملف منفصل عن كود التطبيق.
+نسخة الكود المصدري للمكتبة متاحة على https://github.com/zhuker/lamejs
+ونص رخصة LGPL-3.0 على https://www.gnu.org/licenses/lgpl-3.0.html
