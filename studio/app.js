@@ -876,3 +876,5 @@ function boot() {
 }
 
 document.addEventListener('DOMContentLoaded', boot);
+
+/* build: 2026-12-13 21:32 host API */
