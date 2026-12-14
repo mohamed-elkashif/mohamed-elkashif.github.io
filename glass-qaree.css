@@ -1,0 +1,48 @@
+:root{
+  --brand:#16233A; --brand-deep:#0B1220; --brand-soft:#243553; --accent:#D8B25A; --on-brand:#FFFFFF;
+  --g-rgb:255,255,255; --g-alpha:.055; --g-border:rgba(216,178,90,.28);
+  --g-shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 40px -24px rgba(0,0,0,.85);
+  --g-blur:16px;
+  --navy:#0B1220; --navy2:#131E31; --panel:rgba(30,47,74,.58); --line:rgba(216,178,90,.20);
+  --ink:#F4EEE2; --muted:#B9C6DA;
+}
+body{
+  background-color:var(--navy);
+  background-image:
+    radial-gradient(58% 40% at 86% -6%, rgba(216,178,90,.26), transparent 70%),
+    radial-gradient(52% 38% at 6% 4%, rgba(64,102,160,.36), transparent 72%),
+    radial-gradient(70% 44% at 50% 106%, rgba(216,178,90,.12), transparent 70%),
+    linear-gradient(180deg,#101B2E 0%, var(--navy) 45%, #080E18 100%);
+  background-attachment:fixed;
+}
+header.top{
+  position:sticky; top:0; z-index:30;
+  background:rgba(11,18,32,.62);
+  -webkit-backdrop-filter:saturate(170%) blur(var(--g-blur));
+  backdrop-filter:saturate(170%) blur(var(--g-blur));
+  border-bottom:1px solid rgba(255,255,255,.10);
+  box-shadow:0 10px 28px -26px rgba(0,0,0,.9);
+}
+header.top .back{background:rgba(255,255,255,.06); border-color:var(--g-border)}
+.card{
+  background:linear-gradient(180deg, rgba(38,56,88,.70), rgba(19,30,49,.60));
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+  border:1px solid var(--g-border);
+  box-shadow:var(--g-shadow);
+}
+.card h2{color:#F0D391}
+.pick{background:rgba(216,178,90,.07); border-color:rgba(216,178,90,.42)}
+button{background:rgba(255,255,255,.06); border-color:var(--g-border)}
+button.gold{background:linear-gradient(180deg,var(--accent),#C39A3F); color:#1A1206}
+select{background:rgba(255,255,255,.06); border-color:var(--g-border)}
+.bar{background:rgba(0,0,0,.35)}
+#bar{
+  background:linear-gradient(180deg, rgba(11,18,32,.78), rgba(11,18,32,.96));
+  -webkit-backdrop-filter:saturate(170%) blur(18px);
+  backdrop-filter:saturate(170%) blur(18px);
+  border-top:1px solid rgba(216,178,90,.20);
+}
+.toast{background:rgba(32,48,76,.92); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+#text .s.cur{background:var(--accent); color:#1A1206}
+.warn{background:rgba(216,178,90,.10)}
