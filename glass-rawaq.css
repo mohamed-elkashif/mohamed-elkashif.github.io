@@ -23,9 +23,12 @@ html[data-theme="dark"] .row .mt em{color:#D9B961}
 
 /* ===== عمود المحتوى على الديسكتوب (طلب محمد، ١٤ ديسمبر) ===== */
 @media (min-width: 900px) {
-  body { max-width: 760px; margin-inline: auto; }
+  body { max-width: 760px; }
   .wrap { max-width: 760px; }
-  .rbody, .kbody { max-width: 720px; margin-inline: auto; }
+  .rbody, .kbody { max-width: 720px; }
   .sheet { max-width: 720px; }
   .player, .tabbar { max-width: 760px; }
 }
+
+/* ===== مساحة أسفل الصفحة عشان زرار «مساعد الرواق» العائم ما يغطّيش آخر صف ===== */
+body{padding-bottom:120px}
