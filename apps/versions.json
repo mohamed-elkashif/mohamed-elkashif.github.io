@@ -41,10 +41,10 @@
       "notes": "تطبيق مشكاة (رواق الكاشف)."
     },
     "nabd": {
-       "versionCode": 10,
-       "versionName": "0.7.1",
-       "url": "https://mohamed-elkashif.github.io/apps/1-Nabd-v0.7.1.apk",
-       "sha256": "ee1d02dcb72e029b1257cf0d7118c2d628407b1478ffe0a3b95e2886e5dc3ca8",
+       "versionCode": 16,
+       "versionName": "0.7.7",
+       "url": "https://mohamed-elkashif.github.io/downloads/Nabd-0.7.7.apk",
+       "sha256": "52b2ed447d53c686a21979b252147272f87c4909a1692a59abe0ccebf1eda245",
        "package": "com.sawt.local",
        "notes": "تطبيق نبض — مشغل موسيقى (نسخة تجريبية)."
       }
