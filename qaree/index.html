@@ -105,6 +105,16 @@
 .compact-footer-note{border-top:1px solid var(--line,#d7d1c5);padding-top:6px;margin:2px 0 0;line-height:1.65;font-size:10.5px}
 </style>
 <link rel="stylesheet" href="../glass-qaree.css?v=20261214c">
+<style id="rq-fab-qaree">
+/* زرار «مساعد الرواق»: أيقونة دائرية على يمين الشاشة في الشريط الفاضي بين المحتوى وشريط التشغيل،
+   عشان ما يغطّيش أي عنصر بيتلمس: قائمة الأصوات، «اسمع الصوت ده»، أزرار التشغيل، وشريط السرعة. */
+.rq-root .rq-fab{
+  bottom:calc(119px + env(safe-area-inset-bottom))!important;
+  width:44px;height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;
+}
+.rq-root .rq-fab>span:not(.rq-dot){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rq-root .rq-fab svg{width:21px;height:21px}
+</style>
 </head>
 <body>
 <header class="top">
