@@ -1,10 +1,10 @@
 {
   "apps": {
     "mklinv": {
-      "versionCode": 20,
-      "versionName": "1.19",
-      "url": "https://mohamed-elkashif.github.io/apps/3-MKL.inv-v1.19.apk",
-      "sha256": "511c769894ba24ae26405d087aab6d2ff16070a16566ae2287059b214701d9fa",
+      "versionCode": 25,
+      "versionName": "1.24",
+      "url": "https://mohamed-elkashif.github.io/downloads/1-PDF2Word-1.24.apk",
+      "sha256": "e86c5dc71bbe79ca834fa4e6fc9d7046e909f0f4f1b84aa21d705083e52f00eb",
       "package": "com.mkashif.pdf2word",
       "notes": "تحقق أمني قبل التثبيت: الحزمة والتوقيع ورقم النسخة والبصمة. لينك المتصفح خطة بديلة."
     },
