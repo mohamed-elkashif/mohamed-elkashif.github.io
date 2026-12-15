@@ -208,6 +208,11 @@ main #about > h2{font-family:AboutAmiri,var(--display),serif;font-size:clamp(1.5
 #contact .social a:hover{color:#FFE9B8}
 /* التذييل */
 .compact-footer{--idx-opacity:.16;--idx-size:230px 230px}
+/* صور محمد الجديدة (١٥ ديسمبر ٢٠٢٦): بطاقة القميص الأبيض في الهيرو، وبطاقة الجاكيت في «عني» */
+#about .about-grid{display:grid;gap:1.6rem;align-items:center}
+#about .about-card{margin:0 auto;width:min(300px,74vw);background:var(--surface,#FBFAF3);border:1px solid var(--line,#D7D1C5);padding:8px;border-radius:2px;box-shadow:0 20px 38px -30px rgba(30,58,27,.75)}
+#about .about-card img{display:block;width:100%;height:auto;border-radius:1px}
+@media(min-width:760px){#about .about-grid{grid-template-columns:1fr 300px;gap:2rem}#about .about-card{width:100%}}
 </style>
 </head>
 <body>
@@ -232,16 +237,19 @@ main #about > h2{font-family:AboutAmiri,var(--display),serif;font-size:clamp(1.5
   <p class="tagline">شاعر وكاتب. بكتب بالعامية المصرية عن الأيام اللي فاتت، وعن اللي بيفضل فينا منها.</p>
   <a class="btn" href="#poems">اقرأ مقتطفات من الديوان</a>
   </div>
-  <!-- صورة شخصية: ضع الصورة في الجذر باسم portrait.jpg وهتظهر لوحدها -->
-  <figure class="portrait"><img src="portrait.jpg" alt="محمد الكاشف" width="600" height="314" fetchpriority="high" onerror="var h=document.getElementById('hero');h.classList.remove('has-photo');this.parentNode.remove()"></figure>
+  <!-- صورة شخصية: portrait-hero.webp — من بطاقة القميص الأبيض (١٥ ديسمبر ٢٠٢٦)، مقصوصة ٣:٤ -->
+  <figure class="portrait"><img src="portrait-hero.webp" alt="محمد الكاشف" width="480" height="640" fetchpriority="high" decoding="async" onerror="var h=document.getElementById('hero');h.classList.remove('has-photo');this.parentNode.remove()"></figure>
 </section>
 
 <section id="about" class="sec idx idx-paper">
   <span class="eyebrow">About</span><h2>عني</h2>
+  <div class="about-grid">
   <div class="prose">
     <p>أنا محمد الكاشف. بكتب شعر بالعامية المصرية، وكلامي بيطلع زي ما هو، من غير تجميل.</p>
     <p>جمعت قصايدي في ديوان اسمه «نوستالجيا»، ولسه ما اتطبعش. بنشر هنا مقتطفات منه بس، وبكتب بوستات قصيرة على فيسبوك، وبسجل قصايدي وأحوّلها لفيديوهات قصيرة.</p>
     <p>الموقع ده بيت لكل اللي بعمله في مكان واحد.</p>
+  </div>
+  <figure class="about-card"><img src="portrait-about.webp" alt="محمد الكاشف في بطاقة بتوقيعه بخط الديواني" width="716" height="896" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
