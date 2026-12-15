@@ -25,10 +25,10 @@
       "notes": "تطبيق غرس."
     },
     "lemma": {
-      "versionCode": 2,
-      "versionName": "1.1.0",
-      "url": "https://mohamed-elkashif.github.io/app/6-lemma-zaman-1.1.0.apk",
-      "sha256": "91a60d08521da07a382f6203cf0df249ec86711264f5f4ac42dff11f94df46bf",
+      "versionCode": 3,
+      "versionName": "1.2.0",
+      "url": "https://mohamed-elkashif.github.io/downloads/lammet-zaman-1.2.0.apk",
+      "sha256": "ab20912ba69a4841241c5c2004039b1341689acf319d26a06f69bbc789b1bd6b",
       "package": "com.mohamedelkashif.lamatzaman",
       "notes": "تطبيق لمة زمان."
     },
