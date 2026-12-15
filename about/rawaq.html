@@ -12,8 +12,10 @@
 <style>
   :root{--ink:#1B2A1A;--muted:#6B7460;--line:rgba(27,42,26,.13);--gold:#A8832F}
   *{box-sizing:border-box}
-  body{margin:0;background:#F6F3EA;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Kufi Arabic',Arial,sans-serif;line-height:1.9}
-  .wrap{max-width:620px;margin:0 auto;padding:22px 18px 40px}
+  body{margin:0;background:#F6F3EA;color:var(--ink);position:relative;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Kufi Arabic',Arial,sans-serif;line-height:1.9}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.055;background-image:url("https://mohamed-elkashif.github.io/assets/identity/script-cream.svg");background-size:1200px 1600px;background-position:center}
+  .wrap{position:relative;z-index:1}
+  .wrap{max-width:620px;margin:0 auto;padding:22px 18px 40px;position:relative;z-index:1}
   .card{background:#FCFBF5;border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:0 1px 2px rgba(27,42,26,.05),0 14px 34px -22px rgba(27,42,26,.45)}
   .head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
   .wm{height:44px;width:auto;display:block}
