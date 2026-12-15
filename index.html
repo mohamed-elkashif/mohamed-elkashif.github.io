@@ -98,6 +98,62 @@ header.nav{padding-block:calc(.4rem - 3px)}
   #posts .verse{overflow-wrap:anywhere}
 }
 </style>
+<style data-mobile-sections>
+@font-face{font-family:AboutAmiri;src:url(amiri-700.woff2) format('woff2');font-weight:700;font-display:swap}
+main #about > h2{font-family:AboutAmiri,var(--display),serif;font-size:clamp(1.5rem,6vw,2rem);line-height:1.5}
+#sound{--media-accent:#ff842f;--media-ink:#743410;background:radial-gradient(ellipse at 90% 0%,#ff8a3530,transparent 64%);border-top-color:#bc673842}
+#video{--media-accent:#ff7477;--media-ink:#8b282e;background:radial-gradient(ellipse at 90% 0%,#ec4c4f26,transparent 65%);border-top-color:#ab555143}
+#sound > h2,#sound > .kx-eyebrow,#video > h2,#video > .eyebrow{color:var(--media-ink)}
+#sound .kx-card,#video .video-box{border:1px solid #ffffff1c;border-radius:1rem;color:#fff5e8;box-shadow:0 20px 36px -26px #21120ab0}
+#sound .kx-card{background:radial-gradient(ellipse at 100% 0%,#6a321c 0%,transparent 65%),linear-gradient(145deg,#2b211e,#171415)}
+#video .video-box{background:radial-gradient(ellipse at 100% 0%,#732931 0%,transparent 60%),linear-gradient(145deg,#281c23,#171316)}
+#sound .kx-card .kx-links{margin-top:0}
+#sound .kx-card .kx-btn,#video .video-box :is(.btn,.more,.play){color:var(--media-accent);border-color:var(--media-accent);border-radius:.55rem}
+#sound .kx-card .kx-btn.solid,#video .video-box .play{background:var(--media-accent);color:#241512}
+#sound .kx-card .kx-btn:hover,#video .video-box .btn:hover{background:var(--media-accent);color:#241512}
+#video .video-box .play{border-radius:50%}
+#video .video-box .more{border-radius:0}
+#video .video-box .small{color:#f2dadd}
+#poems .poem{--accent-art:#f4d4a0;--poem-hi:#425742;--poem-lo:#1f3029;background:radial-gradient(ellipse at 15% 6%,#f4d4a023,transparent 64%),linear-gradient(148deg,var(--poem-hi),var(--poem-lo));border:1px solid #ffffff23;border-radius:1rem;min-inline-size:0}
+#poems .poem:nth-child(3n+2){--accent-art:#f1c594;--poem-hi:#684433;--poem-lo:#301f23}
+#poems .poem:nth-child(3n+3){--accent-art:#e3cef2;--poem-hi:#4d4668;--poem-lo:#2b263c}
+#poems .poem h3{margin:.25rem 0 .65rem;font-size:clamp(1.55rem,5.4vw,1.95rem);overflow-wrap:anywhere}
+#poems .poem .verse{font-size:clamp(1.1rem,4.8vw,1.3rem);line-height:2.05;overflow-wrap:anywhere}
+#poems .poem .tag{position:static;display:table;margin:0 0 .4rem;color:var(--accent-art);border-color:currentColor;background:#ffffff0b}
+#poems .poem-art{display:block;width:100%;height:5.6rem;margin:0 0 1rem;color:var(--accent-art);background:#130f161d;border-radius:.6rem;border:1px solid #ffffff19}
+#posts-list .post{--post-hi:#456431;--post-lo:#293923;--post-pattern:repeating-linear-gradient(136deg,#fff0 0 20px,#fffbeb18 21px 22px,#fff0 23px 44px);background:var(--post-pattern),radial-gradient(ellipse at 90% 0%,#fff2,transparent 54%),linear-gradient(153deg,var(--post-hi),var(--post-lo));border:1px solid #ffffff24;border-radius:1rem;min-inline-size:0}
+#posts-list .post:nth-of-type(4n+2){--post-hi:#415c65;--post-lo:#243745;--post-pattern:radial-gradient(circle,#f5eddb2c 1px,transparent 1.6px) 0 0 / 18px 18px}
+#posts-list .post:nth-of-type(4n+3){--post-hi:#6e4e36;--post-lo:#3e2d26;--post-pattern:repeating-radial-gradient(ellipse at 0 0,transparent 0 25px,#ffedcf23 26px 27px,transparent 28px 50px)}
+#posts-list .post:nth-of-type(4n+4){--post-hi:#584f6c;--post-lo:#332b43;--post-pattern:linear-gradient(90deg,#f5eddb20 1px,transparent 1px) 0 0 / 24px 24px,linear-gradient(#f5eddb20 1px,transparent 1px) 0 0 / 24px 24px}
+#posts-list .post :is(h3,p){overflow-wrap:anywhere}
+
+@media (max-width: 640px) {
+  main section.sec > h2,
+  main section.kx-sec > h2 {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding-inline: .08em;
+    font-size: clamp(1.75rem, 8vw, 2.125rem);
+    line-height: 1.5;
+    letter-spacing: normal;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #sound .kx-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: min(100%, 18rem);
+    gap: .65rem;
+    margin-inline: auto;
+  }
+  #sound .kx-links > .kx-btn {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 44px;
+    text-align: center;
+  }
+}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -139,36 +195,43 @@ header.nav{padding-block:calc(.4rem - 3px)}
   <p class="note">من ديوان «نوستالجيا». المنشور هنا مقتطفات فقط، والقصايد كاملة في الديوان.</p>
   <div class="cards">
     <article class="poem">
+      <svg class="poem-art" viewBox="0 0 320 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="156" cy="34" r="18"/><path d="M34 76h181M54 76a49 49 0 0 1 98 0m69 0h52M156 7v9m22 2 6-6m-3 22h12m-16 17 7 7"/></svg>
       <span class="tag">مقتطف</span>
       <h3>نوستالجيا</h3>
       <p class="verse">عدى الزمان ومعاه حياتنا وذكريات<br>ممانتش لحظة<br>وكل أوقاتنا النهاردة<br>بنحكي ونتحسر على اللي فات</p>
     </article>
     <article class="poem">
+      <svg class="poem-art" viewBox="0 0 320 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="210" cy="28" r="11"/><path d="M12 59q30-15 61 0t61 0 61 0 61 0 61 0M12 73q30-15 61 0t61 0 61 0 61 0 61 0m-205-15V29m-6 17q6-14 12 0m-18-6q12-21 24 0"/></svg>
       <span class="tag">مقتطف</span>
       <h3>أرمنت</h3>
       <p class="verse">ميته أشوفك يا قلبي اطمنت<br>دا حبيبي حبيبي ف أسنا<br>وأنا بلدي أرمنت</p>
     </article>
     <article class="poem">
+      <svg class="poem-art" viewBox="0 0 320 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M104 29q-36 20-10 42t71-2q31-20 66-12M166 35c-15-16-33 5 0 26 33-21 15-42 0-26Zm-39-6-10-6m123 6 12-3m-23-10 6-7"/></svg>
       <span class="tag">مقتطف</span>
       <h3>اطمني</h3>
       <p class="verse">اطمني<br>أنا خلاص بخير<br>أنا بخير، بس مش قادر أنساكي</p>
     </article>
     <article class="poem">
+      <svg class="poem-art" viewBox="0 0 320 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M65 76c72-36 104 6 197-41M163 55q-30-7-38-30 24 5 38 30Zm17-2q26-4 32-25-25 5-32 25Zm-30 8q-10 20-35 19 14-16 35-19Z"/></svg>
       <span class="tag">مقتطف</span>
       <h3>مش بلومك</h3>
       <p class="verse">إنتي اختياري اللي عليه ندمت<br>غيرك حلاقي كتير برضه حقيقي<br>بس زيك مش حلاقي<br>مش حلاقي</p>
     </article>
     <article class="poem">
+      <svg class="poem-art" viewBox="0 0 320 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M36 76 100 33l37 27 40-37 46 37 26-19 38 35H36Zm103-17 21 17m16-52 1 30 30 22m-92-46V13m-7 7h14"/></svg>
       <span class="tag">مقتطف</span>
       <h3>مش بخاف</h3>
       <p class="verse">أنا مش بخاف ....ولا يوم حغير حلمي<br>أنا صلب بس رقيق قلبي</p>
     </article>
     <article class="poem">
+      <svg class="poem-art" viewBox="0 0 320 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M103 70h110V26H103v44Zm1-43 54 32 53-32m-108 41 36-26m72 26-36-26M90 54H61m168-10h30"/></svg>
       <span class="tag">مقتطف</span>
       <h3>أحب أقول</h3>
       <p class="verse">وأحب أقولك وحشتيني ....وبكابر<br>أنا ابن الأكابر</p>
     </article>
     <article class="poem">
+      <svg class="poem-art" viewBox="0 0 320 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M78 25h78v34h-28l-12 14V59H78V25Zm91 13h69v32h-14l-10 12V70h-45V38Z"/><circle cx="104" cy="42" r="2"/><circle cx="117" cy="42" r="2"/><circle cx="130" cy="42" r="2"/></svg>
       <span class="tag">مقتطف</span>
       <h3>فيسبوك</h3>
       <p class="verse">معتقدش فيه بيننا حاجة<br>كل اللي بيننا لايكات وبس</p>
