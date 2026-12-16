@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="icon-solid-48.png?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-solid-32.png?v=1">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-solid-192.png?v=1">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="kashif-lettering.webp?v=3" as="image">
 <link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="amiri-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -217,11 +218,14 @@ main #about > h2{font-family:AboutAmiri,var(--display),serif;font-size:clamp(1.5
 #about .about-card{margin:0 auto;width:min(300px,74vw);background:var(--surface,#FBFAF3);border:1px solid var(--line,#D7D1C5);padding:8px;border-radius:2px;box-shadow:0 20px 38px -30px rgba(30,58,27,.75)}
 #about .about-card img{display:block;width:100%;height:auto;border-radius:1px}
 @media(min-width:760px){#about .about-grid{grid-template-columns:1fr 300px;gap:2rem}#about .about-card{width:100%}}
+/* طقم اللوجو (١٦ ديسمبر ٢٠٢٦): التوقيع الرسمي في الهيدر بدل الأيقونة الصغيرة وحدها */
+.nav .logo img.logo-wordmark{height:44px;width:auto;display:block;filter:none}
+@media(max-width:640px){.nav .logo img.logo-wordmark{height:40px}}
 </style>
 </head>
 <body>
 <header class="nav">
-  <a class="logo" href="#top"><img src="icon-solid-48.png?v=1" srcset="icon-solid-48.png?v=1 1x, icon-solid-192.png?v=1 2x" alt="محمد الكاشف" width="40" height="40"></a>
+  <a class="logo" href="#top"><img class="logo-wordmark" src="brand/wordmark-420.png?v=1" srcset="brand/wordmark-420.png?v=1 1x, brand/wordmark-700.png?v=1 2x" alt="محمد الكاشف" width="420" height="140"></a>
   <nav>
     <a href="#about">عني</a>
     <a href="#poems">القصايد</a>
