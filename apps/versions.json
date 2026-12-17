@@ -1,12 +1,28 @@
 {
   "apps": {
+    "ghars": {
+      "versionCode": 7,
+      "versionName": "1.2.4",
+      "url": "https://mohamed-elkashif.github.io/downloads/ghars-1.2.4.apk",
+      "sha256": "5a55fb24869f8c66a8aaac093bea8d389dd35f65b9d0cbc4cce2393a982c4619",
+      "package": "com.mohamedelkashif.ghars",
+      "notes": "تطبيق غرس — المساعد الزراعي."
+    },
     "mklinv": {
       "versionCode": 25,
       "versionName": "1.24",
       "url": "https://mohamed-elkashif.github.io/downloads/1-PDF2Word-1.24.apk",
       "sha256": "e86c5dc71bbe79ca834fa4e6fc9d7046e909f0f4f1b84aa21d705083e52f00eb",
       "package": "com.mkashif.pdf2word",
-      "notes": "تحقق أمني قبل التثبيت: الحزمة والتوقيع ورقم النسخة والبصمة. لينك المتصفح خطة بديلة."
+      "notes": "محول PDF إلى Word. تحقق أمني قبل التثبيت: الحزمة والتوقيع ورقم النسخة والبصمة."
+    },
+    "nabd": {
+      "versionCode": 16,
+      "versionName": "0.7.7",
+      "url": "https://mohamed-elkashif.github.io/downloads/Nabd-0.7.7.apk",
+      "sha256": "52b2ed447d53c686a21979b252147272f87c4909a1692a59abe0ccebf1eda245",
+      "package": "com.sawt.local",
+      "notes": "تطبيق نبض — مشغل موسيقى (نسخة تجريبية)."
     },
     "mklwifi": {
       "versionCode": 19,
@@ -14,15 +30,7 @@
       "url": "https://mohamed-elkashif.github.io/apps/5-mklwifi-0.4.4.apk",
       "sha256": "a4a4c207cf32130d0940bddd78e023fbcf99b0ae3f41ef3d9f11e82c7833cd2d",
       "package": "net.kashif.kashifnet",
-      "notes": "تطبيق MKL WiFi."
-    },
-    "ghars": {
-      "versionCode": 5,
-      "versionName": "1.2.2",
-      "url": "https://mohamed-elkashif.github.io/apps/6-ghars-1.2.2.apk",
-      "sha256": "9a7e39d757e729e4aab3b66434f30fe95ffb2b3c91e4699f7c157c20356a8161",
-      "package": "com.mohamedelkashif.ghars",
-      "notes": "تطبيق غرس."
+      "notes": "تطبيق كاشف نت (MKL WiFi)."
     },
     "lemma": {
       "versionCode": 3,
@@ -38,15 +46,7 @@
       "url": "https://mohamed-elkashif.github.io/apps/2-mishkat.apk",
       "sha256": "2647b58d80a73e0c2ea5067b5a59a3981be8698b36ff08cb500a541fc5944d27",
       "package": "com.mohamedelkashif.mishkat",
-      "notes": "تطبيق مشكاة (رواق الكاشف)."
-    },
-    "nabd": {
-      "versionCode": 16,
-      "versionName": "0.7.7",
-      "url": "https://mohamed-elkashif.github.io/downloads/Nabd-0.7.7.apk",
-      "sha256": "52b2ed447d53c686a21979b252147272f87c4909a1692a59abe0ccebf1eda245",
-      "package": "com.sawt.local",
-      "notes": "تطبيق نبض — مشغل موسيقى (نسخة تجريبية)."
+      "notes": "تطبيق رواق الكاشف."
     }
   }
 }
