@@ -14,8 +14,8 @@
     "browser"
   ],
   "orientation": "portrait",
-  "background_color": "#F4F1E8",
-  "theme_color": "#1E3A1B",
+  "background_color": "#EFF0F2",
+  "theme_color": "#EFF0F2",
   "categories": [
     "entertainment",
     "video",
