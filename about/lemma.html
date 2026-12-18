@@ -5,47 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حول لمة زمان — محمد الكاشف</title>
 <meta name="description" content="حول لمة زمان: الإصدار 1.2.0، تاريخ النشر، وبصمة SHA-256 للملف المنشور.">
-<meta name="theme-color" content="#B4791F">
+<meta name="theme-color" content="#F4F1E8">
 <link rel="icon" type="image/png" sizes="32x32" href="https://mohamed-elkashif.github.io/brand/icon-solid-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="https://mohamed-elkashif.github.io/brand/icon-solid-48.png">
 <link rel="apple-touch-icon" sizes="192x192" href="https://mohamed-elkashif.github.io/brand/icon-solid-192.png">
 <style>
-  :root{--ink:#1B2A1A;--muted:#6B7460;--line:rgba(27,42,26,.13);--gold:#A8832F}
+  @font-face{font-family:'PlexAr';src:url('../plex-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:'PlexAr';src:url('../1-plex-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  :root{--paper:#F4F1E8;--paper-2:#E7E2D3;--surface:#FCFBF5;--ink:#1E3A1B;--ink-2:#32551F;--muted:#6C7561;
+    --gold:#B98A3E;--deep:#1E3A1B;--on-green:#F6F3E8;--line:rgba(30,58,27,.12);
+    --shadow:0 1px 2px rgba(30,58,27,.06),0 10px 26px -16px rgba(30,58,27,.30);
+    --head:'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
   *{box-sizing:border-box}
-  body{margin:0;background:#F6F3EA;color:var(--ink);position:relative;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Kufi Arabic',Arial,sans-serif;line-height:1.9}
+  body{margin:0;background:linear-gradient(180deg,var(--surface) 0%,var(--paper) 42%,var(--paper) 100%);color:var(--ink);position:relative;font-family:var(--head);line-height:1.9}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.045;background-image:url("https://mohamed-elkashif.github.io/assets/identity/script-cream.svg");background-size:1200px 1600px;background-position:center}
   .wrap{position:relative;z-index:1}
   .wrap{max-width:620px;margin:0 auto;padding:22px 18px 40px;position:relative;z-index:1}
-  .card{background:#FCFBF5;border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:0 1px 2px rgba(27,42,26,.05),0 14px 34px -22px rgba(27,42,26,.45)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
   .head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
   .wm{height:44px;width:auto;display:block}
   @media(max-width:430px){.wm{height:36px}}
-  .badge{width:52px;height:52px;border-radius:14px;background:var(--soft);border:1px solid rgba(27,42,26,.08);display:grid;place-items:center;font-size:22px;color:var(--accent);font-weight:800;flex:none}
-  h1{font-size:20px;margin:0}
+  .badge{width:52px;height:52px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--accent);font-weight:700;flex:none}
+  h1{font-size:20px;margin:0;color:var(--ink)}
   .sub{font-size:12.5px;color:var(--muted);margin:2px 0 0}
   .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
   .row:last-of-type{border-bottom:0}
   .row span{color:var(--muted)}
-  .row b{font-weight:700;font-size:13px}
-  .hash{margin:12px 0 0;padding:10px 12px;background:var(--soft);border-radius:12px;border:1px solid rgba(27,42,26,.07)}
+  .row b{font-weight:700;font-size:13px;color:var(--ink)}
+  .hash{margin:12px 0 0;padding:10px 12px;background:var(--paper-2);border-radius:12px;border:1px solid var(--line)}
   .hash span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px}
-  .hash b{display:block;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.7;word-break:break-all;font-weight:600}
+  .hash b{display:block;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.7;word-break:break-all;font-weight:600;color:var(--ink)}
   .note{font-size:13px;color:var(--muted);margin:14px 0 0}
   .credit{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
-  .credit b{display:block;font-size:15px}
+  .credit b{display:block;font-size:15px;color:var(--ink)}
   .credit small{color:var(--muted);font-size:11.5px}
-  a.btn{display:block;text-align:center;margin-top:16px;background:var(--accent);color:#fff;text-decoration:none;border-radius:14px;padding:12px;font-weight:700;font-size:14px}
+  a.btn{display:block;text-align:center;margin-top:16px;background:var(--deep);color:var(--on-green);text-decoration:none;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
   .back{display:inline-block;margin:0 0 14px 14px;color:var(--muted);font-size:13px;text-decoration:none}
   .app{margin-bottom:14px}
   .app h2{font-size:17px;margin:0}
   .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-  .acts a{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;border:1px solid var(--line);color:var(--accent);background:var(--soft)}
-  .acts a.solid{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .acts a{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;border:1px solid var(--gold);color:var(--ink);background:var(--surface)}
+  .acts a.solid{background:var(--deep);color:var(--on-green);border-color:var(--deep)}
 </style>
 </head>
 <body><div class="wrap">
   <a class="back" href="https://mohamed-elkashif.github.io/app/">→ رجوع إلى لمة زمان</a><a class="back" href="index.html">كل التطبيقات</a>
-  <div class="card" style="--accent:#B4791F;--soft:#FBF0DA">
+  <div class="card" style="--accent:#1E3A1B;--soft:#E7E2D3">
     <div class="head">
       <div class="badge">ل</div>
       <div><h1>حول لمة زمان</h1><p class="sub">تلفزيون وإذاعة الزمن الجميل</p></div>
