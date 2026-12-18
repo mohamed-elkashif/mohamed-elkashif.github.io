@@ -408,8 +408,39 @@ html[data-theme] .apkcard{background:var(--glass)}
 html[data-theme] .apkcard .at b{color:var(--ink)}
 html[data-theme] .apkcard .at small{color:var(--muted)}
 </style>
+<style>
+
+/* ===== تعميم الهوية: بانر الملصق + شرايح الضوء + زجاج ===== */
+.lz-ribbons{position:absolute;top:0;left:0;width:100%;height:560px;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+.lz-ribbons .lz-drift{animation:lzdrift 38s ease-in-out infinite alternate;transform-origin:50% 30%;mix-blend-mode:screen}
+:root:not([data-theme="dark"]) .lz-ribbons .lz-drift{mix-blend-mode:normal}
+:root:not([data-theme="dark"]) .lz-ribbons{filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--olive) 35%,transparent))}
+@keyframes lzdrift{0%{transform:translate3d(-14px,0,0) rotate(-.8deg) scale(1)}100%{transform:translate3d(16px,10px,0) rotate(.9deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.lz-ribbons .lz-drift{animation:none}}
+body{position:relative;overflow-x:hidden}
+body::before{display:block!important;content:"";position:absolute;top:0;left:0;right:0;height:330px;z-index:0;pointer-events:none;
+  background:url("identity-light-hd.webp") center 4%/cover no-repeat;opacity:.3;filter:blur(1.5px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+[data-theme="dark"] body::before{background-image:url("identity-dark-hd.webp")}
+body::after{content:"";position:absolute;top:330px;bottom:0;left:0;right:0;pointer-events:none;z-index:0;background:var(--arcs);background-size:100% 900px;opacity:.5}
+.wrap{position:relative;z-index:1}
+.lz-metal{background:linear-gradient(100deg,var(--ink) 0%,var(--olive) 38%,var(--muted) 56%,var(--ink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--shade-c) 35%,transparent))}
+.tile,.group,.row,.rrow,.hit,.lesson,.kchip,.apkcard,.card,.compact-footer,.searchbox{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--streak) 24%,var(--glass)),var(--glass-2))!important;
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--streak) 55%,transparent),0 1px 2px color-mix(in srgb,var(--shade-c) 10%,transparent),0 16px 30px -18px color-mix(in srgb,var(--shade-c) 55%,transparent)!important}
+:root:not([data-theme="dark"]) .rrow,:root:not([data-theme="dark"]) .row,:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .apkcard{border-color:color-mix(in srgb,var(--olive) 40%,transparent)!important}
+.rrow.sel{border-color:var(--gold)!important}
+.topbar,header.top{background:color-mix(in srgb,var(--paper) 50%,transparent)!important;backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px)}
+header.top{padding-inline:4px}
+.brand b{background:linear-gradient(100deg,var(--ink) 0%,var(--olive) 38%,var(--muted) 56%,var(--ink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-size:23px}
+.sechead h2{border-bottom-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.ayahs,.quran-text,.ayah{text-shadow:none}
+</style>
 </head>
 <body>
+<svg class="lz-ribbons" viewBox="0 0 430 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><linearGradient id="lzrba" x1="0" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--streak);stop-opacity:0"/><stop offset=".3" style="stop-color:var(--streak);stop-opacity:.95"/><stop offset=".62" style="stop-color:var(--olive);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--streak);stop-opacity:0"/></linearGradient></defs><g class="lz-drift" fill="none" stroke-linecap="round"><path class="rb1" d="M-60 120C70 40 160 190 260 120S400 -10 500 60" stroke="url(#lzrba)" stroke-width="34" style="filter:blur(6px);opacity:0.9"/><path class="rb2" d="M-80 210C60 130 150 280 250 210S410 80 520 150" stroke="url(#lzrba)" stroke-width="20" style="filter:blur(3px);opacity:0.8"/><path class="rb3" d="M-40 330C90 250 190 400 290 320S430 220 520 260" stroke="url(#lzrba)" stroke-width="46" style="filter:blur(10px);opacity:0.55"/><path class="rb4" d="M480 -20C380 120 300 60 200 150S20 190 -50 70" stroke="url(#lzrba)" stroke-width="14" style="filter:blur(2px);opacity:0.9"/><path class="rb1" d="M-60 120C70 40 160 190 260 120S400 -10 500 60" stroke="url(#lzrba)" stroke-width="2" style="filter:blur(0px);opacity:0.95"/><path class="rb2" d="M-80 210C60 130 150 280 250 210S410 80 520 150" stroke="url(#lzrba)" stroke-width="1.4" style="filter:blur(0px);opacity:0.9"/><path class="rb4" d="M480 -20C380 120 300 60 200 150S20 190 -50 70" stroke="url(#lzrba)" stroke-width="1.2" style="filter:blur(0px);opacity:0.9"/><path class="rb1" d="M-60 150C80 70 170 220 270 150S410 20 500 90" stroke="url(#lzrba)" stroke-width="1" style="filter:blur(0px);opacity:0.7"/></g></svg>
 
 <header class="topbar">
   <div class="brand"><b>القرآن الكريم</b><span>لمة زمان · محمد الكاشف</span></div>

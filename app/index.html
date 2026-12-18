@@ -403,12 +403,55 @@ body{background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 40%,var(--
 .tabbar a.on{color:var(--ink)}
 .tabbar a.on::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold)}
 </style>
+<style>
+
+/* ===== طبقة التصميم: شرايح ضوء حقيقية، لوجو معدني، زجاج ===== */
+.lz-ribbons{position:absolute;top:0;left:0;width:100%;height:640px;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+.lz-ribbons .lz-drift{animation:lzdrift 38s ease-in-out infinite alternate;transform-origin:50% 30%;mix-blend-mode:screen}
+:root:not([data-theme="dark"]) .lz-ribbons .lz-drift{mix-blend-mode:normal}
+:root:not([data-theme="dark"]) .lz-ribbons{filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--olive) 35%,transparent))}
+@keyframes lzdrift{0%{transform:translate3d(-14px,0,0) rotate(-.8deg) scale(1)}100%{transform:translate3d(16px,10px,0) rotate(.9deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.lz-ribbons .lz-drift{animation:none}}
+body::before{display:none}
+body::after{content:"";position:absolute;top:560px;bottom:0;left:0;right:0;pointer-events:none;z-index:0;background:var(--arcs);background-size:100% 900px;opacity:.55}
+.topbar::before{display:none}
+.topbar{background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px);box-shadow:inset 0 -1px 0 var(--line),0 8px 24px -18px var(--shade-c)}
+.lz-logo-box{width:54px;height:54px;background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--streak) 60%,transparent),var(--glass-2) 62%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--streak) 70%,transparent),var(--shadow),0 0 26px -4px var(--st1)}
+.lz-logo-box::after{inset:-6px;border:1px solid var(--st1);opacity:.7}
+.lz-logo{width:46px;height:46px;overflow:visible}
+.topbar .nm{background:linear-gradient(100deg,var(--ink) 0%,var(--olive) 38%,var(--muted) 56%,var(--ink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--shade-c) 35%,transparent));font-size:25px}
+/* هيرو: ملصق الهوية بعرض الصفحة كله، يتبدل مع الوضع */
+.hero{padding-top:0;overflow:visible}
+.heroCard{position:relative;width:auto;height:0;padding-bottom:124.7%;margin:0 -16px;overflow:hidden;background:none;box-shadow:none;border-radius:0;display:block}
+.heroCard::before{content:"";position:absolute;inset:0;background:url("identity-light-hd.webp") center top/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 90%,transparent 100%)}
+[data-theme="dark"] .heroCard::before{background-image:url("identity-dark-hd.webp")}
+.heroCard>*{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;margin:0!important;padding:0!important}
+.hero .kicker{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink-2);letter-spacing:.22em;margin-top:6px}
+.hero .kicker::before,.hero .kicker::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero .kicker::after{transform:scaleX(-1)}
+.lz-ribbons{height:900px}
+/* زجاج حقيقي */
+.tile,.group,.row,.player,.me,.sc,.getapp,.compact-footer,.chip{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--streak) 24%,var(--glass)),var(--glass-2))!important;
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--streak) 55%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--shade-c) 6%,transparent),0 1px 2px color-mix(in srgb,var(--shade-c) 10%,transparent),0 16px 30px -18px color-mix(in srgb,var(--shade-c) 55%,transparent)}
+:root:not([data-theme="dark"]) .tile,:root:not([data-theme="dark"]) .group,:root:not([data-theme="dark"]) .row,:root:not([data-theme="dark"]) .player,:root:not([data-theme="dark"]) .me,:root:not([data-theme="dark"]) .sc,:root:not([data-theme="dark"]) .getapp{border-color:color-mix(in srgb,var(--olive) 40%,transparent)}
+.group .row,.group .player{backdrop-filter:blur(10px)}
+.gh h2{position:relative;padding-bottom:6px}
+.gh h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:46px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.tile .tl,.gh .gl,.row .ri,.p-ico{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--streak) 60%,transparent),0 4px 10px -6px var(--shade-c)}
+.tabbar{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--streak) 50%,transparent),0 -14px 30px -18px var(--st1)}
+</style>
 </head>
 <body>
+<svg class="lz-ribbons" viewBox="0 0 430 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><linearGradient id="lzrba" x1="0" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--streak);stop-opacity:0"/><stop offset=".3" style="stop-color:var(--streak);stop-opacity:.95"/><stop offset=".62" style="stop-color:var(--olive);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--streak);stop-opacity:0"/></linearGradient></defs><g class="lz-drift" fill="none" stroke-linecap="round"><path class="rb1" d="M-60 120C70 40 160 190 260 120S400 -10 500 60" stroke="url(#lzrba)" stroke-width="34" style="filter:blur(6px);opacity:0.9"/><path class="rb2" d="M-80 210C60 130 150 280 250 210S410 80 520 150" stroke="url(#lzrba)" stroke-width="20" style="filter:blur(3px);opacity:0.8"/><path class="rb3" d="M-40 330C90 250 190 400 290 320S430 220 520 260" stroke="url(#lzrba)" stroke-width="46" style="filter:blur(10px);opacity:0.55"/><path class="rb4" d="M480 -20C380 120 300 60 200 150S20 190 -50 70" stroke="url(#lzrba)" stroke-width="14" style="filter:blur(2px);opacity:0.9"/><path class="rb1" d="M-60 120C70 40 160 190 260 120S400 -10 500 60" stroke="url(#lzrba)" stroke-width="2" style="filter:blur(0px);opacity:0.95"/><path class="rb2" d="M-80 210C60 130 150 280 250 210S410 80 520 150" stroke="url(#lzrba)" stroke-width="1.4" style="filter:blur(0px);opacity:0.9"/><path class="rb4" d="M480 -20C380 120 300 60 200 150S20 190 -50 70" stroke="url(#lzrba)" stroke-width="1.2" style="filter:blur(0px);opacity:0.9"/><path class="rb1" d="M-60 150C80 70 170 220 270 150S410 20 500 90" stroke="url(#lzrba)" stroke-width="1" style="filter:blur(0px);opacity:0.7"/></g></svg>
 
 <header class="topbar">
   <img class="av" src="1-portrait.jpg" alt="محمد الكاشف">
-  <span class="lz-logo-box"><svg class="lz-logo" viewBox="0 0 64 64" width="38" height="38" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="lr1" cx="32" cy="32" r="30" stroke-width="1"/><circle class="lr2" cx="32" cy="32" r="26.5" stroke-width=".6"/><g class="lt" stroke-width="1.2"><rect x="16" y="26" width="32" height="21" rx="7"/><path d="M29 26 22 13M30 49l-1.5 3M34 49l1.5 3" /></g><g class="lw" stroke-width="1"><path d="M29.2 10.6a8 8 0 0 1 4.7 8.2M32.2 6.2a13 13 0 0 1 6.9 13.4"/></g><g class="ls" stroke-width="1.3"><path d="M21.5 36.5v1M24.5 34v6M27.5 31.5v11M30.5 33.5v7M33.5 30v14M36.5 34v6M39.5 32.5v9M42.5 35.5v3"/></g><circle class="lg" cx="22" cy="13" r="1.9"/></svg></span>
+  <span class="lz-logo-box"><svg class="lz-logo" viewBox="0 0 100 100" width="42" height="42" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><linearGradient id="lzm" x1="10" y1="8" x2="90" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--ink)"/><stop offset=".38" style="stop-color:var(--olive)"/><stop offset=".62" style="stop-color:var(--muted)"/><stop offset="1" style="stop-color:var(--ink)"/></linearGradient><radialGradient id="lzr" cx="50" cy="50" r="50" gradientUnits="userSpaceOnUse"><stop offset=".55" style="stop-color:var(--streak);stop-opacity:.0"/><stop offset=".8" style="stop-color:var(--streak);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--streak);stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#lzr)" stroke="none"/><circle cx="50" cy="50" r="44" stroke="url(#lzm)" stroke-width="1.6"/><circle cx="50" cy="50" r="40" stroke="url(#lzm)" stroke-width=".7" opacity=".6"/><g stroke="url(#lzm)"><rect x="27" y="38" width="46" height="31" rx="12" stroke-width="2.2"/><rect x="32.5" y="43" width="35" height="21" rx="7.5" stroke-width=".8" opacity=".5"/><path d="M45 38 34 19" stroke-width="1.7"/><path d="M38 70.5l-1.5 3.5M62 70.5l1.5 3.5" stroke-width="1.5"/><g stroke-width="1.2" opacity=".95"><path d="M42.1 20.2A10 10 0 0 1 49.9 28.6"/><path d="M43.3 14.3A16 16 0 0 1 55.8 27.8"/><path d="M44.6 8.5A22 22 0 0 1 61.8 26.9"/></g><g stroke-width="1.3"><path d="M34.0 51.5v3"/><path d="M36.5 50.0v6"/><path d="M39.0 48.0v10"/><path d="M41.5 45.5v15"/><path d="M44.0 48.5v9"/><path d="M46.5 46.5v13"/><path d="M49.0 43.5v19"/><path d="M51.5 47.0v12"/><path d="M54.0 49.5v7"/><path d="M56.5 47.5v11"/><path d="M59.0 45.0v16"/><path d="M61.5 49.0v8"/><path d="M64.0 50.5v5"/><path d="M66.5 51.5v3"/></g></g><circle cx="34" cy="19" r="2.6" style="fill:var(--gold)" stroke="none"/></svg></span>
   <div class="who">
     <span class="nm" data-app-name>لمة زمان</span>
     <span class="sb">محمد الكاشف · شاعر وكاتب</span>
