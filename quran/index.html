@@ -253,6 +253,23 @@ body.playing .reader{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 .ex small{display:block;font-family:var(--body);font-size:10.5px;color:var(--muted);margin-top:2px}
 .ex button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink2)}
 .ex button svg{width:13px;height:13px}
+.explay.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.explayer{position:fixed;inset-inline-start:150px;inset-inline-end:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:66;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:var(--surface);
+  border:1px solid rgba(168,131,47,.38);box-shadow:var(--shadow);direction:rtl}
+.explayer[hidden]{display:none}
+.explayer .expplay{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);
+  color:#fff;display:grid;place-items:center}
+.explayer .expplay svg{width:15px;height:15px}
+.explayer .exptrack{flex:1;min-width:0}
+.explayer input[type=range]{width:100%;height:20px;background:transparent;-webkit-appearance:none;appearance:none;margin:0;direction:ltr}
+.explayer input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--line)}
+.explayer input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--surface);margin-top:-5px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.explayer .exptime{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:1px}
+body.exp-open > div[style*="fixed"]{transform:translateY(-64px);transition:transform .2s}
+.explayer .expclose{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink2);display:grid;place-items:center;font-size:13px}
+
 
 /* ===== misc ===== */
 .empty{padding:22px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);
@@ -483,6 +500,14 @@ html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:
   </div>
 </div>
 
+<div id="ex-player" class="explayer" hidden>
+  <button id="exp-toggle" class="expplay" aria-label="إيقاف مؤقت"><svg id="exp-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  <div class="exptrack">
+    <input id="exp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="شريط التقدم">
+    <div class="exptime"><span id="exp-cur">٠:٠٠</span><span id="exp-dur">٠:٠٠</span></div>
+  </div>
+  <button id="exp-close" class="expclose" aria-label="إغلاق المشغّل">✕</button>
+</div>
 <nav class="tabbar">
   <a href="#surahs" data-view="surahs" class="on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>
@@ -919,16 +944,69 @@ html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:
     }).join('');
   }
   var exAudio = new Audio();
-  function playExample(n,a){
-    exAudio.src = 'https://everyayah.com/data/Husary_Muallim_128kbps/' + ('00'+n).slice(-3) + ('00'+a).slice(-3) + '.mp3';
-    exAudio.play().catch(function(){ toast('مش قادر يشغّل المثال — اتأكد من النت'); });
+  exAudio.preload = 'metadata';
+  var exCur = null;
+  var expBox = document.getElementById('ex-player');
+  var expToggle = document.getElementById('exp-toggle');
+  var expSeek = document.getElementById('exp-seek');
+  var expCur = document.getElementById('exp-cur');
+  var expDur = document.getElementById('exp-dur');
+  var expIcon = document.getElementById('exp-icon');
+  var ICON_PLAY = 'M8 5v14l11-7z';
+  var ICON_PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z';
+  function fmtT(s){ s = Math.max(0, Math.floor(s||0)); var m = Math.floor(s/60), r = s%60;
+    return ar(m)+':'+('0'+ar(r)).slice(-2); }
+  function setIcon(paused){ expIcon.innerHTML = '<path d="'+(paused?ICON_PLAY:ICON_PAUSE)+'"/>'; }
+  function markButtons(){
+    $$('.explay').forEach(function(b){
+      var on = exCur && b.getAttribute('data-s')===String(exCur.n) && b.getAttribute('data-a')===String(exCur.a) && !exAudio.paused;
+      b.classList.toggle('on', !!on);
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="'+(on?ICON_PAUSE:ICON_PLAY)+'"/></svg>';
+    });
   }
+  function stopExample(){
+    exAudio.pause();
+    exCur = null;
+    if(expBox) expBox.hidden = true; document.body.classList.remove('exp-open');
+    markButtons();
+  }
+  function playExample(n,a,btn){
+    var same = exCur && exCur.n===n && exCur.a===a;
+    if(same){ if(exAudio.paused){ exAudio.play(); } else { exAudio.pause(); } return; }
+    exCur = {n:n,a:a,btn:btn||null};
+    exAudio.src = 'https://everyayah.com/data/Husary_Muallim_128kbps/' + ('00'+n).slice(-3) + ('00'+a).slice(-3) + '.mp3';
+    expBox.hidden = false; document.body.classList.add('exp-open');
+    expSeek.value = 0; expCur.textContent = fmtT(0); expDur.textContent = fmtT(0);
+    setIcon(false);
+    exAudio.play().catch(function(){ toast('مش قادر يشغّل المثال — اتأكد من النت'); stopExample(); });
+    markButtons();
+  }
+  exAudio.addEventListener('loadedmetadata', function(){ expDur.textContent = fmtT(exAudio.duration); });
+  exAudio.addEventListener('timeupdate', function(){
+    if(!exAudio.duration) return;
+    expSeek.value = Math.round((exAudio.currentTime/exAudio.duration)*1000);
+    expCur.textContent = fmtT(exAudio.currentTime);
+  });
+  exAudio.addEventListener('ended', stopExample);
+  exAudio.addEventListener('pause', function(){ setIcon(true); markButtons(); });
+  exAudio.addEventListener('play', function(){ setIcon(false); markButtons(); });
+  expToggle.addEventListener('click', function(){ if(!exCur) return; if(exAudio.paused){ exAudio.play(); } else { exAudio.pause(); } });
+  expSeek.addEventListener('input', function(){ if(exAudio.duration) exAudio.currentTime = (expSeek.value/1000)*exAudio.duration; });
+  document.getElementById('exp-close').addEventListener('click', stopExample);
+  window.addEventListener('pagehide', stopExample);
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) exAudio.pause(); });
 
   /* ---------- التنقل ---------- */
+  var viewScroll = {};
   function showView(v){
+    var prev = document.body.getAttribute('data-view');
+    if(prev && prev!==v) viewScroll[prev] = window.scrollY || 0;
+    if(v!=='tajweed') stopExample();
     ['surahs','kuttab','tajweed','reciters','search'].forEach(function(k){
       $('#view-'+k).classList.toggle('hidden', k!==v);
     });
+    document.body.setAttribute('data-view', v);
+    if(prev!==v) window.scrollTo(0, viewScroll[v] || 0);
     $$('.tabbar a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-view')===v); });
     if(v==='search') setTimeout(function(){ $('#q').focus(); },80);
   }
@@ -973,7 +1051,7 @@ html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:
       return;
     }
     var xp = e.target.closest ? e.target.closest('.explay') : null;
-    if(xp){ playExample(+xp.getAttribute('data-s'), +xp.getAttribute('data-a')); return; }
+    if(xp){ playExample(+xp.getAttribute('data-s'), +xp.getAttribute('data-a'), xp); return; }
     var ed = e.target.closest ? e.target.closest('#sh-eds button') : null;
     if(ed){
       state.tafsirEdition = ed.getAttribute('data-ed');
