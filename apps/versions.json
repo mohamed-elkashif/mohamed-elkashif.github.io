@@ -1,10 +1,10 @@
 {
   "apps": {
     "ghars": {
-      "versionCode": 7,
-      "versionName": "1.2.4",
-      "url": "https://mohamed-elkashif.github.io/downloads/ghars-1.2.4.apk",
-      "sha256": "5a55fb24869f8c66a8aaac093bea8d389dd35f65b9d0cbc4cce2393a982c4619",
+      "versionCode": 8,
+      "versionName": "1.2.5",
+      "url": "https://mohamed-elkashif.github.io/downloads/ghars-1.2.5.apk",
+      "sha256": "1edd8d3412496f70d95372bbe0f093dcd777dd52d0eeab668dbab258b9a17876",
       "package": "com.mohamedelkashif.ghars",
       "notes": "تطبيق غرس — المساعد الزراعي."
     },
