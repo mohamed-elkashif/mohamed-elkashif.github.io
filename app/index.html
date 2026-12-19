@@ -424,9 +424,9 @@ body::after{content:"";position:absolute;top:560px;bottom:0;left:0;right:0;point
 /* هيرو: ملصق الهوية بعرض الصفحة كله، يتبدل مع الوضع */
 .hero{padding-top:0;overflow:visible}
 .heroCard{position:relative;width:auto;height:0;padding-bottom:124.7%;margin:0 -16px;overflow:hidden;background:none;box-shadow:none;border-radius:0;display:block}
-.heroCard::before{content:"";position:absolute;inset:0;background:url("identity-light-hd.webp") center top/cover no-repeat;
+.heroCard::before{content:"";position:absolute;inset:0;background:url("identity-light-hero.webp") center top/cover no-repeat;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 90%,transparent 100%)}
-[data-theme="dark"] .heroCard::before{background-image:url("identity-dark-hd.webp")}
+[data-theme="dark"] .heroCard::before{background-image:url("identity-dark-hero.webp")}
 .heroCard>*{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;margin:0!important;padding:0!important}
 .hero .kicker{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink-2);letter-spacing:.22em;margin-top:6px}
 .hero .kicker::before,.hero .kicker::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
@@ -444,6 +444,19 @@ body::after{content:"";position:absolute;top:560px;bottom:0;left:0;right:0;point
 .gh h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:46px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
 .tile .tl,.gh .gl,.row .ri,.p-ico{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--streak) 60%,transparent),0 4px 10px -6px var(--shade-c)}
 .tabbar{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--streak) 50%,transparent),0 -14px 30px -18px var(--st1)}
+
+/* ===== الشعار كنص حي فوق الملصق ===== */
+.heroCard>.lz-slogan{position:absolute!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;clip-path:none!important;opacity:1!important;white-space:normal!important;margin:0!important;padding:0!important}
+.heroCard>.lz-slogan{inset-inline:0;top:59.6%;z-index:2;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  font-family:var(--head);font-weight:400;font-size:clamp(13.5px,4vw,16px);letter-spacing:.04em;line-height:1;
+  color:var(--gold);text-shadow:0 1px 2px color-mix(in srgb,var(--shade-c) 18%,transparent);
+  animation:lzSlog 7.5s ease-in-out infinite}
+.heroCard>.lz-slogan::before,.heroCard>.lz-slogan::after{content:"";width:clamp(30px,10vw,52px);height:1px;flex:0 0 auto;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 90%,transparent))}
+.heroCard>.lz-slogan::after{transform:scaleX(-1)}
+@keyframes lzSlog{0%,100%{opacity:.84}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.heroCard>.lz-slogan{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -470,6 +483,7 @@ body::after{content:"";position:absolute;top:560px;bottom:0;left:0;right:0;point
       <div class="shade"></div>
       <h1 class="wm" data-app-name>لمة زمان</h1>
       <div class="bar"></div>
+      <p class="lz-slogan" aria-label="شعار لمة زمان">زمان بيجمعنا تاني</p>
     </div>
     <p class="kicker">زمن التترات</p>
     <p class="lead">لمة على ماسبيرو زمان، وأفلام ومسلسلات الزمن الجميل، وفوازير رمضان، ونوادر الإذاعة — كلها من مصادر رسمية.</p>
