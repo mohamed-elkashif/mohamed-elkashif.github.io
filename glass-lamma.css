@@ -9,6 +9,7 @@ html:not([data-theme="dark"]) body{
     radial-gradient(52% 36% at -4% 8%, rgba(70,102,148,.44), transparent 68%),
     radial-gradient(72% 48% at 50% 104%, rgba(208,186,144,.62), transparent 74%),
     linear-gradient(180deg,#E6EDF6 0%, #C6D3E4 46%, #A8BACF 100%);
+  background-attachment:fixed;
 }
 
 :root{
