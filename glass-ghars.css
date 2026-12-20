@@ -1,0 +1,69 @@
+/* غَرْس — سكين زجاجي. يُحمّل بعد ستايل التطبيق، وبيغذّي متغيراته بدل ما يغطيها. */
+:root{
+  --card: color-mix(in srgb, #ffffff 76%, transparent);
+  --glass-line: color-mix(in srgb, #ffffff 62%, transparent);
+  --shadow: 0 1px 2px rgba(20, 67, 44, .05), 0 10px 28px rgba(20, 67, 44, .10);
+}
+html { background: #ccdac9; }
+
+/* خلفية أعمق: رمل أخضر + وهج ليموني فوق يمين + ضوء أخضر تحت */
+body {
+  background-color: #ccdac9;
+  background-image:
+    radial-gradient(680px 420px at 92% -6%, rgba(185, 183, 75, .52), transparent 62%),
+    radial-gradient(620px 420px at 4% 6%, rgba(120, 170, 120, .40), transparent 66%),
+    radial-gradient(920px 620px at 50% 112%, rgba(34, 43, 11, .20), transparent 70%),
+    linear-gradient(180deg, #dbe8cf 0%, #c4d6bd 44%, #a8c2a4 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* الأسطح: زجاج رقيق فوق الخلفية */
+.card, .crop-card, .plant-card, .mk-card, .ad-slot,
+.guide-card, .crop-head, .basics-head, .variety-card, .fruit-card,
+.quick-steps li, .exports-standard, .guide-footnote {
+  background: var(--card);
+  border-color: var(--glass-line);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+
+/* شريط الزائر */
+.guest-bar {
+  background: color-mix(in srgb, #ffffff 55%, transparent);
+  border-color: var(--glass-line);
+  box-shadow: 0 6px 18px rgba(20, 67, 44, .06);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+}
+
+/* بلاطات الرئيسية */
+.launcher-tile {
+  padding: 12px 6px;
+  border: 1px solid color-mix(in srgb, #ffffff 66%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, #ffffff 58%, transparent);
+  box-shadow: 0 8px 22px rgba(20, 67, 44, .08), inset 0 1px 0 rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.launcher-ic {
+  border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 6px 16px rgba(20, 67, 44, .12);
+}
+
+/* الشريط السفلي */
+.bottom-nav {
+  background: color-mix(in srgb, #ffffff 78%, transparent);
+  border-top: 1px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 -6px 24px rgba(20, 67, 44, .08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+/* عناصر تفاعلية: زجاج خفيف بدل الأبيض الصريح (الحالات النشطة بقت زي ما هي) */
+.tabs button, .region-chip, .home-nav a, input, select, textarea, .region-select {
+  background: color-mix(in srgb, #ffffff 84%, transparent);
+  border-color: var(--glass-line);
+}
