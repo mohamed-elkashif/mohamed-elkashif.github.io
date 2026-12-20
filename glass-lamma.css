@@ -1,0 +1,75 @@
+/* ===== سكين الزجاج — لمة زمان (فضي/جرافيت + ذهبي #C9A24B) =====
+   بيتركب بعد ستايلات الصفحة، فبيغلب على نفس الـspecificity. */
+
+/* --- خلفية أغنى: فضي متدرّج بلمسات ذهبية وصلب --- */
+body{
+  background-color:#EDEFF2;
+  background-image:
+    radial-gradient(54% 38% at 92% -2%, rgba(201,162,75,.28), transparent 70%),
+    radial-gradient(46% 32% at 2% 6%, rgba(142,149,158,.34), transparent 72%),
+    radial-gradient(66% 42% at 50% 102%, rgba(201,162,75,.18), transparent 70%),
+    linear-gradient(180deg,#FBFCFD 0%, #EEF0F3 52%, #E5E8ED 100%);
+  background-attachment:fixed;
+}
+
+/* --- الزجاج: كروت وبانلات --- */
+.row,.tile,.group,.player,.me,.sc,.getapp,.chip,.sheet,.lz-card{
+  background:linear-gradient(165deg, rgba(255,255,255,.74), rgba(255,255,255,.50));
+  border:1px solid rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 1px 2px rgba(52,56,63,.06), 0 18px 36px -26px rgba(52,56,63,.60);
+}
+.row .ri,.tile .tl,.gh .gl,.p-ico{
+  background:linear-gradient(145deg, rgba(255,255,255,.92), rgba(255,255,255,.62));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 6px 14px -10px rgba(52,56,63,.55);
+}
+.chip{box-shadow:0 1px 2px rgba(52,56,63,.05)}
+
+/* --- الشريط العلوي والسفلي: زجاج أصفى --- */
+.topbar{
+  background:rgba(250,251,252,.74);
+  border-bottom:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  box-shadow:0 10px 28px -26px rgba(52,56,63,.85);
+}
+.tabbar{
+  background:rgba(250,251,252,.82);
+  border-top:1px solid rgba(255,255,255,.85);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+}
+
+/* --- الوضع الليلي --- */
+:root[data-theme="dark"] body{
+  background-color:#1A1D22;
+  background-image:
+    radial-gradient(54% 38% at 92% -2%, rgba(201,162,75,.16), transparent 70%),
+    radial-gradient(46% 32% at 2% 6%, rgba(142,149,158,.14), transparent 72%),
+    radial-gradient(66% 42% at 50% 102%, rgba(201,162,75,.10), transparent 70%),
+    linear-gradient(180deg,#20242A 0%, #191C21 55%, #14171B 100%);
+}
+:root[data-theme="dark"] .row,
+:root[data-theme="dark"] .tile,
+:root[data-theme="dark"] .group,
+:root[data-theme="dark"] .player,
+:root[data-theme="dark"] .me,
+:root[data-theme="dark"] .sc,
+:root[data-theme="dark"] .getapp,
+:root[data-theme="dark"] .chip{
+  background:linear-gradient(165deg, rgba(255,255,255,.10), rgba(255,255,255,.045));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 36px -26px rgba(0,0,0,.9);
+}
+:root[data-theme="dark"] .row .ri,
+:root[data-theme="dark"] .tile .tl,
+:root[data-theme="dark"] .gh .gl,
+:root[data-theme="dark"] .p-ico{
+  background:linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 6px 14px -10px rgba(0,0,0,.9);
+}
+:root[data-theme="dark"] .topbar{background:rgba(26,29,34,.78);border-bottom-color:rgba(255,255,255,.10)}
+:root[data-theme="dark"] .tabbar{background:rgba(26,29,34,.84);border-top-color:rgba(255,255,255,.10)}
