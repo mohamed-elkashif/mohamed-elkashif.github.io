@@ -5,10 +5,10 @@
 body{
   background-color:#EDEFF2;
   background-image:
-    radial-gradient(54% 38% at 92% -2%, rgba(201,162,75,.34), transparent 70%),
-    radial-gradient(46% 32% at 2% 6%, rgba(142,149,158,.40), transparent 72%),
+    radial-gradient(54% 38% at 92% -2%, rgba(201,162,75,.40), transparent 70%),
+    radial-gradient(46% 32% at 2% 6%, rgba(142,149,158,.45), transparent 72%),
     radial-gradient(66% 42% at 50% 102%, rgba(201,162,75,.18), transparent 70%),
-    linear-gradient(180deg,#F7F9FB 0%, #E6EAEF 50%, #DDE2E9 100%);
+    linear-gradient(180deg,#F4F7FA 0%, #DFE5EC 50%, #CFD8E3 100%);
   background-attachment:fixed;
 }
 
