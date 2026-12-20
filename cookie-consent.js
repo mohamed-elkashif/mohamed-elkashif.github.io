@@ -2,7 +2,7 @@
    طريقة الاستخدام:
      <script src="/cookie-consent.js" data-policy="/privacy.html" data-theme="cream" defer></script>
    خيارات السكربت:
-     data-theme  = cream | green | navy   (ألوان البانر)
+     data-theme  = silver | green | navy   (ألوان البانر؛ silver هو الافتراضي، و«cream» اسم قديم بقى بياخد نفس ألوان الفضي/الأسود)
      data-policy = مسار صفحة سياسة الخصوصية (لو مش موجود، بيبقى privacy.html جنب السكربت)
      data-footer = "1" لو عايز شريط صغير في آخر الصفحة فيه لينكات الخصوصية وإعدادات الكوكيز
    اللي بيتحفظ: مفتاح واحد اسمه mk-consent-v1 في التخزين المحلي (مش كوكي).
@@ -20,7 +20,7 @@
       if ((all[i].src || '').indexOf('cookie-consent') > -1) { me = all[i]; break; }
     }
   }
-  var themeName = (me && me.getAttribute('data-theme')) || 'cream';
+  var themeName = (me && me.getAttribute('data-theme')) || 'silver';
   var policy = (me && me.getAttribute('data-policy')) || '';
   if (!policy) {
     try { policy = new URL('privacy.html', (me && me.src) || location.href).href; }
@@ -28,15 +28,20 @@
   }
   var footerMode = (me && me.getAttribute('data-footer')) || '';
 
+  /* الفضي/الأسود — هوية محمد الكاشف الجديدة (أسود وفضي، ولمسة ذهبية في الأكسنت) */
+  var SILVER = { bg: '#0E0F11', ink: '#EDEFF2', muted: '#A3A7AD', accent: '#C9CDD3', line: '#2B2E33', on: '#0E0F11',
+    font: "'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" };
+
   var THEMES = {
-    cream: { bg: '#FBFAF3', ink: '#1E3A1B', muted: '#6C7561', accent: '#32551F', line: '#D7D1C5', on: '#F6F3E8',
-      font: "'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" },
+    silver: SILVER,
+    /* «cream» اسم قديم — سايبينه شغال بس بقى بياخد ألوان الفضي/الأسود عشان الصفحات القديمة تتحدث مع نفسها */
+    cream: SILVER,
     green: { bg: '#F7FAF3', ink: '#17301F', muted: '#5C6B5A', accent: '#2E6B43', line: '#CBD8C8', on: '#F7FBF4',
       font: "'Noto Kufi Arabic','PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" },
     navy: { bg: '#16233a', ink: '#f4eee2', muted: '#9fb0c9', accent: '#d8b25a', line: '#2b3d5c', on: '#1a1206',
       font: "'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif" }
   };
-  var T = THEMES[themeName] || THEMES.cream;
+  var T = THEMES[themeName] || THEMES.silver;
 
   /* ---------- التخزين ---------- */
   function read() {
