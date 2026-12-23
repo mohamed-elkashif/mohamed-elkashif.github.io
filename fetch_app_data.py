@@ -4,20 +4,30 @@
 بيجيبهم من RSS بتاع Google News (مجاني، من غير أي مفتاح) ويكتبهم في
 app/good-news.json و app/sports.json. الـ workflow بيشغّله كل ساعة.
 """
-import json, re, sys, urllib.request, urllib.parse
+import json, re, sys, time, urllib.request, urllib.parse, urllib.error
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"}
 NOW = datetime.now(timezone.utc)
+SOURCE_FAILS = 0
 
 
 def gnews(q, days=2):
     url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:%dd" % days)
            + "&hl=ar&gl=EG&ceid=EG:ar")
-    req = urllib.request.Request(url, headers=UA)
-    root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+    root = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+            break
+        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+            code = getattr(e, "code", None)
+            if (code is not None and code not in (429, 500, 502, 503, 504)) or attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
     out = []
     for it in root.iter("item"):
         t = (it.findtext("title") or "").strip()
@@ -142,13 +152,17 @@ def news_score(t):
 
 
 def good_news():
+    global SOURCE_FAILS
     seen, seen_tokens, items = set(), [], []
     for q in NEWS_QUERIES:
         try:
             rows = gnews(q, 3)
         except Exception as e:
             print("news query failed", q, e, file=sys.stderr)
+            if isinstance(e, (urllib.error.HTTPError, urllib.error.URLError)):
+                SOURCE_FAILS += 1
             continue
+        time.sleep(2)
         for r in rows:
             t = r["title"]
             if t in seen or any(b in t for b in BAD):
@@ -197,13 +211,17 @@ STRONG = ['يفوز', 'فاز', 'هزم', 'يهزم', 'يتعادل', 'تعاد�
 
 
 def sport():
+    global SOURCE_FAILS
     seen, seen_tokens, items = set(), [], []
     for q in SPORT_QUERIES:
         try:
             rows = gnews(q, 2)
         except Exception as e:
             print("sport query failed", q, e, file=sys.stderr)
+            if isinstance(e, (urllib.error.HTTPError, urllib.error.URLError)):
+                SOURCE_FAILS += 1
             continue
+        time.sleep(2)
         for r in rows:
             t = r["title"]
             if t in seen or any(b in t for b in BAD_SPORT):
@@ -243,4 +261,7 @@ if news:
 if sp:
     write("app/sports.json", sp)
 if not news and not sp:
+    if SOURCE_FAILS:
+        print("WARNING: news source unavailable (%d failed queries) - keeping the previous feeds" % SOURCE_FAILS)
+        sys.exit(0)
     sys.exit("no items")
