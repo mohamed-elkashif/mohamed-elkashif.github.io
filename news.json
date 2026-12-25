@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:28:25Z",
+ "updated": "2026-12-25T13:51:44Z",
  "items": [
   {
    "title": "الفيضة الكبيرة والكرم والحسوم.. أشد نوات الإسكندرية في شتاء 2027",
@@ -50,12 +50,6 @@
    "date": "2026-12-25T09:20:00Z"
   },
   {
-   "title": "أسعار الخضراوات والفاكهة اليوم الجمعة 25 ديسمبر في أسواق الإسكندرية",
-   "source": "بوابة الأهرام",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1WSkxkTjhkVHFncDlBb0pQMkZlTUhFRDFoelQ2WlczSnZKVzg3WWxQWVZ1amI4dDV4NnNxSWstVG9sOUxpbkhXMnIyX3BaUW42S0ZIaVFR?oc=5",
-   "date": "2026-12-25T09:10:00Z"
-  },
-  {
    "title": "طقس الإسكندرية اليوم| انخفاض كبير في درجات الحرارة وفرص لأمطار خفيفة",
    "source": "بوابة الأهرام",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBJVHIzNHFtWlpNME1lYTFucFh1U0tpQkpyUnBKRjRlcV85UnUwZ0gxNm5ZSGxxYkd1N2t3alk1V09qSjRzemF2dTNfdmRlV0dKRnN4Q2d3?oc=5",
@@ -72,6 +66,12 @@
    "source": "المصري اليوم",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB2Tk1ZU3E1WkFmWTBtM09uOXlRVGNUel9kZHI0QVlmSGE2T0pzTDdzWTZkT0g5RHlsRzV2RTBRM2ptZHFUQVdmdjNSU2duNzk3cWRMV0hGTXNIMHdqNG93?oc=5",
    "date": "2026-12-25T08:00:00Z"
+  },
+  {
+   "title": "حملة مرورية ليلية بسيدي بشر في الإسكندرية استجابة لشكاوى المواطنين",
+   "source": "بوابة الشروق",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVXJTbTdMaU5FU3Z0U1hSVGRmdXZuRGJnaEU0RmdEeldLLVVxM3R1R29hMThna01oN0RIdmFnbUJTTU1wc1ZDM0lYMXJLU1FQUkVQMk9wVzhIRFRrWlM0bVhILURENGRZd3RqUnNVcHVvWU90Vkx3R3UzVzYyeFF5MFJpVFVKc3JtOWttMGxHNGw3QVg5cHllcXUzeHFoUEwyNVF3eWtnQQ?oc=5",
+   "date": "2026-12-25T03:28:31Z"
   },
   {
    "title": "مواعيد قطارات «الإسكندرية ـ القاهرة» اليوم الجمعة 25 ديسمبر 2026",
@@ -110,16 +110,16 @@
    "date": "2026-12-24T21:56:00Z"
   },
   {
-   "title": "انطلاق قداس عيد الميلاد المجيد بكاتدرائية القيامة للأقباط الكاثوليك في الإسكندرية (صور)",
-   "source": "المصري اليوم",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9sSVExMEdSVnhnbmt2cUxuZ0pleGh6U1FXVHY5V0NwRHMzSDdvY1NVd19kYVhfd0QzS2tSQlNVR09fQnlQVUZMSk8wRUlPZUVXcnBxTWxKeURkZ1JIYnVn?oc=5",
-   "date": "2026-12-24T21:43:00Z"
-  },
-  {
    "title": "بطريرك الإسكندرية للأقباط الكاثوليك يترأس قداس عيد الميلاد",
    "source": "بوابة الأهرام",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LZ2M1OWNldkhrdlBENlVQdmc5VDh0bC1FTmxsRC1qSDdGVE5HVUl0RGtIMnhuZF9NX2hpWjhlcWpqYS0tNWZBbmU1VVFUTEtqVmdKSEJn?oc=5",
    "date": "2026-12-24T20:28:00Z"
+  },
+  {
+   "title": "جدول نوات الشتاء 2027 في الإسكندرية",
+   "source": "المصري اليوم",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBHOVpUOW5NWFoxRURKc05KQUpzekNIRUdKYThFRlEyOUNpS2dqZXJoQXNyM3V4N3lSM25kZzFIaUxEQXFTQjRrSTRiQ1RaX0tZWk1LUjQxU2xrVy1WLVNR?oc=5",
+   "date": "2026-12-24T20:20:00Z"
   }
  ]
 }
