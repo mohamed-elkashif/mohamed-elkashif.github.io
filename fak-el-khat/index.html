@@ -40,11 +40,11 @@ body{
   line-height:1.85;
   color:var(--ink);
   background:
-    radial-gradient(circle at 12% 4%, rgba(245,163,0,.30) 0, rgba(245,163,0,0) 42%),
-    radial-gradient(circle at 88% 10%, rgba(214,43,87,.22) 0, rgba(214,43,87,0) 40%),
-    radial-gradient(circle at 82% 62%, rgba(14,124,140,.20) 0, rgba(14,124,140,0) 45%),
-    radial-gradient(circle at 8% 78%, rgba(91,63,160,.18) 0, rgba(91,63,160,0) 45%),
-    var(--cream);
+    radial-gradient(circle at 8% -6%, #FFDF9E 0, rgba(255,223,158,0) 46%),
+    radial-gradient(circle at 96% 2%, #FFC2D2 0, rgba(255,194,210,0) 44%),
+    radial-gradient(circle at 92% 58%, #B7E6EF 0, rgba(183,230,239,0) 46%),
+    radial-gradient(circle at 4% 74%, #D6C6F5 0, rgba(214,198,245,0) 46%),
+    linear-gradient(180deg, #FFF3DE 0%, #FFEFE3 55%, #FDF1E4 100%);
   background-attachment:fixed;
 }
 .wrap{max-width:760px;margin:0 auto;padding:clamp(22px,5vw,44px) clamp(16px,4.5vw,28px) 0}
@@ -56,15 +56,28 @@ body{
   font-size:clamp(15px,3.6vw,17px);font-weight:700;letter-spacing:.02em;
 }
 h1.title{
-  font-family:"AmiriDisplay","Tajawal",serif;
+  font-family:"Tajawal",system-ui,sans-serif;
   font-weight:700;
-  font-size:clamp(3.6rem,19vw,6.4rem);
-  line-height:1.05;
-  margin:.06em 0 .12em;
+  font-size:clamp(3.2rem,16vw,5.6rem);
+  line-height:1.08;
+  letter-spacing:-.01em;
+  margin:.04em 0 .18em;
   color:var(--ink);
-  text-shadow:0 3px 0 rgba(255,255,255,.75), 0 10px 26px rgba(43,27,74,.16);
+  text-shadow:0 3px 0 rgba(255,255,255,.8), 0 12px 26px rgba(43,27,74,.18);
 }
-h1.title .tint{color:var(--coral)}
+h1.title .tint{
+  color:var(--coral);
+  position:relative;
+  display:inline-block;
+}
+h1.title .tint::after{
+  content:"";
+  position:absolute;inset-inline:2%;inset-block-end:.06em;
+  height:.16em;border-radius:99px;
+  background:linear-gradient(90deg,var(--sun),var(--coral),var(--grape));
+  opacity:.85;
+  z-index:-1;
+}
 .lede{
   margin:0 auto;max-width:34ch;
   font-size:clamp(18px,4.5vw,21px);
@@ -92,9 +105,9 @@ h1.title .tint{color:var(--coral)}
   display:flex;gap:16px;align-items:flex-start;
   padding:clamp(18px,4.2vw,24px);
   border-radius:24px;
-  background:#fff;
-  border:3px solid var(--accent-soft);
-  box-shadow:0 10px 24px rgba(43,27,74,.10);
+  background:var(--accent-soft);
+  border:3px solid var(--accent);
+  box-shadow:0 12px 26px rgba(43,27,74,.13);
   overflow:hidden;
 }
 .book::before{
@@ -108,8 +121,9 @@ h1.title .tint{color:var(--coral)}
   display:grid;place-items:center;
   font-weight:700;font-size:clamp(22px,5.4vw,26px);
   line-height:1;
-  box-shadow:0 6px 14px rgba(43,27,74,.18);
+  box-shadow:0 6px 14px rgba(43,27,74,.20);
 }
+.book.b1 .num{color:#3A2600}
 .book h2{
   margin:0;
   font-size:clamp(24px,6vw,29px);
@@ -124,15 +138,16 @@ h1.title .tint{color:var(--coral)}
 }
 .age{
   display:inline-block;margin-top:10px;
-  padding:6px 14px;border-radius:999px;
-  background:var(--accent-soft);color:var(--ink);
+  padding:6px 15px;border-radius:999px;
+  background:#fff;color:var(--ink);
   font-size:clamp(15px,3.7vw,17px);font-weight:700;
   border:2px solid var(--accent);
+  box-shadow:0 3px 0 rgba(43,27,74,.10);
 }
-.book.b1{--accent:var(--sun);--accent-soft:var(--sun-soft)}
-.book.b2{--accent:var(--sea);--accent-soft:var(--sea-soft)}
-.book.b3{--accent:var(--coral);--accent-soft:var(--coral-soft)}
-.book.b4{--accent:var(--grape);--accent-soft:var(--grape-soft)}
+.book.b1{--accent:var(--sun);--accent-soft:#FFF3D2}
+.book.b2{--accent:var(--sea);--accent-soft:#E1F6F9}
+.book.b3{--accent:var(--coral);--accent-soft:#FFE7EE}
+.book.b4{--accent:var(--grape);--accent-soft:#F1EAFD}
 
 .cta-wrap{
   margin:clamp(30px,7vw,44px) 0 clamp(34px,7vw,50px);
