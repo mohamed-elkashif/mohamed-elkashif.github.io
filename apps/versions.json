@@ -1,52 +1,52 @@
 {
-  "apps": {
-    "ghars": {
-      "versionCode": 9,
-      "versionName": "1.3.0",
-      "url": "https://mohamed-elkashif.github.io/downloads/ghars-1.3.0.apk",
-      "sha256": "9c0d5ff550cd2ef16682c025fe15a1440d21c8b01d12433fc99765e3b724702f",
-      "package": "com.mohamedelkashif.ghars",
-      "notes": "تطبيق غرس — المساعد الزراعي."
-    },
-    "mklinv": {
-      "versionCode": 25,
-      "versionName": "1.24",
-      "url": "https://mohamed-elkashif.github.io/downloads/1-PDF2Word-1.24.apk",
-      "sha256": "e86c5dc71bbe79ca834fa4e6fc9d7046e909f0f4f1b84aa21d705083e52f00eb",
-      "package": "com.mkashif.pdf2word",
-      "notes": "محول PDF إلى Word. تحقق أمني قبل التثبيت: الحزمة والتوقيع ورقم النسخة والبصمة."
-    },
-    "nabd": {
-      "versionCode": 16,
-      "versionName": "0.7.7",
-      "url": "https://mohamed-elkashif.github.io/downloads/Nabd-0.7.7.apk",
-      "sha256": "52b2ed447d53c686a21979b252147272f87c4909a1692a59abe0ccebf1eda245",
-      "package": "com.sawt.local",
-      "notes": "تطبيق نبض — مشغل موسيقى (نسخة تجريبية)."
-    },
-    "mklwifi": {
-      "versionCode": 19,
-      "versionName": "0.4.4",
-      "url": "https://mohamed-elkashif.github.io/apps/5-mklwifi-0.4.4.apk",
-      "sha256": "a4a4c207cf32130d0940bddd78e023fbcf99b0ae3f41ef3d9f11e82c7833cd2d",
-      "package": "net.kashif.kashifnet",
-      "notes": "تطبيق كاشف نت (MKL WiFi)."
-    },
-    "lemma": {
-      "versionCode": 3,
-      "versionName": "1.2.0",
-      "url": "https://mohamed-elkashif.github.io/downloads/lammet-zaman-1.2.0.apk",
-      "sha256": "ab20912ba69a4841241c5c2004039b1341689acf319d26a06f69bbc789b1bd6b",
-      "package": "com.mohamedelkashif.lamatzaman",
-      "notes": "تطبيق لمة زمان."
-    },
-    "mishkat": {
-      "versionCode": 10,
-      "versionName": "1.0.9",
-      "url": "https://mohamed-elkashif.github.io/apps/riwaq-alkashef.apk",
-      "sha256": "ebd85984560949bc2c596fd8e935c85c825d0a63b09540788e0a5dcbe42ccb1f",
-      "package": "com.mohamedelkashif.mishkat",
-      "notes": "تطبيق رواق الكاشف."
-    }
+ "apps": {
+  "ghars": {
+   "versionCode": 9,
+   "versionName": "1.3.0",
+   "url": "https://mohamed-elkashif.github.io/downloads/ghars-1.3.0.apk",
+   "sha256": "9c0d5ff550cd2ef16682c025fe15a1440d21c8b01d12433fc99765e3b724702f",
+   "package": "com.mohamedelkashif.ghars",
+   "notes": "تطبيق غرس — المساعد الزراعي."
+  },
+  "mklinv": {
+   "versionCode": 26,
+   "versionName": "1.25",
+   "url": "https://mohamed-elkashif.github.io/downloads/1-PDF2Word-1.25.apk",
+   "sha256": "2619480a5b1d1c3ebd1fc62902407a4da267422e3bd5a01538d4325b71d20e4e",
+   "package": "com.mkashif.pdf2word",
+   "notes": "محول PDF إلى Word. تحقق أمني قبل التثبيت: الحزمة والتوقيع ورقم النسخة والبصمة. ولو التثبيت التلقائي مش متاح، الزرار بيحوّلك لرابط التنزيل."
+  },
+  "nabd": {
+   "versionCode": 16,
+   "versionName": "0.7.7",
+   "url": "https://mohamed-elkashif.github.io/downloads/Nabd-0.7.7.apk",
+   "sha256": "52b2ed447d53c686a21979b252147272f87c4909a1692a59abe0ccebf1eda245",
+   "package": "com.sawt.local",
+   "notes": "تطبيق نبض — مشغل موسيقى (نسخة تجريبية)."
+  },
+  "mklwifi": {
+   "versionCode": 19,
+   "versionName": "0.4.4",
+   "url": "https://mohamed-elkashif.github.io/apps/5-mklwifi-0.4.4.apk",
+   "sha256": "a4a4c207cf32130d0940bddd78e023fbcf99b0ae3f41ef3d9f11e82c7833cd2d",
+   "package": "net.kashif.kashifnet",
+   "notes": "تطبيق كاشف نت (MKL WiFi)."
+  },
+  "lemma": {
+   "versionCode": 3,
+   "versionName": "1.2.0",
+   "url": "https://mohamed-elkashif.github.io/downloads/lammet-zaman-1.2.0.apk",
+   "sha256": "ab20912ba69a4841241c5c2004039b1341689acf319d26a06f69bbc789b1bd6b",
+   "package": "com.mohamedelkashif.lamatzaman",
+   "notes": "تطبيق لمة زمان."
+  },
+  "mishkat": {
+   "versionCode": 10,
+   "versionName": "1.0.9",
+   "url": "https://mohamed-elkashif.github.io/apps/riwaq-alkashef.apk",
+   "sha256": "ebd85984560949bc2c596fd8e935c85c825d0a63b09540788e0a5dcbe42ccb1f",
+   "package": "com.mohamedelkashif.mishkat",
+   "notes": "تطبيق رواق الكاشف."
   }
+ }
 }
