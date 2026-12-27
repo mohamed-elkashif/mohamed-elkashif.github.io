@@ -9,10 +9,10 @@
    "notes": "تطبيق غرس — المساعد الزراعي."
   },
   "mklinv": {
-   "versionCode": 26,
-   "versionName": "1.25",
-   "url": "https://mohamed-elkashif.github.io/downloads/1-PDF2Word-1.25.apk",
-   "sha256": "2619480a5b1d1c3ebd1fc62902407a4da267422e3bd5a01538d4325b71d20e4e",
+   "versionCode": 27,
+   "versionName": "1.26",
+   "url": "https://mohamed-elkashif.github.io/downloads/1-PDF2Word-1.26.apk",
+   "sha256": "e3f05f4f62cf8bf10ddc316270077f0771853abdcfce645e816dc7432a1565d9",
    "package": "com.mkashif.pdf2word",
    "notes": "محول PDF إلى Word. تحقق أمني قبل التثبيت: الحزمة والتوقيع ورقم النسخة والبصمة. ولو التثبيت التلقائي مش متاح، الزرار بيحوّلك لرابط التنزيل."
   },
