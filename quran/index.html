@@ -9,30 +9,39 @@
 <style>
 @font-face{font-family:'PlexAr';src:url('../plex-400.woff2') format('woff2');font-weight:400;font-display:swap}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:#132512;color:#F6F3E8;font-family:'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-display:flex;align-items:center;justify-content:center;padding:24px}
-.card{width:100%;max-width:380px;text-align:center}
-h1{font-size:1.15rem;margin:0 0 6px;font-weight:700}
-p.sub{margin:0 0 22px;font-size:.9rem;color:#B9C6AE;line-height:1.9}
-input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #2C3F27;background:transparent;color:#F6F3E8;
-font-family:inherit;font-size:1rem;text-align:center;outline:none}
-input:focus{border-color:#A4D023}
-button{width:100%;margin-top:12px;padding:14px 16px;border-radius:12px;border:1px solid #A4D023;background:#A4D023;
-color:#132512;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
-button:active{opacity:.9}
-.err{margin:12px 0 0;font-size:.85rem;color:#E0574C;min-height:20px}
-.note{margin:26px 0 0;font-size:.72rem;color:#B9C6AE;opacity:.75}
+html{min-height:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#132512;color:#F6F3E8;
+font-family:'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+padding:clamp(18px,5vw,34px);overflow-x:hidden}
+form.card{width:100%;max-width:380px;margin:0 auto;text-align:center}
+.brand{display:block;width:clamp(146px,42vw,186px);height:auto;margin:0 auto clamp(14px,4vw,20px);
+background:transparent;border:0;padding:0}
+h1{font-size:clamp(1.02rem,4.2vw,1.22rem);line-height:1.5;margin:0 0 8px;font-weight:700;letter-spacing:0}
+p.sub{margin:0 auto clamp(16px,4.4vw,22px);font-size:clamp(.8rem,3.4vw,.9rem);line-height:1.85;
+color:#B9C6AE;max-width:30ch}
+input{display:block;width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid #2C3F27;
+background:rgba(255,255,255,.03);color:#F6F3E8;font-family:inherit;font-size:clamp(.92rem,3.5vw,.98rem);
+text-align:center;outline:none;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#8A9A80}
+input:focus{border-color:#C9A24A;background:rgba(201,162,74,.06)}
+button{display:block;width:100%;height:52px;margin-top:12px;padding:0 16px;border-radius:12px;
+border:1px solid rgba(201,162,74,.55);background:linear-gradient(180deg,#35603A,#27492C);
+color:#F6F3E8;font-family:inherit;font-size:clamp(.95rem,3.6vw,1rem);font-weight:700;cursor:pointer;
+letter-spacing:.2px}
+button:active{transform:translateY(1px);opacity:.95}
+.err{margin:12px 0 0;font-size:clamp(.78rem,3.2vw,.85rem);color:#E0574C;min-height:20px;line-height:1.7}
+@media (max-height:560px){body{justify-content:flex-start}}
 </style>
 </head>
 <body>
 <form class="card" id="f" autocomplete="off">
+  <img class="brand" src="../powered-by.webp" alt="Powered by محمد الكاشف" width="186" height="93">
   <h1>رواق الكاشف</h1>
   <p class="sub">الصفحة دي خاصة. اكتب كلمة السر عشان تفتحها.</p>
   <input id="p" type="password" inputmode="text" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر" required>
   <button type="submit">دخول</button>
   <p class="err" id="e" role="alert"></p>
-  <p class="note">هذه الصفحة خاصة.</p>
 </form>
 <script>
 (function(){
