@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رواق الكاشف — عدّاد الصلاة على النبي</title>
+<meta name="description" content="عدّاد بسيط للصلاة على النبي ﷺ: تلمس فيزيد العدد، والعدد محفوظ على جهازك. شغّال من غير نت ومن غير حساب.">
+<meta name="theme-color" content="#1E3A1B">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('qz_theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="icon" href="icon-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<style>
+@font-face{font-family:'PlexAr';src:url('../plex-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('../1-plex-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('../amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Amiri';src:url('../amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --paper:#F4F1E8; --surface:#FCFBF5;
+  --ink:#1E3A1B; --ink2:#32551F; --muted:#6C7561; --gold:#A8832F; --gold-l:#C9A24A;
+  --line:rgba(30,58,27,.12); --shadow:0 1px 2px rgba(30,58,27,.06),0 12px 30px -18px rgba(30,58,27,.35);
+  --bar:rgba(249,244,234,.88);
+  --bg1:#FBFAF2; --bg2:#F7F4EA; --bg3:#EFEBDF;
+  --body:'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --head:'Amiri',Georgia,serif;
+}
+html[data-theme=dark]{
+  --paper:#11150D; --surface:#1A2014;
+  --ink:#ECE7D6; --ink2:#C6D0B2; --muted:#98A088; --gold:#C9A24A; --gold-l:#D9B961;
+  --line:rgba(236,231,214,.13); --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -20px rgba(0,0,0,.8);
+  --bar:rgba(17,21,13,.9);
+  --bg1:#1A2113; --bg2:#13180E; --bg3:#0E120B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body);font-size:15px;line-height:1.7;color:var(--ink);
+  background:radial-gradient(120% 40% at 50% 0%,var(--bg1) 0%,rgba(255,249,236,0) 60%),
+             linear-gradient(180deg,var(--bg2) 0%,var(--paper) 40%,var(--bg3) 100%);
+  min-height:100vh;min-height:100dvh;
+  -webkit-text-size-adjust:100%;
+  display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.wrap{width:100%;max-width:520px;margin:0 auto;padding:0 16px;flex:1;display:flex;flex-direction:column}
+
+/* ===== topbar ===== */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background:var(--bar);backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(30,58,27,.08)}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-family:var(--head);font-size:21px;font-weight:700;letter-spacing:.2px}
+.brand span{font-size:10.5px;color:var(--muted)}
+.spacer{flex:1}
+.themebtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink2);flex:none}
+.themebtn svg{width:17px;height:17px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;box-shadow:var(--shadow)}
+.pill svg{width:14px;height:14px}
+
+/* ===== counter ===== */
+.dhikr{margin:auto 0 10px;border:1px solid var(--line);border-radius:26px;background:var(--surface);
+  box-shadow:var(--shadow);padding:20px 16px 16px;text-align:center;position:relative;overflow:hidden}
+.dhikr::before{content:"";position:absolute;inset:0 0 auto;height:120px;pointer-events:none;
+  background:radial-gradient(90% 100% at 50% 0%,rgba(201,162,74,.16),rgba(201,162,74,0) 70%)}
+.orn{position:relative;display:flex;justify-content:center;margin:0 0 6px}
+.orn svg{width:44px;height:44px;opacity:.85}
+.phrase{position:relative;font-family:var(--head);font-weight:700;color:var(--ink);
+  font-size:clamp(24px,7.6vw,32px);line-height:1.6;margin:0 0 14px;letter-spacing:0}
+.phrase b{color:var(--gold);font-weight:700}
+
+.tap{position:relative;display:block;width:100%;padding:14px 12px 10px;border-radius:22px;
+  border:1px solid rgba(201,162,74,.45);
+  background:linear-gradient(180deg,rgba(201,162,74,.10),rgba(201,162,74,.03));
+  transition:transform .09s ease,box-shadow .2s ease}
+.tap:active{transform:scale(.985)}
+html[data-theme=dark] .tap{background:linear-gradient(180deg,rgba(201,162,74,.14),rgba(201,162,74,.04))}
+.num{display:block;font-family:var(--body);font-weight:700;color:var(--ink);
+  font-size:clamp(64px,23vw,96px);line-height:1.1;font-variant-numeric:tabular-nums;
+  will-change:transform}
+.num.pop{animation:pop .3s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(1)}38%{transform:scale(1.11)}100%{transform:scale(1)}}
+.tap-hint{display:block;margin-top:2px;font-size:13px;color:var(--muted);letter-spacing:.2px}
+.ring{position:absolute;inset:0;border-radius:22px;border:1px solid var(--gold-l);opacity:0;pointer-events:none}
+.ring.go{animation:ring .55s ease-out}
+@keyframes ring{0%{opacity:.65;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+
+.today{position:relative;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.today b{font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;font-size:16px}
+.row{position:relative;display:flex;justify-content:center;margin-top:10px}
+.reset{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink2);font-size:14px;font-weight:700}
+.reset.armed{border-color:rgba(224,87,76,.55);color:#C64A3F}
+html[data-theme=dark] .reset.armed{color:#F08A80;border-color:rgba(240,138,128,.5)}
+.note{position:relative;margin:10px 0 0;font-size:12px;line-height:1.9;color:var(--muted)}
+
+/* ===== footer ===== */
+.foot{max-width:46rem;margin:auto auto 14px;padding:14px 9px 9px;text-align:center;
+  border:1px solid var(--line);border-radius:16px;background:transparent;width:100%}
+.foot-mark{display:flex;justify-content:center;margin:0 0 3px}
+.foot-mark img{height:auto;max-width:100%;display:block;filter:none}
+.foot-links{display:flex;justify-content:center;align-items:center;gap:clamp(1.5px,.55vw,3px);
+  white-space:nowrap;font-size:clamp(8px,2.8vw,12px);line-height:1.2;flex-wrap:wrap}
+.foot-links a{display:inline-flex;align-items:center;gap:2px;min-height:30px}
+.foot-links img{width:12px;height:12px;max-width:none;border-radius:4px;margin:0;filter:none}
+.foot-note{border-top:1px solid var(--line);padding-top:6px;margin:2px 0 0;line-height:1.65;font-size:10.5px;color:var(--muted)}
+.copyright-line{text-align:center;font-size:11.5px;opacity:.8;margin:8px 0 0}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><b>رواق الكاشف</b><span>ذكر · عدّاد</span></div>
+  <div class="spacer"></div>
+  <button class="themebtn" id="theme-btn" aria-label="الوضع الليلي">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3z"/></svg>
+  </button>
+  <a class="pill" href="index-5d9e71.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>
+    السور
+  </a>
+</header>
+
+<main class="wrap">
+
+  <section class="dhikr">
+    <div class="orn">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#C9A24A" stroke-width="1.3">
+        <circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="26"/>
+        <path d="M50 8v18M50 74v18M8 50h18M74 50h18M21 21l13 13M66 66l13 13M79 21 66 34M34 66 21 79"/>
+      </svg>
+    </div>
+    <p class="phrase">اللهم صل على سيدنا <b>محمد</b></p>
+
+    <button class="tap" id="tap" aria-label="سبّح: زوّد العدد واحد">
+      <span class="num" id="num">٠</span>
+      <span class="tap-hint">المس عشان تسبّح</span>
+      <span class="ring" id="ring" aria-hidden="true"></span>
+    </button>
+
+    <p class="today">إجمالي النهاردة <b id="today">٠</b></p>
+
+    <div class="row">
+      <button class="reset" id="reset">تصفير</button>
+    </div>
+
+    <p class="note">العدد محفوظ على جهازك، ومش بيرجع صفر لو قفلت الصفحة.<br>شغّال من غير نت ومن غير أي حساب.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-mark"><img src="../powered-by.webp" alt="POWERED BY محمد الكاشف" width="200" height="100"></div>
+    <div class="foot-links"><a href="index-5d9e71.html">السور</a><span aria-hidden="true">·</span><a href="privacy.html">سياسة الخصوصية</a><span aria-hidden="true">·</span><a href="../app/"><img src="icon-192.png" alt=""> لمة زمان</a><span aria-hidden="true">·</span><a href="../">الموقع</a></div>
+    <p class="copyright-line">© ٢٠٢٦ محمد الكاشف — جميع الحقوق محفوظة</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='rq_dhikr_v1';
+  var num=document.getElementById('num'),
+      todayEl=document.getElementById('today'),
+      tap=document.getElementById('tap'),
+      ring=document.getElementById('ring'),
+      reset=document.getElementById('reset'),
+      themeBtn=document.getElementById('theme-btn');
+
+  var state={total:0,today:0,day:''};
+
+  function dayKey(){
+    var d=new Date();
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  function load(){
+    try{
+      var r=JSON.parse(localStorage.getItem(KEY)||'{}');
+      if(typeof r.total==='number'&&isFinite(r.total)&&r.total>=0) state.total=Math.floor(r.total);
+      if(typeof r.today==='number'&&isFinite(r.today)&&r.today>=0) state.today=Math.floor(r.today);
+      if(typeof r.day==='string') state.day=r.day;
+    }catch(e){}
+    rollDay();
+  }
+  function rollDay(){
+    var k=dayKey();
+    if(state.day!==k){ state.day=k; state.today=0; save(); }
+  }
+  function fmt(n){ try{ return n.toLocaleString('ar-EG'); }catch(e){ return String(n); } }
+  function paint(){ num.textContent=fmt(state.total); todayEl.textContent=fmt(state.today); }
+  function buzz(ms){ if(navigator.vibrate){ try{ navigator.vibrate(ms); }catch(e){} } }
+
+  function bump(){
+    num.classList.remove('pop');
+    void num.offsetWidth;
+    num.classList.add('pop');
+    ring.classList.remove('go');
+    void ring.offsetWidth;
+    ring.classList.add('go');
+  }
+
+  function count(){
+    rollDay();
+    state.total++;
+    state.today++;
+    save();
+    paint();
+    bump();
+    buzz(8);
+  }
+
+  tap.addEventListener('click',count);
+
+  var armed=false,timer=null;
+  function disarm(){ armed=false; reset.classList.remove('armed'); reset.textContent='تصفير'; }
+  reset.addEventListener('click',function(){
+    if(!armed){
+      armed=true;
+      reset.classList.add('armed');
+      reset.textContent='متأكد؟ اضغط تاني';
+      clearTimeout(timer);
+      timer=setTimeout(disarm,4000);
+      return;
+    }
+    clearTimeout(timer);
+    disarm();
+    state.total=0; state.today=0; state.day=dayKey();
+    save(); paint(); buzz(14);
+  });
+
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden){ var before=state.today; rollDay(); if(before!==state.today) paint(); }
+  });
+
+  /* theme */
+  function syncThemeIcon(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    themeBtn.innerHTML = dark
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3z"/></svg>';
+  }
+  syncThemeIcon();
+  themeBtn.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('qz_theme',next); }catch(e){}
+    syncThemeIcon();
+  });
+
+  load();
+  paint();
+})();
+</script>
+</body>
+</html>
