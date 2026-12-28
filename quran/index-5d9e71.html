@@ -326,6 +326,8 @@ html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:
 .compact-footer-links a{display:inline-flex;align-items:center;gap:2px;min-height:30px}
 .compact-footer-links img{width:12px;height:12px;max-width:none;border-radius:4px;margin:0;filter:none}
 .compact-footer-note{border-top:1px solid var(--line,#d7d1c5);padding-top:6px;margin:2px 0 0;line-height:1.65;font-size:10.5px}
+.apkcard.dhikrcard{background:var(--surface);border-color:rgba(168,131,47,.26)}
+html[data-theme=dark] .apkcard.dhikrcard{background:var(--surface);border-color:rgba(201,162,74,.3)}
 </style>
 <link rel="stylesheet" href="../glass-rawaq.css?v=20261214b">
 </head>
@@ -374,6 +376,12 @@ html[data-theme=dark] .pbmark img{background:#F7F2E4;border-radius:12px;padding:
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="surah-filter" type="search" placeholder="دوّر على سورة…" autocomplete="off">
     </div>
+
+    <a class="apkcard dhikrcard" href="dhikr.html">
+      <span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span>
+      <span class="at"><b>اللهم صل على سيدنا محمد</b><small>عدّاد ذكر · العدد محفوظ على جهازك</small></span>
+      <span class="ag">افتح</span>
+    </a>
 
     <div class="sechead"><h2>السور</h2><small id="surah-count">١١٤ سورة</small></div>
     <div class="list" id="surah-list"></div>
