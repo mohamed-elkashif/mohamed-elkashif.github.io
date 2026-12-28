@@ -47,3 +47,12 @@ body::before{background:radial-gradient(ellipse 80% 50% at 50% 0, rgba(164,208,3
 html{scroll-padding-top:88px}
 .hero,.sec,section[id]{scroll-margin-top:88px}
 .hero .latin-name{color:#465A34}
+
+/* طبقة داخلية شبه مصمتة ورا منطقة النص بس (٢٨ ديسمبر): النقشة تفضل باينة في الحواف، والنص يبقى على خلفية هادية */
+.poem,.post,.video-box{position:relative}
+.poem::after,.post::after,.video-box::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:66%;
+  border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(18,32,12,0),rgba(18,32,12,.66) 30%,rgba(18,32,12,.86) 100%);
+}
+.poem>*,.post>*,.video-box>*{position:relative;z-index:1}
