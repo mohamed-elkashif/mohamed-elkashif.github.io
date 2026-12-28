@@ -13,8 +13,8 @@ html:not([data-theme="dark"]) body{
 }
 
 :root{
-  --glass:color-mix(in srgb,var(--surface) 74%,transparent);
-  --glass-2:color-mix(in srgb,var(--surface) 48%,transparent);
+  --glass:color-mix(in srgb,var(--surface) 60%,transparent);
+  --glass-2:color-mix(in srgb,var(--surface) 38%,transparent);
 }
 
 /* لمعة ذهبية رقيقة على حدود الزجاج */
@@ -31,3 +31,17 @@ html:not([data-theme="dark"]) body .tabbar{
 
 [data-theme="dark"] body .topbar{border-bottom-color:color-mix(in srgb,var(--gold) 30%,rgba(255,255,255,.12))}
 [data-theme="dark"] body .tabbar{border-top-color:color-mix(in srgb,var(--gold) 26%,rgba(255,255,255,.12))}
+
+/* درجة زجاج أعلى (٢٨ ديسمبر): blur واضح + لمعة على الحرف العلوي + حدود بلون التطبيق */
+body .tile,body .card,body .sheet{
+  -webkit-backdrop-filter:saturate(165%) blur(20px);
+  backdrop-filter:saturate(165%) blur(20px);
+}
+html:not([data-theme="dark"]) body .tile,html:not([data-theme="dark"]) body .card{
+  border:1px solid rgba(201,162,75,.22);
+  box-shadow:0 1px 2px rgba(52,56,63,.06),0 20px 40px -28px rgba(52,56,63,.55),inset 0 1px 0 rgba(255,255,255,.85);
+}
+html[data-theme="dark"] body .tile,html[data-theme="dark"] body .card{
+  border:1px solid rgba(201,162,75,.20);
+  box-shadow:0 1px 2px rgba(0,0,0,.45),0 20px 40px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);
+}
