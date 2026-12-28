@@ -2,9 +2,9 @@
    غيّر --brand / --brand-deep / --brand-soft / --accent / --on-brand بس، والباقي يمشي لوحده. */
 :root{
   --brand:#1E3A1B; --brand-deep:#16240F; --brand-soft:#2E5527; --accent:#A4D023; --on-brand:#F6F3E8;
-  --g-rgb:255,255,255; --g-alpha:.55; --g-border:rgba(255,255,255,.72);
+  --g-rgb:255,255,255; --g-alpha:.44; --g-border:rgba(30,58,27,.14);
   --g-shadow:0 1px 2px rgba(30,58,27,.07), 0 18px 40px -26px rgba(30,58,27,.55);
-  --g-blur:16px;
+  --g-blur:22px;
 }
 body{
   background-color:#F4F1E8;
@@ -17,27 +17,27 @@ body{
 }
 body::before{background:radial-gradient(ellipse 80% 50% at 50% 0, rgba(164,208,35,.16), transparent)}
 .nav{
-  background:rgba(250,247,238,.88);
+  background:rgba(250,247,238,.60);
   -webkit-backdrop-filter:saturate(170%) blur(18px);
   backdrop-filter:saturate(170%) blur(18px);
-  border-bottom:1px solid rgba(255,255,255,.70);
-  box-shadow:0 12px 30px -28px rgba(30,58,27,.7);
+  border-bottom:1px solid rgba(30,58,27,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 14px 32px -28px rgba(30,58,27,.75);
 }
 .nav nav a{background:var(--brand); color:var(--on-brand); box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
 .nav nav a:hover{background:var(--accent); color:var(--brand-deep)}
 .poem,.post,.video-box{
-  background:linear-gradient(165deg, rgba(30,58,27,.90), rgba(22,36,15,.88));
-  border:1px solid rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(14px) saturate(140%);
-  backdrop-filter:blur(14px) saturate(140%);
+  background:linear-gradient(165deg, rgba(30,58,27,.84), rgba(22,36,15,.82));
+  border:1px solid rgba(201,162,74,.24);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
   box-shadow:var(--g-shadow);
 }
-.post{background:linear-gradient(165deg, rgba(74,107,42,.90), rgba(52,80,30,.88))}
-.video-box{background:linear-gradient(165deg, rgba(50,85,31,.90), rgba(38,66,24,.88))}
+.post{background:linear-gradient(165deg, rgba(74,107,42,.84), rgba(52,80,30,.82))}
+.video-box{background:linear-gradient(165deg, rgba(50,85,31,.84), rgba(38,66,24,.82))}
 .hero .portrait{
-  background:rgba(255,255,255,.45);
-  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.80);
+  background:rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(20px) saturate(150%); backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(30,58,27,.12);
   box-shadow:var(--g-shadow);
 }
 .sec,footer{border-top-color:rgba(30,58,27,.12)}
