@@ -49,12 +49,12 @@
    "notes": "تطبيق رواق الكاشف."
   },
   "mklstyle": {
-   "versionCode": 17,
-   "versionName": "1.3.4",
+   "versionCode": 20,
+   "versionName": "1.3.7",
    "url": "https://mohamed-elkashif.github.io/downloads/mkl-style-latest.apk",
-   "sha256": "13d7240617d63a0750c5e91f88a1636eea2eedd829893c370dc5b6dfbaf6637a",
+   "sha256": "eeb03e9f55e21e98dd02ea0d3f4e5d93d0ca2bd81dc7bb3226a487d4ecc9e8b0",
    "package": "com.mkl.style",
-   "notes": "MKL STYLE — لانشر أندرويد بواجهة آيفون. ١.٣.٤: دوك زجاج ألمع وأيقونات أكبر، لمعة ضوء على كل أيقونة، مكتبة تطبيقات بليستة تصنيفات (اسم + سطر + عدد + سهم)، خيوط ضوء في الثيم الغامق، وودجت طقس بـOpen-Meteo بيطلب إذن الموقع لحظة إضافته."
+   "notes": "MKL STYLE — لانشر أندرويد بواجهة آيفون. ١.٣.٧: أرقام لاتينية، ودجتس في صف واحد (طقس + بطارية + تقويم)، ثيم غامق أسود عميق بخيوط ضوء، مكتبة تطبيقات بليستة تصنيفات، وودجت طقس بـOpen-Meteo بإذن الموقع."
   }
  }
 }
