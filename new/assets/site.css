@@ -174,7 +174,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.68);padding:46px 0 30px;mar
 
 /* ---------- صفحات مخصصة ---------- */
 .sc-box{background:var(--cream);border:1px solid var(--line);border-radius:26px;padding:18px;max-width:46rem;margin-inline:auto}
-.sc-box iframe{width:100%;border:0;border-radius:16px;display:block}
+.sc-box iframe{width:100%;max-width:520px;margin-inline:auto;border:0;border-radius:16px;display:block}
 .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:52rem;margin-inline:auto}
 .video-card{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center}
 .video-card h3{font-size:1.4rem;margin:0 0 8px}
