@@ -112,7 +112,7 @@
   try{document.getElementById('hijri').textContent='هجري: '+new Intl.DateTimeFormat('ar-EG-u-ca-islamic',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
   var parts=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(now).split('-');
   var y=+parts[0], m=+parts[1]-1, d=+parts[2];
-  var first=new Date(Date.UTC(y,m,1)), start=(first.getUTCDay()+6)%7, days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  var first=new Date(Date.UTC(y,m,1)), start=(first.getUTCDay()+1)%7, days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
   var dows=['س','ح','ن','ث','ر','خ','ج'], h='';
   dows.forEach(function(x){h+='<div class="dow">'+x+'</div>';});
   for(var i=0;i<start;i++) h+='<div></div>';
