@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنشورات | محمد الكاشف</title>
+<meta name="description" content="كل منشورات محمد الكاشف من فيسبوك، كل منشور في صفحة لوحده.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="محمد الكاشف">
+<meta property="og:title" content="المنشورات | محمد الكاشف">
+<meta property="og:description" content="كل منشورات محمد الكاشف من فيسبوك، كل منشور في صفحة لوحده.">
+<meta property="og:image" content="assets/covers/post-01.jpg">
+<meta name="theme-color" content="#06090d">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('kashif_theme_v1');if(t==='light')document.documentElement.setAttribute('data-theme','light');if(new URLSearchParams(location.search).get('fs')==='1.3')document.documentElement.dataset.fs='lg';}catch(e){}</script>
+
+</head>
+<body>
+<div class="ambient-layer" aria-hidden="true"><div class="orb orb-gold"></div><div class="orb orb-emerald"></div><div class="zellige-bg"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="topbar" id="topbar">
+  <div class="nav-shell">
+    <a href="index.html" class="logo" aria-label="محمد الكاشف — الرئيسية">
+      <span class="logo-mark" aria-hidden="true">ك</span>
+      <span>محمد الكاشف</span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي"><a href="posts.html" aria-current="page">المنشورات</a><a href="poems.html">القصايد</a><a href="soundcloud.html">ساوند كلاود</a><a href="video.html">الفيديو</a><a href="news.html">الأخبار</a><a href="about.html">عني</a></nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="bookmarksJumpBtn" title="المقالات المحفوظة" aria-label="المقالات المحفوظة">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="badge-dot" id="savedBadge">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="تبديل المظهر" aria-label="تبديل المظهر بين الليلي والورق الكريمي" aria-pressed="false">
+        <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="nav-cta" href="posts.html">أحدث المنشورات</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobileDrawer" aria-label="قائمة الجوال"><a href="posts.html" aria-current="page">المنشورات</a><a href="poems.html">القصايد</a><a href="soundcloud.html">ساوند كلاود</a><a href="video.html">الفيديو</a><a href="news.html">الأخبار</a><a href="about.html">عني</a></div>
+
+<main>
+  <div class="page-head ph-posts"><div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> ← المنشورات</div>
+    <h1>المنشورات</h1>
+    <p class="sub">من اللي بكتبه على فيسبوك: كلام من القلب، ونصايح، وحكايات من الأيام. كل منشور ليه صفحته ولينكه.</p>
+  </div></div>
+  <section class="sec sec-page" style="padding-top:0"><div class="wrap">
+    <div class="toolbar reveal">
+      <div class="filters" role="tablist" aria-label="تصفية المنشورات"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="كلام">كلام</button><button class="filter" data-filter="معرض الكتاب">معرض الكتاب</button><button class="filter" data-filter="مصر">مصر</button><button class="filter" data-filter="الأوبرا">الأوبرا</button><button class="filter" id="savedFilter" data-filter="saved">المحفوظات (<span id="savedFilterCount">0</span>)</button></div>
+      <label class="search-box" aria-label="ابحث في المنشورات">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="ابحث عن منشور أو كلمة…">
+      </label>
+    </div>
+    <div class="articles-grid" id="articlesGrid">
+<article class="card reveal" data-tone="1" data-cat="كلام" data-id="post-01" data-search="اللي بيعدّي الأيام #كلام">
+  <button class="bookmark-btn" data-bookmark="post-01" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-01.html"><img src="assets/covers/post-01.jpg" alt="اللي بيعدّي الأيام" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الجمعة ١ يناير ٢٠٢٧</span></div>
+    <h3><a href="post-01.html">اللي بيعدّي الأيام</a></h3>
+    <p>فيه فرق بين إنك عايش وإنك بتعدّي الأيام.…</p>
+    <div class="card-foot"><a class="read-more" href="post-01.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="2" data-cat="كلام" data-id="post-02" data-search="اللي بيحكي عن خططه قبل ما يبدأها #كلام">
+  <button class="bookmark-btn" data-bookmark="post-02" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-02.html"><img src="assets/covers/post-02.jpg" alt="اللي بيحكي عن خططه قبل ما يبدأها" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الجمعة ١ يناير ٢٠٢٧</span></div>
+    <h3><a href="post-02.html">اللي بيحكي عن خططه قبل ما يبدأها</a></h3>
+    <p>كل ما تقرر تعمل حاجة، بتحكيها لكل حد.…</p>
+    <div class="card-foot"><a class="read-more" href="post-02.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="3" data-cat="مصر" data-id="post-03" data-search="١ يناير مش إجازة رسمية في مصر #مصر">
+  <button class="bookmark-btn" data-bookmark="post-03" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-03.html"><img src="assets/covers/post-03.jpg" alt="١ يناير مش إجازة رسمية في مصر" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">مصر</span><span>الجمعة ١ يناير ٢٠٢٧</span></div>
+    <h3><a href="post-03.html">١ يناير مش إجازة رسمية في مصر</a></h3>
+    <p>١ يناير مش إجازة رسمية في مصر، النهاردة جمعة وخلاص.…</p>
+    <div class="card-foot"><a class="read-more" href="post-03.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="4" data-cat="كلام" data-id="post-04" data-search="اللي بيقفل السنة بحساب #كلام">
+  <button class="bookmark-btn" data-bookmark="post-04" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-04.html"><img src="assets/covers/post-04.jpg" alt="اللي بيقفل السنة بحساب" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الخميس ٣١ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-04.html">اللي بيقفل السنة بحساب</a></h3>
+    <p>قربت السنة تخلص، وبدأت تعمل جرد.…</p>
+    <div class="card-foot"><a class="read-more" href="post-04.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="5" data-cat="كلام" data-id="post-05" data-search="اللي بيفضل يحكي عن نجاحه القديم #كلام">
+  <button class="bookmark-btn" data-bookmark="post-05" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-05.html"><img src="assets/covers/post-05.jpg" alt="اللي بيفضل يحكي عن نجاحه القديم" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الخميس ٣١ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-05.html">اللي بيفضل يحكي عن نجاحه القديم</a></h3>
+    <p>بتفضل تحكي عن أيامك الحلوة اللي فاتت.…</p>
+    <div class="card-foot"><a class="read-more" href="post-05.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="6" data-cat="الأوبرا" data-id="post-06" data-search="الأوبرا بتودّع ٢٠٢٦ الليلة بحفلتين #الأوبرا">
+  <button class="bookmark-btn" data-bookmark="post-06" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-06.html"><img src="assets/covers/post-06.jpg" alt="الأوبرا بتودّع ٢٠٢٦ الليلة بحفلتين" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">الأوبرا</span><span>الخميس ٣١ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-06.html">الأوبرا بتودّع ٢٠٢٦ الليلة بحفلتين</a></h3>
+    <p>دار الأوبرا المصرية بتودّع ٢٠٢٦ الليلة بحفلتين في نفس الليلة.…</p>
+    <div class="card-foot"><a class="read-more" href="post-06.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="1" data-cat="كلام" data-id="post-07" data-search="اللي عنده ميزانين #كلام">
+  <button class="bookmark-btn" data-bookmark="post-07" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-07.html"><img src="assets/covers/post-07.jpg" alt="اللي عنده ميزانين" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الأربعاء ٣٠ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-07.html">اللي عنده ميزانين</a></h3>
+    <p>بنسامح نفسنا في الحاجة اللي بنعاتب عليها غيرنا.…</p>
+    <div class="card-foot"><a class="read-more" href="post-07.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="2" data-cat="كلام" data-id="post-08" data-search="اللي ما بقاش يفهم ولاده #كلام">
+  <button class="bookmark-btn" data-bookmark="post-08" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-08.html"><img src="assets/covers/post-08.jpg" alt="اللي ما بقاش يفهم ولاده" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الأربعاء ٣٠ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-08.html">اللي ما بقاش يفهم ولاده</a></h3>
+    <p>بتكلم ولادك وبتلاقي نفسك مش فاهم.…</p>
+    <div class="card-foot"><a class="read-more" href="post-08.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="3" data-cat="معارض" data-id="post-09" data-search="معرض حكايات السرايا الليلة #معارض">
+  <button class="bookmark-btn" data-bookmark="post-09" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-09.html"><img src="assets/covers/post-09.jpg" alt="معرض حكايات السرايا الليلة" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">معارض</span><span>الأربعاء ٣٠ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-09.html">معرض حكايات السرايا الليلة</a></h3>
+    <p>معرض «حكايات السرايا» بيفتح أبوابه الليلة في السادسة مساءً، في كرمة ابن هانئ داخل متحف أحمد شوقي بالجيزة.…</p>
+    <div class="card-foot"><a class="read-more" href="post-09.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="4" data-cat="كلام" data-id="post-10" data-search="اللي بيتغير ومحدش شايف #كلام">
+  <button class="bookmark-btn" data-bookmark="post-10" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-10.html"><img src="assets/covers/post-10.jpg" alt="اللي بيتغير ومحدش شايف" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الثلاثاء ٢٩ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-10.html">اللي بيتغير ومحدش شايف</a></h3>
+    <p>بتتغير كل يوم حاجة صغيرة، ومحدش لاحظ.…</p>
+    <div class="card-foot"><a class="read-more" href="post-10.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="5" data-cat="كلام" data-id="post-11" data-search="اللي بيقفل باب الأوضة الفاضية #كلام">
+  <button class="bookmark-btn" data-bookmark="post-11" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-11.html"><img src="assets/covers/post-11.jpg" alt="اللي بيقفل باب الأوضة الفاضية" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الثلاثاء ٢٩ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-11.html">اللي بيقفل باب الأوضة الفاضية</a></h3>
+    <p>العيال كبروا ومشوا، والأوضة بقت مرتبة على طول.…</p>
+    <div class="card-foot"><a class="read-more" href="post-11.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="6" data-cat="الإسكندرية" data-id="post-12" data-search="نوة عيد الميلاد على الإسكندرية #الإسكندرية">
+  <button class="bookmark-btn" data-bookmark="post-12" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-12.html"><img src="assets/covers/post-12.jpg" alt="نوة عيد الميلاد على الإسكندرية" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">الإسكندرية</span><span>الثلاثاء ٢٩ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-12.html">نوة عيد الميلاد على الإسكندرية</a></h3>
+    <p>نوة عيد الميلاد ضربت الإسكندرية، والأمطار لسه بتنزل على مناطق متفرقة.…</p>
+    <div class="card-foot"><a class="read-more" href="post-12.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="1" data-cat="كلام" data-id="post-13" data-search="اللي بيشرح نفسه لكل حد #كلام">
+  <button class="bookmark-btn" data-bookmark="post-13" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-13.html"><img src="assets/covers/post-13.jpg" alt="اللي بيشرح نفسه لكل حد" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الاثنين ٢٨ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-13.html">اللي بيشرح نفسه لكل حد</a></h3>
+    <p>بتشرح نفسك لناس مش فاهمينك، وبتبرر قراراتك لناس مش هيوافقوا عليك أصلاً.…</p>
+    <div class="card-foot"><a class="read-more" href="post-13.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="2" data-cat="كلام" data-id="post-14" data-search="اللي بيكسب الجدل ويخسر اللي قدامه #كلام">
+  <button class="bookmark-btn" data-bookmark="post-14" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-14.html"><img src="assets/covers/post-14.jpg" alt="اللي بيكسب الجدل ويخسر اللي قدامه" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>الاثنين ٢٨ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-14.html">اللي بيكسب الجدل ويخسر اللي قدامه</a></h3>
+    <p>كل مرة بتكسب الجدل، بتخسر حاجة صغيرة من اللي قدامك.…</p>
+    <div class="card-foot"><a class="read-more" href="post-14.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="3" data-cat="الدراسة" data-id="post-15" data-search="مواعيد امتحانات نصف العام وإجازة ٢٣ يناير #الدراسة">
+  <button class="bookmark-btn" data-bookmark="post-15" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-15.html"><img src="assets/covers/post-15.jpg" alt="مواعيد امتحانات نصف العام وإجازة ٢٣ يناير" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">الدراسة</span><span>الاثنين ٢٨ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-15.html">مواعيد امتحانات نصف العام وإجازة ٢٣ يناير</a></h3>
+    <p>مواعيد امتحانات نصف العام وإجازة آخر الترم الأول اتأكدت من جديد، والتواريخ دي تهم أي بيت فيه طالب.…</p>
+    <div class="card-foot"><a class="read-more" href="post-15.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="4" data-cat="كلام" data-id="post-16" data-search="اللي بيخاف يبان طيب #كلام">
+  <button class="bookmark-btn" data-bookmark="post-16" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-16.html"><img src="assets/covers/post-16.jpg" alt="اللي بيخاف يبان طيب" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>٢٧ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-16.html">اللي بيخاف يبان طيب</a></h3>
+    <p>خيرك بيخليك تحس إنك مكشوف.…</p>
+    <div class="card-foot"><a class="read-more" href="post-16.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="5" data-cat="كلام" data-id="post-17" data-search="اللي دايماً هو اللي بيبدأ #كلام">
+  <button class="bookmark-btn" data-bookmark="post-17" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-17.html"><img src="assets/covers/post-17.jpg" alt="اللي دايماً هو اللي بيبدأ" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>٢٧ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-17.html">اللي دايماً هو اللي بيبدأ</a></h3>
+    <p>دايماً انت اللي بتبدأ.…</p>
+    <div class="card-foot"><a class="read-more" href="post-17.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="6" data-cat="معرض الكتاب" data-id="post-18" data-search="موعد الدورة ٥٨ لمعرض الكتاب #معرض_الكتاب">
+  <button class="bookmark-btn" data-bookmark="post-18" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-18.html"><img src="assets/covers/post-18.jpg" alt="موعد الدورة ٥٨ لمعرض الكتاب" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">معرض الكتاب</span><span>٢٧ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-18.html">موعد الدورة ٥٨ لمعرض الكتاب</a></h3>
+    <p>الدورة ٥٨ من معرض القاهرة الدولي للكتاب موعدها اتحدد: من الأربعاء ٢٠ يناير لحد الثلاثاء ٢ فبراير ٢٠٢٧.…</p>
+    <div class="card-foot"><a class="read-more" href="post-18.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="1" data-cat="كلام" data-id="post-19" data-search="اللي بيسكت عن حقه #كلام">
+  <button class="bookmark-btn" data-bookmark="post-19" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-19.html"><img src="assets/covers/post-19.jpg" alt="اللي بيسكت عن حقه" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>٢٦ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-19.html">اللي بيسكت عن حقه</a></h3>
+    <p>سكت عن حقك عشان متعملش مشكلة.…</p>
+    <div class="card-foot"><a class="read-more" href="post-19.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="2" data-cat="كلام" data-id="post-20" data-search="اللي بيخدم عشان يحبوه #كلام">
+  <button class="bookmark-btn" data-bookmark="post-20" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-20.html"><img src="assets/covers/post-20.jpg" alt="اللي بيخدم عشان يحبوه" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>٢٦ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-20.html">اللي بيخدم عشان يحبوه</a></h3>
+    <p>بتخدم الناس كلهم.…</p>
+    <div class="card-foot"><a class="read-more" href="post-20.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="3" data-cat="رواية" data-id="post-21" data-search="أول دورة من جائزة السحار للرواية العربية #رواية">
+  <button class="bookmark-btn" data-bookmark="post-21" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-21.html"><img src="assets/covers/post-21.jpg" alt="أول دورة من جائزة السحار للرواية العربية" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">رواية</span><span>٢٦ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-21.html">أول دورة من جائزة السحار للرواية العربية</a></h3>
+    <p>امبارح اتسلّمت أول دورة من جائزة عبد الحميد جودة السحار للرواية العربية.…</p>
+    <div class="card-foot"><a class="read-more" href="post-21.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="4" data-cat="كلام" data-id="post-22" data-search="اللي مستني حد يفهمه من غير كلام #كلام">
+  <button class="bookmark-btn" data-bookmark="post-22" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-22.html"><img src="assets/covers/post-22.jpg" alt="اللي مستني حد يفهمه من غير كلام" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>٢٥ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-22.html">اللي مستني حد يفهمه من غير كلام</a></h3>
+    <p>فيه حاجة بنعملها كلنا: بنستنى اللي قدامنا يفهم لوحده.…</p>
+    <div class="card-foot"><a class="read-more" href="post-22.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="5" data-cat="كلام" data-id="post-23" data-search="اللي خايف يتغير #كلام">
+  <button class="bookmark-btn" data-bookmark="post-23" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-23.html"><img src="assets/covers/post-23.jpg" alt="اللي خايف يتغير" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">كلام</span><span>٢٥ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-23.html">اللي خايف يتغير</a></h3>
+    <p>بيخاف يتغير.…</p>
+    <div class="card-foot"><a class="read-more" href="post-23.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+<article class="card reveal" data-tone="6" data-cat="معرض الكتاب" data-id="post-24" data-search="جوائز معرض الكتاب مدّت لحد ٣١ ديسمبر #معرض_الكتاب">
+  <button class="bookmark-btn" data-bookmark="post-24" aria-pressed="false" aria-label="حفظ المقال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  <a class="card-media" href="post-24.html"><img src="assets/covers/post-24.jpg" alt="جوائز معرض الكتاب مدّت لحد ٣١ ديسمبر" loading="lazy" width="1200" height="750"></a>
+  <div class="card-body">
+    <div class="card-meta"><span class="cat-pill">معرض الكتاب</span><span>٢٥ ديسمبر ٢٠٢٦</span></div>
+    <h3><a href="post-24.html">جوائز معرض الكتاب مدّت لحد ٣١ ديسمبر</a></h3>
+    <p>لو كنت مجهّز كتاب ومحصلتش تقدّم، مفيش حاجة فاتت.…</p>
+    <div class="card-foot"><a class="read-more" href="post-24.html">اقرأ المقال <span>←</span></a></div>
+  </div>
+</article>
+      <div class="empty-state" id="emptyState"><b>مفيش نتايج</b>جرّب كلمة تانية، أو اختار «الكل».</div>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><img src="assets/img/powered-by.webp" alt="Powered by Mohamed Elkashif" width="560" height="280"></div>
+    <div class="foot-top">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">ك</span><span>محمد الكاشف</span></a>
+      <nav class="foot-links" aria-label="روابط التذييل"><a href="index.html">الرئيسية</a><a href="posts.html">المنشورات</a><a href="poems.html">القصايد</a><a href="soundcloud.html">ساوند كلاود</a><a href="video.html">الفيديو</a><a href="news.html">الأخبار</a><a href="about.html">عني</a></nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© ٢٠٢٧ محمد الكاشف — جميع الحقوق محفوظة. لا يجوز نقل القصايد والكتابات دون إذن.</span>
+      <span>صُنع بحب في الأقصر</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body></html>
