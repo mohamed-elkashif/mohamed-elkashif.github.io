@@ -185,6 +185,58 @@ main #about > h2{font-family:AboutAmiri,var(--display),serif;font-size:clamp(1.5
 #posts-list .post:nth-of-type(4n+3){--post-hi:#6e4e36;--post-lo:#3e2d26;--post-pattern:repeating-radial-gradient(ellipse at 0 0,transparent 0 25px,#ffedcf23 26px 27px,transparent 28px 50px)}
 #posts-list .post:nth-of-type(4n+4){--post-hi:#584f6c;--post-lo:#332b43;--post-pattern:linear-gradient(90deg,#f5eddb20 1px,transparent 1px) 0 0 / 24px 24px,linear-gradient(#f5eddb20 1px,transparent 1px) 0 0 / 24px 24px}
 #posts-list .post :is(h3,p){overflow-wrap:anywhere}
+/* ===== أشكال البوستات — ٣ شخصيات مختلفة (١ يناير ٢٠٢٧) ===== */
+#posts-list .post{position:relative;overflow:hidden;border:0;padding:0;border-radius:1.1rem;isolation:isolate;box-shadow:0 18px 40px -30px rgba(10,25,15,.9)}
+#posts-list .post .sk-deco{position:absolute;inset:0;z-index:0;pointer-events:none}
+#posts-list .post .sk-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+#posts-list .post .sk-wm{position:absolute;bottom:.9rem;left:.9rem;width:118px;height:auto;opacity:.55;filter:none}
+#posts-list .post .sk-in{position:relative;z-index:1;padding:1.7rem 1.35rem 1.5rem}
+#posts-list .post .meta{font-size:.78rem;letter-spacing:.02em;margin-bottom:.9rem;opacity:.85}
+#posts-list .post h3{font-size:clamp(1.55rem,6.6vw,2.05rem);line-height:1.5;margin:.1rem 0 .9rem;font-weight:700}
+#posts-list .post .verse{font-size:clamp(1.15rem,5vw,1.26rem);line-height:2.1}
+#posts-list .post .sig{margin-top:1.1rem;font-size:1rem;opacity:.9}
+#posts-list .post .small{font-size:.82rem;opacity:.8;margin-top:.4rem}
+
+/* ١ — ليلي: خط عريض على أرضية داكنة بخطّه */
+#posts-list .post.skin1{background:#0b1526;color:#efe9da}
+#posts-list .post.skin1 .sk-img{opacity:.30;object-position:center 35%;filter:contrast(1.05)}
+#posts-list .post.skin1 .sk-deco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,28,.72) 0%,rgba(6,14,28,.9) 45%,rgba(6,14,28,.98) 100%)}
+#posts-list .post.skin1 .sk-in{text-align:center}
+#posts-list .post.skin1 .verse{font-weight:500}
+#posts-list .post.skin1 h3{font-family:AboutAmiri,"PlexAr",serif;font-weight:700;font-size:clamp(1.7rem,7.4vw,2.3rem);line-height:1.55;color:#fff}
+#posts-list .post.skin1 .verse{color:#e7e0cf}
+#posts-list .post.skin1 .meta{color:#C9A45C}
+#posts-list .post.skin1 .sig{color:#C9A45C}
+#posts-list .post.skin1::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#C9A45C,#E7CE9A,#C9A45C);z-index:2}
+
+/* ٢ — ورقي: كريمي، حبر أخضر، خط عربي كلاسيكي */
+#posts-list .post.skin2{background:#f7f1e0;color:#243a1e}
+#posts-list .post.skin2 .sk-deco::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#2f4a2a14 1px,transparent 1.2px);background-size:16px 16px}
+#posts-list .post.skin2 .sk-deco::before{content:"";position:absolute;top:0;right:0;bottom:0;width:6px;background:linear-gradient(180deg,#C9A45C,#8f7038)}
+#posts-list .post.skin2 .sk-in{padding-right:1.7rem}
+#posts-list .post.skin2 h3{font-family:AboutAmiri,"PlexAr",serif;font-weight:700;font-size:clamp(1.8rem,7.6vw,2.35rem);line-height:1.5;color:#1d3a17}
+#posts-list .post.skin2 .verse{font-family:AboutAmiri,"PlexAr",serif;color:#2b4523;line-height:2.15}
+#posts-list .post.skin2 .meta{color:#7a6a3d}
+#posts-list .post.skin2 .sig{color:#8a6f34}
+#posts-list .post.skin2 .sk-wm{opacity:.5}
+
+/* ٣ — صورة: بورتريه بخلفية كاملة والنص فوقه */
+#posts-list .post.skin3{background:#0e1f16;color:#f3efe2}
+#posts-list .post.skin3 .sk-img{opacity:1;height:230px;object-fit:cover;object-position:center 16%}
+#posts-list .post.skin3 .sk-deco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,22,.05) 0%,rgba(14,31,22,.35) 55%,#0e1f16 88%)}
+#posts-list .post.skin3 .sk-in{padding-top:15.8rem}
+#posts-list .post.skin3 .verse{font-weight:500}
+#posts-list .post.skin3 h3{font-family:"PlexAr",sans-serif;font-weight:700;font-size:clamp(1.6rem,7vw,2.15rem);line-height:1.45;color:#fff}
+#posts-list .post.skin3 .verse{color:#eee6d4}
+#posts-list .post.skin3 .meta{color:#cfe0c6;opacity:.9}
+#posts-list .post.skin3 .sig{color:#A4D023}
+@media(min-width:900px){#posts-list .post .verse{max-width:62ch}}
+@media(min-width:760px){
+  #posts-list .post .sk-in{padding:2.2rem 1.9rem 1.9rem}
+  #posts-list .post.skin3 .sk-in{padding-top:18rem}
+  #posts-list .post.skin3 .sk-img{height:300px}
+  #posts-list .post .sk-wm{width:150px}
+}
 #posts-list .post.post-hi{outline:4px solid #F2A81D;outline-offset:7px;box-shadow:0 0 0 12px rgba(242,168,29,.18);scroll-margin-block:110px}
 
 @media (max-width: 640px) {
@@ -404,7 +456,21 @@ main #about > h2{font-family:AboutAmiri,var(--display),serif;font-size:clamp(1.5
 </footer>
 <script>
 (function(){var p=document.getElementById("posts-list"),all=window.POSTS||[],LIM=6;
-var __more=null,__moreBtn=null;var __pi=0;var __MON={"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12};var __seen={};function __dig(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}function __slug(x){var d=String(x.date||"");var m=d.match(/(?:[؀-ۿ]+\s+)?([٠-٩]+)\s+([؀-ۿ]+)\s+([٠-٩]+)/);if(!m)return null;var mo=__MON[m[2]];if(!mo)return null;var day=__dig(m[1]),yr=__dig(m[3]);if(!day||!yr)return null;return yr+"-"+("0"+mo).slice(-2)+"-"+("0"+day).slice(-2)}function build(x){var a=document.createElement("article");a.className="post idx "+["idx-carve","idx-night","idx-zellige","idx-ink"][__pi++%4];var __s=__slug(x);if(__s){__seen[__s]=(__seen[__s]||0)+1;a.id="post-"+__s+"-"+__seen[__s]}var m=document.createElement("p");m.className="meta";m.textContent="منشور على فيسبوك"+(x.date?" · "+x.date:"");a.appendChild(m);if(x.title){var h=document.createElement("h3");h.textContent=x.title;a.appendChild(h)}var __ls=(x.text||"").split("\n").filter(function(l){var s=l.trim();return !(s&&(s.indexOf("محمد الكاشف")>=0||s.charAt(0)=="#"))});while(__ls.length&&!__ls[__ls.length-1].trim())__ls.pop();while(__ls.length&&!__ls[0].trim())__ls.shift();var v=document.createElement("p");v.className="verse";__ls.forEach(function(l,i){if(i)v.appendChild(document.createElement("br"));v.appendChild(document.createTextNode(l))});a.appendChild(v);var g=document.createElement("p");g.className="sig";g.textContent="✒️ محمد الكاشف";a.appendChild(g);if(x.tags){var t=document.createElement("p");t.className="small";t.textContent=x.tags;a.appendChild(t)}return a}
+var __more=null,__moreBtn=null;var __pi=0;var __MON={"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12};var __seen={};function __dig(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}function __slug(x){var d=String(x.date||"");var m=d.match(/(?:[؀-ۿ]+\s+)?([٠-٩]+)\s+([؀-ۿ]+)\s+([٠-٩]+)/);if(!m)return null;var mo=__MON[m[2]];if(!mo)return null;var day=__dig(m[1]),yr=__dig(m[3]);if(!day||!yr)return null;return yr+"-"+("0"+mo).slice(-2)+"-"+("0"+day).slice(-2)}function build(x){var a=document.createElement("article");var __k=__pi++;var __skin=__k%3;a.className="post skin"+(__skin+1)+" idx "+["idx-carve","idx-night","idx-zellige","idx-ink"][__k%4];var __s=__slug(x);if(__s){__seen[__s]=(__seen[__s]||0)+1;a.id="post-"+__s+"-"+__seen[__s]}
+var __d=document.createElement("div");__d.className="sk-deco";__d.setAttribute("aria-hidden","true");
+if(__skin===0){var __i1=document.createElement("img");__i1.className="sk-img";__i1.src="og.jpg";__i1.alt="";__i1.loading="lazy";__d.appendChild(__i1)}
+if(__skin===2){var __i2=document.createElement("img");__i2.className="sk-img";__i2.src="portrait-hero.webp";__i2.alt="";__i2.loading="lazy";__d.appendChild(__i2)}
+var __wm=document.createElement("img");__wm.className="sk-wm";__wm.alt="";__wm.loading="lazy";__wm.src=(__skin===1)?"wordmark-ink.svg":"wordmark-gold.svg";__d.appendChild(__wm);
+a.appendChild(__d);
+var __in=document.createElement("div");__in.className="sk-in";
+var m=document.createElement("p");m.className="meta";m.textContent="منشور على فيسبوك"+(x.date?" · "+x.date:"");__in.appendChild(m);
+if(x.title){var h=document.createElement("h3");h.textContent=x.title;__in.appendChild(h)}
+var __ls=(x.text||"").split("\n").filter(function(l){var s=l.trim();return !(s&&(s.indexOf("محمد الكاشف")>=0||s.charAt(0)==="#"))});while(__ls.length&&!__ls[__ls.length-1].trim())__ls.pop();while(__ls.length&&!__ls[0].trim())__ls.shift();
+var v=document.createElement("p");v.className="verse";__ls.forEach(function(l,i){if(i)v.appendChild(document.createElement("br"));v.appendChild(document.createTextNode(l))});__in.appendChild(v);
+var g=document.createElement("p");g.className="sig";g.textContent="✒️ محمد الكاشف";__in.appendChild(g);
+if(x.tags){var t=document.createElement("p");t.className="small";t.textContent=x.tags;__in.appendChild(t)}
+a.appendChild(__in);
+return a}
 all.slice(0,LIM).forEach(function(x){p.appendChild(build(x))});
 if(all.length>LIM){var more=document.createElement("div");more.id="posts-more";more.hidden=true;all.slice(LIM).forEach(function(x){more.appendChild(build(x))});p.appendChild(more);var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="عرض منشورات أكتر";b.addEventListener("click",function(){more.hidden=false;b.remove()});p.appendChild(b);__more=more;__moreBtn=b}function __applyHash(){var hh=location.hash||"";var __p=document.querySelector("#posts-list .post-hi");if(__p)__p.classList.remove("post-hi");if(!/^#post-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+$/.test(hh))return;var t=document.getElementById(hh.slice(1));if(!t)return;if(__more&&__more.contains(t)){__more.hidden=false;if(__moreBtn)__moreBtn.remove()}t.classList.add("post-hi");setTimeout(function(){t.scrollIntoView({block:"center"})},80)}__applyHash();window.addEventListener("hashchange",__applyHash);
 var n={facebook:"فيسبوك",tiktok:"تيك توك",youtube:"يوتيوب",instagram:"إنستجرام"},u=document.getElementById("social");
