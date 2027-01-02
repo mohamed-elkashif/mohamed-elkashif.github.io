@@ -32,22 +32,6 @@
       "package": "net.kashif.kashifnet",
       "notes": "تطبيق كاشف نت (MKL WiFi)."
     },
-    "lemma": {
-      "versionCode": 3,
-      "versionName": "1.2.0",
-      "url": "https://mohamed-elkashif.github.io/downloads/lammet-zaman-1.2.0.apk",
-      "sha256": "ab20912ba69a4841241c5c2004039b1341689acf319d26a06f69bbc789b1bd6b",
-      "package": "com.mohamedelkashif.lamatzaman",
-      "notes": "تطبيق لمة زمان."
-    },
-    "mishkat": {
-      "versionCode": 10,
-      "versionName": "1.0.9",
-      "url": "https://mohamed-elkashif.github.io/apps/riwaq-alkashef.apk",
-      "sha256": "ebd85984560949bc2c596fd8e935c85c825d0a63b09540788e0a5dcbe42ccb1f",
-      "package": "com.mohamedelkashif.mishkat",
-      "notes": "تطبيق رواق الكاشف."
-    },
     "mklstyle": {
       "versionCode": 25,
       "versionName": "1.4.2",
